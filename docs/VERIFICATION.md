@@ -1,5 +1,38 @@
 # Verification and maintenance
 
+## Minefield production release — 4 December 2026
+
+Revision `8e2404710323a298e5153e4717513302a2df84bd` was pushed to `main` and
+deployed at 12:49 UTC. Both GitHub Actions jobs passed and the VPS activation
+receipt reports the exact revision healthy after seven canary and seven
+release checks. [Deployment run](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/47335502035)
+
+The initial local release audit stopped on new advisories. The release updates
+Next.js and its ESLint configuration to `15.5.29`, the scoped TypeScript ESLint
+minimatch override to `11.0.10` and ESLint's locked cross-spawn to `7.1.2`.
+All 52 distributed Next lint plugin files match the previous version byte for
+byte. The locked install and `check:release` passed, including the optimized
+build, output budgets, 306 verified registry signatures and 58 verified
+attestations. The updated audit reported zero vulnerabilities.
+[Next.js advisory](https://github.com/advisories/GHSA-7qx7-33qx-rqx2) · [minimatch advisory](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) · [cross-spawn advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+
+All 12 compiled arcade profiles passed across four locales in Chromium at
+320px and 1440px and in WebKit at 320px. Six public browser profiles across
+`samuelzhang.dev`, `www.samuelzhang.dev` and `me.samuelzhang.co.uk` confirmed
+blank opening squares with numbered edges. The desktop centre click revealed
+33 squares on each hostname. The Traditional Chinese 320×568 WebKit corner
+tap revealed 32 and displayed the updated help. The narrow screenshot shows
+the board and its clues within the window. Each hostname passed certificate
+verification, home and arcade HTTPS responses, security headers and same-host
+HTTP redirects. The public phone checks used browser emulation.
+
+The 26 release evidence files, including the initial failed audit, passing
+local and public checks, screenshots and the exact VPS receipt, were read
+back and hash-verified in
+`~/.local/share/samuel-homepage/review-archive/minefield-release-20261204-8e24047.tar.gz`.
+The adjacent manifest records each member hash. The archive SHA-256 is
+`fff733cc73f3a31da405efe7cf245b414e7894eef4dfec83ecc04a02b6baa966`.
+
 ## Minefield opening reveal — 27 November 2026
 
 The live `samuelzhang.dev` arcade reproduced a one-square opening. A desktop

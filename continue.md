@@ -1,5 +1,11 @@
 # Continue here
 
+Minefield shipped on 4 December at production revision `8e24047`. The VPS
+passed seven canary and seven release checks. On all three public hostnames,
+the centre click opens 33 squares and the 320px corner tap opens 32. The
+release audit passed after patching Next.js, minimatch and cross-spawn.
+[Release evidence](docs/VERIFICATION.md#minefield-production-release--4-december-2026)
+
 Minefield opening (27 November) now guarantees a blank first reveal and opens
 the connected safe area with its numbered edge. The live baseline already
 protected the first square, but 44 of 64 starts on the default seed opened
