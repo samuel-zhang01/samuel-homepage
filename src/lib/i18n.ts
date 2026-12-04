@@ -1152,7 +1152,7 @@ const zhCN: Record<string, string> = {
   "Every sample is locally generated from a visible seed and is entirely simulated. Retention-time matching is against fictional references and is not proof of chemical identity.": "每个样品均根据可见的随机种子在本地生成，且完全为模拟数据。保留时间仅与虚构参考值匹配，不能证明化学身份。",
   "All chromatogram data are deterministic and simulated. Retention-time matching is against fictional references and is not proof of chemical identity.": "所有色谱图数据均为确定性的模拟数据。保留时间仅与虚构参考物匹配，不能证明化学身份。",
   "New field": "新棋盘",
-  "Click to reveal · right-click or use Flag mode to mark a mine": "点击揭开 · 右键或使用标记模式标记地雷",
+  "Your first reveal opens a safe area. Right-click or use Flag mode to mark a mine.": "首次揭开格子时会打开一片安全区域。右键点击或使用标记模式标记地雷。",
   "Shuffle again": "重新打乱",
   "Match each clue to the part of my profile it belongs to.": "将每条线索与我个人资料中的对应内容配对。",
   "Shuffle cards": "重新洗牌",
@@ -1588,6 +1588,7 @@ const zhCN: Record<string, string> = {
 };
 
 const zhTWOverrides: Record<string, string> = {
+  "Your first reveal opens a safe area. Right-click or use Flag mode to mark a mine.": "第一次翻開格子時會打開一片安全區域。按滑鼠右鍵或使用標記模式標記地雷。",
   "Close All Windows": "關閉所有視窗",
   "Stealth Startup": "尚未公開的新創公司",
   "Schedule a call with Samuel": "預約與 Samuel 通話",

@@ -1233,6 +1233,15 @@ type MineCell = {
   adjacent: number;
 };
 
+type MineRound = {
+  seed: number;
+  cells: MineCell[];
+  status: "playing" | "won" | "lost";
+};
+
+const MINEFIELD_SIZE = 8;
+const MINE_COUNT = 10;
+
 function mineCellLabel(locale: Locale, cell: MineCell, index: number) {
   if (locale === "zh-CN") {
     if (cell.flagged && !cell.revealed) return `格子 ${index + 1}，已标记`;
@@ -1264,31 +1273,73 @@ function seededRandom(seed: number) {
   return () => ((value = (value * 16807) % 2147483647) - 1) / 2147483646;
 }
 
-function createMinefield(seed = 91, safeIndex?: number): MineCell[] {
-  const size = 8;
+function mineNeighbours(index: number) {
+  const row = Math.floor(index / MINEFIELD_SIZE);
+  const column = index % MINEFIELD_SIZE;
+  const neighbours: number[] = [];
+  for (let y = -1; y <= 1; y += 1) {
+    for (let x = -1; x <= 1; x += 1) {
+      if (x === 0 && y === 0) continue;
+      const nextRow = row + y;
+      const nextColumn = column + x;
+      if (nextRow >= 0 && nextRow < MINEFIELD_SIZE && nextColumn >= 0 && nextColumn < MINEFIELD_SIZE) {
+        neighbours.push(nextRow * MINEFIELD_SIZE + nextColumn);
+      }
+    }
+  }
+  return neighbours;
+}
+
+function createMineRound(seed: number): MineRound {
+  const cells = Array.from({ length: MINEFIELD_SIZE ** 2 }, () => ({ mine: false, revealed: false, flagged: false, adjacent: 0 }));
+  return { seed, cells, status: "playing" };
+}
+
+function createMinefield(seed: number, firstIndex: number): MineCell[] {
   // Mix nearby field seeds before the generator's first draw. Small sequential
   // seeds otherwise put their first mine in the same corner for many rounds.
   const mixedSeed = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b) >>> 0;
   const random = seededRandom(mixedSeed);
+  // Keep the opening square blank so the first reveal always spreads.
+  const safe = new Set([firstIndex, ...mineNeighbours(firstIndex)]);
   const mines = new Set<number>();
-  while (mines.size < 10) {
-    const index = Math.floor(random() * size * size);
-    if (index !== safeIndex) mines.add(index);
+  while (mines.size < MINE_COUNT) {
+    const index = Math.floor(random() * MINEFIELD_SIZE ** 2);
+    if (!safe.has(index)) mines.add(index);
   }
 
-  return Array.from({ length: size * size }, (_, index) => {
-    const row = Math.floor(index / size);
-    const column = index % size;
-    let adjacent = 0;
-    for (let y = -1; y <= 1; y += 1) {
-      for (let x = -1; x <= 1; x += 1) {
-        const nextRow = row + y;
-        const nextColumn = column + x;
-        if (nextRow >= 0 && nextRow < size && nextColumn >= 0 && nextColumn < size && mines.has(nextRow * size + nextColumn)) adjacent += 1;
-      }
-    }
+  return Array.from({ length: MINEFIELD_SIZE ** 2 }, (_, index) => {
+    const adjacent = mineNeighbours(index).filter((neighbour) => mines.has(neighbour)).length;
     return { mine: mines.has(index), revealed: false, flagged: false, adjacent };
   });
+}
+
+function revealMineCell(round: MineRound, index: number): MineRound {
+  const { cells, seed, status } = round;
+  if (status !== "playing" || cells[index].revealed || cells[index].flagged) return round;
+
+  const next = cells.some((cell) => cell.revealed)
+    ? cells.map((cell) => ({ ...cell }))
+    : createMinefield(seed, index).map((cell, cellIndex) => ({ ...cell, flagged: cells[cellIndex].flagged }));
+  if (next[index].mine) {
+    next.forEach((cell) => { if (cell.mine) cell.revealed = true; });
+    return { ...round, cells: next, status: "lost" };
+  }
+
+  const pending = [index];
+  const visited = new Set([index]);
+  while (pending.length) {
+    const current = pending.pop()!;
+    next[current].revealed = true;
+    if (next[current].adjacent !== 0) continue;
+    for (const neighbour of mineNeighbours(current)) {
+      if (visited.has(neighbour) || next[neighbour].mine || next[neighbour].flagged) continue;
+      visited.add(neighbour);
+      pending.push(neighbour);
+    }
+  }
+  const won = next.every((cell) => cell.mine || cell.revealed);
+  return { ...round, cells: next, status: won ? "won" : "playing" };
 }
 
 function createPuzzle(seed = 1991) {
@@ -1431,8 +1482,8 @@ function describeWordGuess(
 function GamesApp({ openApp, locale, active }: { openApp: (id: AppId) => void; locale: Locale; active: boolean }) {
   const [game, setGame] = useState<ArcadeGameId>("minefield");
   const [visitedGames, setVisitedGames] = useState<ReadonlySet<ArcadeGameId>>(() => new Set(["minefield"]));
-  const [minefield, setMinefield] = useState(() => createMinefield());
-  const [mineStatus, setMineStatus] = useState<"playing" | "won" | "lost">("playing");
+  const [mineRound, setMineRound] = useState(() => createMineRound(91));
+  const { cells: minefield, status: mineStatus } = mineRound;
   const [flagMode, setFlagMode] = useState(false);
   const [puzzle, setPuzzle] = useState(() => createPuzzle());
   const [moves, setMoves] = useState(0);
@@ -1457,7 +1508,6 @@ function GamesApp({ openApp, locale, active }: { openApp: (id: AppId) => void; l
     puzzleFocusRef.current = null;
     if (tile !== null) puzzleBoardRef.current?.querySelector<HTMLButtonElement>(`[data-puzzle-tile="${tile}"]`)?.focus({ preventScroll: true });
   }, [puzzle]);
-  const mineSeed = useRef(91);
   const puzzleSeed = useRef(1991);
   const memorySeed = useRef(1991);
 
@@ -1498,57 +1548,21 @@ function GamesApp({ openApp, locale, active }: { openApp: (id: AppId) => void; l
   }, []);
 
   const resetMines = () => {
-    mineSeed.current += 1;
-    setMinefield(createMinefield(mineSeed.current));
-    setMineStatus("playing");
+    setMineRound((round) => createMineRound(round.seed + 1));
     setFlagMode(false);
   };
 
   const flagCell = (index: number) => {
-    if (mineStatus !== "playing" || minefield[index].revealed) return;
-    setMinefield((current) => current.map((cell, cellIndex) => cellIndex === index ? { ...cell, flagged: !cell.flagged } : cell));
+    setMineRound((round) => {
+      if (round.status !== "playing" || round.cells[index].revealed) return round;
+      const cells = round.cells.map((cell, cellIndex) => cellIndex === index ? { ...cell, flagged: !cell.flagged } : cell);
+      return { ...round, cells };
+    });
   };
 
   const revealCell = (index: number) => {
-    if (flagMode) {
-      flagCell(index);
-      return;
-    }
-    if (mineStatus !== "playing" || minefield[index].revealed || minefield[index].flagged) return;
-    // No information has been revealed yet, so place this field around its
-    // first chosen square. Markers made before that first reveal stay put.
-    const next = minefield.some((cell) => cell.revealed)
-      ? minefield.map((cell) => ({ ...cell }))
-      : createMinefield(mineSeed.current, index).map((cell, cellIndex) => ({ ...cell, flagged: minefield[cellIndex].flagged }));
-    if (next[index].mine) {
-      next.forEach((cell) => { if (cell.mine) cell.revealed = true; });
-      setMinefield(next);
-      setMineStatus("lost");
-      return;
-    }
-
-    const queue = [index];
-    const visited = new Set<number>();
-    while (queue.length) {
-      const current = queue.shift()!;
-      if (visited.has(current)) continue;
-      visited.add(current);
-      next[current].revealed = true;
-      if (next[current].adjacent !== 0) continue;
-      const row = Math.floor(current / 8);
-      const column = current % 8;
-      for (let y = -1; y <= 1; y += 1) {
-        for (let x = -1; x <= 1; x += 1) {
-          const nextRow = row + y;
-          const nextColumn = column + x;
-          const nextIndex = nextRow * 8 + nextColumn;
-          if (nextRow >= 0 && nextRow < 8 && nextColumn >= 0 && nextColumn < 8 && !next[nextIndex].mine && !next[nextIndex].flagged) queue.push(nextIndex);
-        }
-      }
-    }
-    const won = next.every((cell) => cell.mine || cell.revealed);
-    setMinefield(next);
-    if (won) setMineStatus("won");
+    if (flagMode) flagCell(index);
+    else setMineRound((round) => revealMineCell(round, index));
   };
 
   const resetPuzzle = () => {
@@ -1722,7 +1736,7 @@ function GamesApp({ openApp, locale, active }: { openApp: (id: AppId) => void; l
             </div>
             <div className="mine-toolbar">
               <strong aria-live="polite">{mineStatus === "playing"
-                ? locale === "zh-CN" ? `${10 - flagged} 枚地雷` : locale === "zh-TW" ? `${10 - flagged} 顆地雷` : `${10 - flagged} mines`
+                ? locale === "zh-CN" ? `${MINE_COUNT - flagged} 枚地雷` : locale === "zh-TW" ? `${MINE_COUNT - flagged} 顆地雷` : `${MINE_COUNT - flagged} mines`
                 : mineStatus === "won" ? "You cleared it!" : "A small administrative error."}</strong>
               <button
                 type="button"
@@ -1745,7 +1759,7 @@ function GamesApp({ openApp, locale, active }: { openApp: (id: AppId) => void; l
                 </button>
               ))}
             </div>
-            <p className="game-help">Click to reveal · right-click or use Flag mode to mark a mine</p>
+            <p className="game-help">Your first reveal opens a safe area. Right-click or use Flag mode to mark a mine.</p>
           </>
         )}
         {game === "puzzle" && (

@@ -1,5 +1,12 @@
 # Continue here
 
+Minefield opening (27 November) now guarantees a blank first reveal and opens
+the connected safe area with its numbered edge. The live baseline already
+protected the first square, but 44 of 64 starts on the default seed opened
+a lone number. Build and static gates passed, along with 12 Chromium/WebKit
+arcade profiles in four locales and four additional mobile UI profiles before
+release. [Verification and evidence](docs/VERIFICATION.md#minefield-opening-reveal--27-november-2026)
+
 Both public domains rechecked (13 November): `samuelzhang.dev` and
 `me.samuelzhang.co.uk` independently pass the same 24 functional phone/game/window
 profiles, plus startup/PDF/desktop origin journeys (50 total). TLS, same-host HTTP

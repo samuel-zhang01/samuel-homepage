@@ -26,7 +26,8 @@ export const arcade = sourceFunctions("src/components/ArcadeClassicGames.tsx", [
 ]);
 
 export const deskArcade = sourceFunctions("src/components/SystemSevenDesktop.tsx", [
-  "seededRandom", "createMinefield", "createPuzzle", "scoreWordGuess", "SAM_WORDS", "MEMORY_PAIRS", "createMemoryDeck",
+  "seededRandom", "MINEFIELD_SIZE", "MINE_COUNT", "mineNeighbours", "createMineRound", "createMinefield", "revealMineCell",
+  "createPuzzle", "scoreWordGuess", "SAM_WORDS", "MEMORY_PAIRS", "createMemoryDeck",
 ]);
 
 export const peakDock = sourceFunctions("src/components/HplcPeakDock.tsx", [

@@ -1,5 +1,41 @@
 # Verification and maintenance
 
+## Minefield opening reveal — 27 November 2026
+
+The live `samuelzhang.dev` arcade reproduced a one-square opening. A desktop
+click on the fourth row and fourth column and a phone-sized tap on the top-right
+corner each revealed a single `1`. The existing generator already protected
+the selected square. For the default seed, 44 of 64 possible starting squares
+had at least one neighbouring mine and opened as a lone number.
+Early Windows Minesweeper also protected the first square by relocating a mine
+if needed. [Donner interview](https://www.shacknews.com/article/120300/bet-on-black-how-microsoft-and-xbox-changed-pop-culture?page=4)
+
+Minefield now places its ten mines on the first unflagged reveal, outside the
+selected square and its in-bounds neighbours. Connected blank squares and their
+numbered edges open together. Flags placed beforehand stay covered. The same
+opening rule applies after New field. The arcade help describes the rule in all
+four locales.
+
+The compiled build revealed 33 and 32 squares for the same two starting moves.
+The desktop and 320×568 screenshots show both the cleared area and its clues.
+Across 6,400 starts on 100 seeds, each opening square had zero adjacent mines
+and every board had exactly ten mines and accurate clues. The automated reveal
+check covers the connected blank area, its numbered edge and a flag within the
+opening. Production compilation, output budgets, lint, TypeScript and the
+profile, graph and locale gates passed.
+
+All 12 arcade profiles passed across four locales in Chromium at 320/1440px
+and WebKit at 320px. They exercised centre, edge and corner openings, a flag
+placed before the first reveal, touch and keyboard input, focus, wins, losses
+and resets. Four additional Traditional Chinese mobile UI profiles passed
+at 320×568 and 844×390 across both engines. These are emulated phone checks.
+
+The 50 pre-release evidence files, including screenshots, the tested patch and
+passing build and browser receipts, were read back and hash-verified in
+`~/.local/share/samuel-homepage/review-archive/minefield-opening-20261127.tar.gz`.
+The adjacent manifest records every file hash. Archive SHA-256 is
+`df30c36fde3c33059d065cd9e13cfc268b654cb72b3534f1f9167931bce6cdfb`.
+
 ## Symmetric public-domain verification — 13 November 2026
 
 Fresh independent checks pass for both `https://samuelzhang.dev` and

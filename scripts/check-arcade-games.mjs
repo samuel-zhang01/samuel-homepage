@@ -18,11 +18,11 @@ function inspectField(cells) {
   });
 }
 
-check("sequential Minefields have valid adjacency and no fixed corner mine", () => {
+check("sequential Minefields have valid adjacency and no fixed mine in an unprotected corner", () => {
   let firstCellMines = 0;
   const layouts = new Set();
   for (let seed = 91; seed < 1091; seed += 1) {
-    const field = d.createMinefield(seed);
+    const field = d.createMinefield(seed, 63);
     inspectField(field);
     if (field[0].mine) firstCellMines += 1;
     layouts.add(field.map(cell => Number(cell.mine)).join(""));
@@ -30,13 +30,42 @@ check("sequential Minefields have valid adjacency and no fixed corner mine", () 
   assert.ok(firstCellMines > 50 && firstCellMines < 300, "The corner is neither a fixed mine nor always excluded");
   assert.ok(layouts.size > 990, "Nearby seeds produce distinct fields");
 });
-check("every possible first square is safe across 100 seeded fields", () => {
+check("every possible first square has zero adjacent mines across 100 seeds", () => {
   for (let seed = 91; seed < 191; seed += 1) for (let square = 0; square < 64; square += 1) {
     const field = d.createMinefield(seed, square);
     inspectField(field);
     assert.equal(field[square].mine, false);
+    assert.equal(field[square].adjacent, 0);
     assert.deepEqual(field, d.createMinefield(seed, square), "The safe layout remains deterministic");
   }
+});
+check("Minefield reveals connected blank squares and their numbered border while respecting flags", () => {
+  const round = d.createMineRound(91);
+  const start = 27;
+  const flag = 26;
+  round.cells[flag].flagged = true;
+  assert.equal(d.revealMineCell(round, flag), round, "A flag does not start the round");
+
+  // Derive the opening by expanding the expected set in full-board passes.
+  const field = d.createMinefield(round.seed, start);
+  const expected = new Set([start]);
+  let previousSize;
+  do {
+    previousSize = expected.size;
+    field.forEach((cell, index) => {
+      if (index === flag || cell.mine) return;
+      if ([...expected].some(open => field[open].adjacent === 0
+        && Math.abs(Math.floor(open / 8) - Math.floor(index / 8)) <= 1
+        && Math.abs(open % 8 - index % 8) <= 1)) expected.add(index);
+    });
+  } while (expected.size !== previousSize);
+
+  const opened = d.revealMineCell(round, start);
+  assert.deepEqual(opened.cells.flatMap((cell, index) => cell.revealed ? [index] : []), [...expected].sort((a, b) => a - b));
+  assert.ok(expected.size > 8 && opened.cells.some(cell => cell.revealed && cell.adjacent > 0));
+  assert.equal(opened.cells[flag].flagged, true);
+  assert.equal(opened.status, "playing");
+  assert.ok(round.cells.every(cell => !cell.mine && !cell.revealed), "The initial state is preserved");
 });
 check("1000 Sliding Puzzle shuffles preserve all tiles and solvable parity", () => {
   for (let seed = 1991; seed < 2991; seed += 1) {
