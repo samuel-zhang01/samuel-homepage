@@ -16,12 +16,12 @@ const globPackage = pluginRequire("fast-glob/package.json");
 assert.equal(globPackage.name, "tinyglobby", "Review the scoped Next lint dependency replacement.");
 assert.equal(globPackage.version, "0.2.17", "Review and retest a new glob replacement version.");
 assert.equal(typeof pluginRequire("fast-glob").globSync, "function");
-// 15.5.28: all 52 distributed rule/helper files match 15.5.27 byte-for-byte.
-assert.equal(require("@next/eslint-plugin-next/package.json").version, "15.5.28", "Review a new Next plugin's glob imports and rule behavior before retaining the override.");
+// All 52 distributed lint plugin files in 15.5.29 match 15.5.28 byte-for-byte.
+assert.equal(require("@next/eslint-plugin-next/package.json").version, "15.5.29", "Review a new Next plugin's glob imports and rule behavior before retaining the override.");
 assert.equal(require("@next/eslint-plugin-next/package.json").version, require("next/package.json").version);
 assert.equal(require("eslint-config-next/package.json").version, require("next/package.json").version);
 
-// GHSA-g3hv-75wg-m249: keep the parser's named minimatch API on its patched
+// Keep the parser's named minimatch API on its patched
 // release without changing ESLint's unrelated v3 matcher or Next's glob adapter.
 const nextConfigRequire = createRequire(require.resolve("eslint-config-next"));
 const matcherCases = [
@@ -39,7 +39,7 @@ for (const consumer of [
   createRequire(createRequire(nextConfigRequire.resolve("@typescript-eslint/eslint-plugin")).resolve("@typescript-eslint/type-utils")),
 ]) {
   const estreeRequire = createRequire(consumer.resolve("@typescript-eslint/typescript-estree"));
-  assert.equal(estreeRequire("minimatch/package.json").version, "11.0.1", "Review a changed parser matcher override.");
+  assert.equal(estreeRequire("minimatch/package.json").version, "11.0.10", "Review a changed parser matcher override.");
   const { minimatch } = estreeRequire("minimatch");
   for (const [file, pattern, expected] of matcherCases) {
     assert.equal(minimatch(file, pattern, { dot: true }), expected, `Parser default-project matching: ${file} / ${pattern}`);
