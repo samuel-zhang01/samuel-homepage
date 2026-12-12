@@ -1,5 +1,46 @@
 # Verification and maintenance
 
+## System 7 accent-bar review — 12 December 2026
+
+The review starts at `683589f`, tagged `system7-before-harmonisation-20261212`.
+The standalone Git bundle at
+`~/.local/share/samuel-homepage/review-archive/system7-before-harmonisation-20261212.bundle`
+passed Git verification and restored that revision into an empty repository.
+The proposed styling is on `design/system7-harmonisation`.
+
+The CSS inventory covered all 60 tracked stylesheets and identified 179
+declarations to inspect. Matched browser captures covered 16 English desktop
+entries, six English phone entries and seven Traditional Chinese phone entries.
+All 29 comparisons loaded without page errors or horizontal document overflow.
+The catalogue also captured all 43 project documents and all 25 embedded demos
+before and after, at their initial views. The visual report contains eight
+annotated comparisons and the screenshot catalogue.
+
+On the 320px Projects screen, a selected file now carries the navy highlight
+and a sole open window is recessed gray. In Desk Arcade the phone scroll cue
+previously covered the last game button. The revised tray gives the hint its
+own space at both ends. Skills retained keyboard-operated disclosures and a
+44px minimum target. The four scientific exhibits passed 16 Chromium/WebKit
+checks at 320px and 1440px for their revised captions and controls.
+[Design guidance](SYSTEM7_DESIGN_BENCHMARK.md#accent-bars-and-window-furniture)
+
+Prebuild and the optimized production build passed, including profile, graph,
+locales, icons and output budgets (263.6 KiB initial JavaScript gzip). The final
+compiled Chromium icon check passed all 188 identity states at 320px and
+1440px, with 1,848 visible image decodes and zero image failures or page errors.
+All 11 profile browser journeys passed after correcting two checks that also
+failed on the original revision. Those checks assumed the CV immediately
+preceded Growmat and that Growmat was the first project in Recovery.
+The mobile chrome changes also passed four Chromium/WebKit navigation profiles,
+four startup checks and four WebKit phone UI profiles before the final
+scientific-caption edits. Phone results use browser emulation.
+
+The original failing receipts, compiled checks, screenshots and 21-page
+visual report are among 336 files read back and hash-verified in
+`~/.local/share/samuel-homepage/review-archive/system7-harmonisation-20261212.tar.gz`.
+The adjacent manifest records each member hash. The archive SHA-256 is
+`b8b9585ab651ea025afdd688bb468435a1ff4e632067ebe5ce9f485dbcf915b6`.
+
 ## Minefield production release — 4 December 2026
 
 Revision `8e2404710323a298e5153e4717513302a2df84bd` was pushed to `main` and

@@ -43,10 +43,8 @@
   flex-direction: column;
   overflow: auto;
   padding: 1.25rem;
-  color: #111;
-  background:
-    linear-gradient(rgba(255, 255, 255, .62), rgba(255, 255, 255, .62)),
-    repeating-linear-gradient(0deg, #d9d9d4 0 1px, #c9c9c4 1px 2px);
+  color: var(--s7-ink);
+  background: var(--s7-context-paper);
   font-size: var(--s7-ui);
 }
 
@@ -55,9 +53,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem;
-  background: var(--s7-info-soft);
-  border-bottom: 3px double #111;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--s7-edge);
 }
 
 .launcherHeader h3 {

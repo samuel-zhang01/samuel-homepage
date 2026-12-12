@@ -136,7 +136,7 @@ try {
         assert.equal(r.document.document, 'growmat-showcase');
         assert.equal(r.document.url, '/en-gb/documents#growmat-showcase');
         assert.equal(await p.locator('#growmat-showcase').evaluate(e => e.tabIndex), 0, 'Citation focus must retain native button tab order');
-        await p.locator('#ai-cv').focus();
+        await p.locator('.documents-library > button:has(+ #growmat-showcase)').focus();
         await p.keyboard.press('Tab');
         assert.equal(await p.evaluate(() => document.activeElement?.id), 'growmat-showcase');
         await p.goBack();
@@ -149,14 +149,14 @@ try {
         r.forward = await state(p);
         assert.equal(r.forward.document, 'growmat-showcase');
         assert.equal(await p.locator('#growmat-showcase').evaluate(e => e.tabIndex), 0, 'History restoration must retain native button tab order');
-        await p.locator('#ai-cv').focus();
+        await p.locator('.documents-library > button:has(+ #growmat-showcase)').focus();
         await p.keyboard.press('Tab');
         assert.equal(await p.evaluate(() => document.activeElement?.id), 'growmat-showcase');
     });
     await challenge('Control-click and middle-click preserve native new-tab project links', async (c, r) => {
         const p = await open(c, '/en-gb/skills#recovery');
         await p.waitForFunction(() => document.querySelector('#recovery')?.open);
-        const link = p.locator('#recovery .button-row a').first();
+        const link = p.locator('#recovery .button-row a[href$="?project=growmat"]');
         r.before = await state(p);
         for (const options of [{ modifiers: ['Control'] }, { button: 'middle' }]) {
             // Closing the first native tab can leave Chromium's input focus on

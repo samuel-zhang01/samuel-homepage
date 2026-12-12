@@ -8,6 +8,21 @@ The 4 October 2026 first-visitor and visibility reviews establish the current co
 
 Orbital Lab, Desk Arcade and Home Lab are the visual references for calm chrome and clear experiments. Keep warm reading paper, hard window shadows, recessed lists, complete explanations and scientific instrument colours. State colours still distinguish outcomes, uncertainties and errors beside their results; instructions and contribution sections stay visible.
 
+## Accent bars and window furniture
+
+The window title and the Find dialog use a centered label over a bounded 14px
+stripe band. The spectroscopy dialog uses the same treatment. Inside a window,
+the Projects tabs sit in a plain gray tray. Desk Accessories and the RUN/HACK
+masthead use warm paper with a single gray rule.
+
+| Role | Treatment in the portfolio |
+| --- | --- |
+| Selected file or document | Navy row and light text inside the list. |
+| Phone window switcher | A recessed gray control for one open window. With several windows open, navy identifies the current one. |
+| Expandable skill | A native disclosure triangle, a thin rule between rows, visible keyboard focus and a 44px minimum target. |
+| Instrument caption | Dark type on light gray for plot setup, state vectors and view descriptions. Series colours, legends and result states belong to their data. |
+| Arcade navigation | The phone tray uses gray, the selected game uses its own colour, and the scroll hint has space beside the buttons. The desktop cabinet has its dark surround. |
+
 ## Historical reference and visual evidence
 
 Apple’s *Macintosh Human Interface Guidelines* was first published in November 1992; the linked copy is a 1995 printing. It specifies 12-point Chicago for Roman system controls, with script-appropriate fonts and enough vertical space for other writing systems. Push buttons invert while pressed. A default button has a three-pixel outer black border separated by one white pixel. Pop-up menus show the current value and a triangle, retaining their font when opened. Color should communicate meaning and must not be the only cue. These are the historical anchors; the book does not prescribe this website’s CSS sizes or palette. [HIG, printed pp. 19–24, 60, 82–90, 204–207, 258–265][hig]
