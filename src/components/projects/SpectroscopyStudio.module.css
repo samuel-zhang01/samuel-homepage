@@ -92,13 +92,16 @@
   gap: 7px;
   margin: -1px -1px 3px;
   padding: 4px 6px;
-  border-bottom: 1px solid var(--s7-edge);
-  color: var(--s7-ink);
-  background: var(--s7-raised);
+  border: 1px solid #7d7e79;
+  color: #fff;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 4px, rgba(255, 255, 255, 0.05) 4px 5px),
+    var(--spec-blue);
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.28);
 }
 
 .panelCap span {
-  color: var(--s7-muted);
+  color: #aebde9;
   font-family: var(--s7-font-text);
   font-size: var(--s7-small);
 }
@@ -110,7 +113,7 @@
 
 .panelCap em {
   margin-left: auto;
-  color: var(--s7-muted);
+  color: #c9d4f5;
   font-size: var(--s7-small);
   font-style: normal;
   font-weight: 700;

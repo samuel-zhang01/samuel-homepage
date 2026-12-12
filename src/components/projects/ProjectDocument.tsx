@@ -76,7 +76,7 @@ export default function ProjectDocument({ slug, locale, onOpenApp, onBack, onGra
   };
   if (!project) return null;
   return <ProjectLocaleProvider locale={locale}><article className={`system7-project ${styles.document}`} data-embedded={embedded} lang={locale}>
-    <nav className={`s7-toolbar ${styles.toolbar}`} aria-label={t("Project navigation")}>
+    <nav className={`s7-toolbar s7-action-row ${styles.toolbar}`} aria-label={t("Project navigation")}>
       {project.websiteUrl && <a className={`s7-button is-primary ${styles.launchAction}`} href={project.websiteUrl} target="_blank" rel="noopener noreferrer">{t("Open live website")} ↗</a>}
       {hasDemo && <button className={`s7-button is-primary ${styles.launchAction}`} onClick={openDemo} title={t("Opens in a desktop window")}>{t("Open interactive demo")} ↗</button>}
       {hasLiveApp && <button className={`s7-button is-primary ${hasDemo ? "" : styles.launchAction}`} onClick={() => onOpenApp(project.systemApp!)} title={t("Opens in a desktop window")}>{t("Open application")} ↗</button>}
@@ -95,7 +95,7 @@ export default function ProjectDocument({ slug, locale, onOpenApp, onBack, onGra
     <ProjectCaseBrief project={project} locale={locale} onExplore={hasDemo ? openDemo : undefined} />
     {(hasReadingLinks || project.tools.length > 0) && <section className={styles.resources}>
       <h2>{t(hasReadingLinks ? "Read more" : "Built with")}</h2>
-      {hasReadingLinks && <nav className={styles.materials} aria-label={t("Read more")}>
+      {hasReadingLinks && <nav className={`s7-action-row ${styles.materials}`} aria-label={t("Read more")}>
         {project.systemApp && !hasLiveApp && !project.websiteUrl && <button className="s7-button" onClick={() => onOpenApp(project.systemApp!)}>{t("Open related application")} ↗</button>}
         {project.artifacts?.filter(artifact => artifact !== primaryPdf).map((artifact) => artifact.kind === "PDF" ? <button className={`s7-button ${project.demo ? "" : "is-primary"}`} key={artifact.href} onClick={() => openActivity?.({ slug, kind: "pdf", artifactHref: artifact.href })} title={t("Opens in a desktop window")}>{getProjectText(locale, artifact.label)} ↗</button> : <a className="s7-button" key={artifact.href} href={artifact.href} target="_blank" rel="noopener noreferrer">{getProjectText(locale, artifact.label)} ↗</a>)}
         {project.sourceUrl && project.access !== "proprietary" && <a className="s7-button" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">{t("View repository")} ↗</a>}
@@ -107,7 +107,7 @@ export default function ProjectDocument({ slug, locale, onOpenApp, onBack, onGra
     {project.privacyNote && !project.demo && <section className={styles.boundary}><h2>{t("About the demonstration")}</h2><p>{getProjectText(locale, project.privacyNote)}</p></section>}
     <details className={styles.secondaryActions}>
       <summary>{t("More actions")}</summary>
-      <div>
+      <div className="s7-action-row">
         {embedded && <a className="s7-button" href={`/${localeSlug(locale)}/projects?project=${encodeURIComponent(slug)}`} target="_blank" rel="noopener noreferrer">{t("Open in new tab")} ↗</a>}
         <button className="s7-button" onClick={() => onGraph(slug)}>{t("Connections")} ↗</button>
         <button className="s7-button is-share" onClick={share} title={t("Copy a link to share this project")}>{t("Share project")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1" /><path d="M15 8V4H4v11h4" /></svg></button>

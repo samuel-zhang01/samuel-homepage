@@ -804,7 +804,7 @@ function AboutApp({ openApp, locale, openSelectedProjects }: { openApp: (id: App
           <legend>Working style</legend>
           <p>I like getting into the technical details. I also like working with people and helping them do their best work.</p>
         </fieldset>
-        <div className="button-row">
+        <div className="button-row s7-action-row">
           <a className="mac-button" href={localeCvAssets[locale].src} download>Download CV</a>
           <button className="mac-button is-default" onClick={() => openApp("contact")}>Contact Samuel</button>
         </div>
@@ -879,7 +879,7 @@ function CareerProjectLinks({ originId, locale }: { originId: string; locale: Lo
 }
 
 function CvNavigation({ locale }: { locale: Locale }) {
-  return <nav className="button-row" aria-label={translateText(locale, "Explore the CV")}>
+  return <nav className="button-row s7-action-row" aria-label={translateText(locale, "Explore the CV")}>
     <a className="mac-button" href={`/${localeSlug(locale)}/experience`}>{translateText(locale, "Experience & career")}</a>
     <a className="mac-button" href={`/${localeSlug(locale)}/education`}>{translateText(locale, "Education & awards")}</a>
     <a className="mac-button" href={`/${localeSlug(locale)}/projects?view=map`}>{translateText(locale, "View relationship map")}</a>
@@ -902,7 +902,7 @@ function ProfileSkillEvidence({ skill, locale }: { skill: (typeof profileSkills)
   const openProject = useContext(ProjectOpenContext);
   const t = (source: string) => translateText(locale, source);
   return <div className="skill-capability__evidence">
-    <div className="button-row" role="group" aria-label={t("Project evidence")}>
+    <div className="button-row s7-action-row" role="group" aria-label={t("Project evidence")}>
       {skill.projectSlugs.map(slug => {
         const project = projects.find(item => item.slug === slug);
         if (!project) return null;
@@ -912,7 +912,7 @@ function ProfileSkillEvidence({ skill, locale }: { skill: (typeof profileSkills)
       })}
       <a className="mac-button" href={`/${localeSlug(locale)}/projects?view=map&node=${encodeURIComponent(`skill:${skill.id}`)}`}>{t("View relationship map")} →</a>
     </div>
-    {skill.relatedProjectSlugs?.length ? <div className="button-row" role="group" aria-label={t("Related subject context")}>
+    {skill.relatedProjectSlugs?.length ? <div className="button-row s7-action-row" role="group" aria-label={t("Related subject context")}>
       <span>{t("Related subject context")}: </span>
       {skill.relatedProjectSlugs.map(slug => {
         const project = projects.find(item => item.slug === slug);
@@ -1133,12 +1133,12 @@ function ContactApp({ openApp, locale }: { openApp: (id: AppId) => void; locale:
         <div className="contact-destination">
           <PixelIcon kind={contactIconKinds.call} />
           <div className="contact-destination-copy"><h4>30-minute call</h4><p>Book time with Samuel</p><p>Opens the booking page in a new tab.</p></div>
-          <div className="contact-actions"><ScheduleCallLink locale={locale} className="is-primary" compact /></div>
+          <div className="contact-actions s7-action-row"><ScheduleCallLink locale={locale} className="is-primary" compact /></div>
         </div>
         <div className="contact-destination">
           <PixelIcon kind={contactIconKinds.email} />
           <div className="contact-destination-copy"><h4>Email</h4><p className="contact-address">{email}</p></div>
-          <div className="contact-actions">
+          <div className="contact-actions s7-action-row">
             <a className="mac-button" href={`mailto:${email}`}>Write Email</a>
             <button type="button" className="mac-button" aria-live="polite" onClick={copyEmail}>{copyLabel}</button>
           </div>
@@ -1212,7 +1212,7 @@ function DocumentsApp({ locale }: { locale: Locale }) {
         </div>
         <PdfPreview key={activeDocument.id} src={activeDocument.src} title={translateText(locale, activeDocument.title)} locale={locale} />
         <div className="documents-context">
-          {activeDocument.id === "ai-cv" ? <CvNavigation locale={locale} /> : <nav className="button-row" aria-label={translateText(locale, "Explore the work")}>
+          {activeDocument.id === "ai-cv" ? <CvNavigation locale={locale} /> : <nav className="button-row s7-action-row" aria-label={translateText(locale, "Explore the work")}>
             {activeDocument.projectSlug ? <a className="mac-button" href={`/${localeSlug(locale)}/projects?project=${activeDocument.projectSlug}`}>{translateText(locale, "Open related project")} →</a> : null}
             <a className="mac-button" href={`/${localeSlug(locale)}/projects?view=map&node=${encodeURIComponent(`document:${activeDocument.id}`)}`}>{translateText(locale, "View relationship map")} →</a>
           </nav>}

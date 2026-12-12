@@ -159,6 +159,21 @@
 
 :is(.s7-button, .mac-button).is-default:focus-visible { outline-offset: 6px; }
 
+.s7-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--s7-space);
+}
+
+/* The window or document pane supplies the available width, including when resized. */
+@container (max-width: 620px) {
+  .s7-action-row > :is(a, button) {
+    flex: 1 1 max(var(--s7-action-min-width, 7.5rem), calc((100% - var(--s7-space)) / 2));
+    min-height: 44px;
+  }
+}
+
 .s7-toolbar {
   display: flex;
   flex-wrap: wrap;

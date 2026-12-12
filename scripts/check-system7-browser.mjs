@@ -306,6 +306,9 @@ try {
       }
       // The existing keyboard easter egg also reaches this overlay on phones,
       // whose optional Special menu is hidden. Use the real key sequence.
+      // Closing the last window restores desktop focus on the next frame.
+      // Let that finish before blurring, so the menu does not receive the arrows.
+      await page.waitForFunction(() => document.activeElement?.matches(".apple-menu, .desktop-icon"));
       await page.evaluate(() => document.activeElement?.blur());
       for (const key of ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"]) await page.keyboard.press(key);
       await windowIdentity(page, "secret", applicationIconKinds.secret);

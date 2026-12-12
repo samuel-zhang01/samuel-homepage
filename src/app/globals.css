@@ -1379,10 +1379,7 @@ html[data-reduce-effects="true"] *::after {
 }
 
 .button-row {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
   margin-top: auto;
   padding-top: 21px;
 }
@@ -1933,30 +1930,37 @@ html:lang(zh-TW) .career-record {
   overflow-wrap: anywhere;
 }
 
+.skill-capabilities { display: grid; gap: 10px; }
+
 .skill-capability {
   min-width: 0;
-  border-top: 1px solid var(--s7-shadow);
+  border: 1px solid var(--s7-edge);
+  background: var(--s7-paper);
   scroll-margin-top: 12px;
 }
 
 .skill-capability > summary {
   min-height: 44px;
-  padding: 10px 4px;
+  padding: 10px 12px;
   color: var(--s7-ink);
+  background: var(--s7-raised);
+  box-shadow: var(--s7-relief-raised);
   font: 700 var(--s7-text)/1.55 var(--system-font);
   cursor: pointer;
   overflow-wrap: anywhere;
 }
 
-.skill-capability > summary:hover,
-.skill-capability[open] > summary { background: var(--s7-surface); }
+.skill-capability[open] > summary { border-bottom: 1px solid var(--s7-edge); }
 .skill-capability > summary:focus-visible { outline: 2px dotted var(--s7-ink); outline-offset: -4px; }
 .skill-capability > p { margin: 12px; color: #444; font-size: var(--s7-text); line-height: 1.55; }
 .skill-capability__evidence { padding: 0 12px 12px; }
-.skill-capability__evidence .button-row { justify-content: flex-start; gap: 8px; padding-top: 0; }
+.skill-capability__evidence .button-row { justify-content: flex-start; padding-top: 0; }
+.skill-capability__evidence .button-row > span { flex-basis: 100%; }
 
 .skill-summary {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--s7-shadow);
   color: #444;
   font-size: var(--s7-text);
   line-height: 1.55;
@@ -2139,7 +2143,7 @@ html:lang(zh-TW) .career-record {
 .contact-destination-copy h4 { margin: 0; font-size: var(--s7-text); line-height: 1.4; }
 .contact-destination-copy p { margin: 3px 0 0; font-size: var(--s7-small); line-height: 1.45; }
 .contact-address { overflow-wrap: anywhere; }
-.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.contact-actions { --s7-action-min-width: 5.5rem; }
 .contact-actions :is(a, button) { min-height: 44px; }
 
 .contact-profiles {
@@ -2151,6 +2155,10 @@ html:lang(zh-TW) .career-record {
 
 .contact-profiles :is(a, button) { min-height: 44px; gap: 8px; padding: 8px; }
 .contact-location { margin: 16px 0 0; color: var(--s7-muted); font-size: var(--s7-small); line-height: 1.45; }
+
+@container contact-pane (min-width: 441px) {
+  .contact-actions > :is(a, button) { flex: none; }
+}
 
 @container contact-pane (max-width: 440px) {
   .contact-destination { grid-template-columns: var(--s7-icon-document) minmax(0, 1fr); }
@@ -4437,12 +4445,6 @@ html:lang(zh-TW) .career-record {
     box-shadow: none;
   }
 
-  .window-switcher button.is-active:only-child {
-    color: var(--s7-ink);
-    background: var(--s7-raised);
-    box-shadow: var(--s7-relief-inset);
-  }
-
   .window-switcher button > span:last-child {
     display: block;
     min-width: 0;
@@ -4458,10 +4460,6 @@ html:lang(zh-TW) .career-record {
     margin-top: 17px;
     padding-top: 0;
     justify-content: flex-end;
-  }
-
-  .button-row .mac-button {
-    min-height: 38px;
   }
 
   .coverd-hero,
@@ -4554,7 +4552,6 @@ html:lang(zh-TW) .career-record {
   }
 
   .games-sidebar {
-    position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
@@ -4562,9 +4559,7 @@ html:lang(zh-TW) .career-record {
     overflow: hidden;
     padding: 7px;
     border-right: 0;
-    border-bottom: 1px solid var(--s7-edge);
-    color: var(--s7-ink);
-    background: var(--s7-chrome);
+    border-bottom: 2px solid #111;
   }
 
   .games-menu {
@@ -4598,22 +4593,21 @@ html:lang(zh-TW) .career-record {
     margin: 0;
     padding: 5px 7px;
     scroll-snap-align: start;
-    color: var(--s7-ink);
-    border-color: var(--s7-edge);
-    background: var(--s7-raised);
-  }
-
-  .games-menu button.is-active {
-    background: var(--arcade-accent);
-    border-color: var(--s7-ink);
-    box-shadow: var(--s7-relief-inset);
   }
 
   .games-scroll-cue {
-    display: block;
-    color: var(--s7-muted);
-    font: var(--s7-small)/1.4 var(--s7-font-ui);
+    display: grid;
+    min-width: 44px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid #fff;
+    color: #181b37;
+    background: #f1c95e;
+    box-shadow: 2px 2px #000;
+    padding: 0 3px;
+    font: 700 var(--s7-small)/1.2 var(--system-mono);
     white-space: nowrap;
+    pointer-events: none;
   }
 
   .game-mini-icon,
@@ -5384,11 +5378,7 @@ html:lang(zh-TW) .career-record {
     overflow: visible;
   }
 
-  .documents-context > .button-row {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 8px;
-  }
+  .documents-context > .button-row { padding: var(--s7-space); }
 
   .documents-context > .button-row > a {
     min-height: 44px;

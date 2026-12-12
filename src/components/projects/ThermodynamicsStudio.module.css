@@ -91,13 +91,16 @@
   align-items: center;
   gap: 7px;
   padding: 4px 6px;
-  border-bottom: 1px solid var(--s7-edge);
-  color: var(--s7-ink);
-  background: var(--s7-raised);
+  border: 1px solid #777872;
+  color: #fff;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 4px, rgba(255, 255, 255, 0.05) 4px 5px),
+    var(--thermo-navy);
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.28);
 }
 
 .panelTitle > span {
-  color: var(--s7-muted);
+  color: #b3c0e7;
   font-family: var(--s7-font-text);
   font-size: var(--s7-small);
 }
@@ -109,7 +112,7 @@
 
 .panelTitle > em {
   margin-left: auto;
-  color: var(--s7-muted);
+  color: #cad3ef;
   font-size: var(--s7-small);
   font-style: normal;
   font-weight: 700;

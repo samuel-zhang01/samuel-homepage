@@ -82,9 +82,10 @@
   justify-content: space-between;
   gap: 18px;
   padding: 11px 20px;
-  border-bottom: 1px solid var(--s7-edge);
-  color: var(--s7-ink);
-  background: var(--s7-context-paper);
+  border-bottom: 3px double #111;
+  color: #111;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .035) 0 1px, transparent 1px 3px),
+    var(--paper);
 }
 
 .identity { display: flex; min-width: 0; align-items: center; gap: 12px; }
@@ -483,7 +484,7 @@
 }
 
 @container (max-width: 700px) {
-  .masthead { min-height: 58px; padding: 9px 12px; }
+  .masthead { min-height: 58px; padding: 9px 12px; background: var(--s7-accent-soft); }
   .identity > div > span { font-size: var(--s7-small); }
   .identity > div > strong { font-size: 15px; }
   .releaseStamp { display: none; }

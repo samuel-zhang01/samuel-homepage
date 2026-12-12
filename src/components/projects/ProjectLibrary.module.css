@@ -1,8 +1,8 @@
 .library { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; background: var(--s7-chrome); container: project-library / size; }
-.header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; padding: 12px 18px; background: var(--s7-surface); }
+.header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; padding: 12px 18px; border-bottom: 3px double var(--s7-edge); background: var(--s7-surface); box-shadow: var(--s7-relief-raised); }
 .header h1 { font-size: var(--s7-title); margin: 0; font-family: var(--s7-font-text); line-height: 1.2; }
 .header p { margin: 0; font-size: var(--s7-ui); line-height: 1.45; }
-.tabs { flex-shrink: 0; gap: 5px; padding: 9px 16px 0; }
+.tabs { flex-shrink: 0; gap: 5px; padding: 9px 16px 0; background: repeating-linear-gradient(90deg, var(--s7-chrome) 0 1px, var(--s7-recess) 1px 2px, var(--s7-chrome) 2px 4px); }
 .tabs > button { min-width: 130px; }
 .graph { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px; background: var(--s7-recess); box-shadow: var(--s7-relief-inset); }
 .graph[hidden] { display: none; }

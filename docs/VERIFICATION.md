@@ -1,5 +1,56 @@
 # Verification and maintenance
 
+## Navy controls and button layouts — 12 December 2026
+
+The revised proposal restores the original navy window switcher, raised
+Skills summaries, cabinet, patterned tabs and instrument captions. A pixel
+comparison of the resting Projects drawer in About at 320px and 1280px found
+differences only in its first three pixel columns. With keyboard focus, the
+drawer showed white type on `#11177a` and Enter opened Projects in Chromium
+and WebKit. Both single-window and multi-window phone switchers retained the
+navy current app.
+
+About, Skills, Documents, Contact and project windows share action-row
+spacing and compact wrapping. At 320px, the standalone Neural CFD document's
+Back button grew from 139px to the launch row's 284px. CV navigation fitted
+three buttons into two rows. Contact's two email commands measured 104×44px
+each on the phone, and the desktop retained both original label widths.
+The phone Arcade kept its navy and gold colours. Its scroll hint measured
+12px and cleared the rightmost game button.
+[Design guidance](SYSTEM7_DESIGN_BENCHMARK.md#navy-controls-and-button-placement)
+
+The final compiled build passed lint, TypeScript and the output budget
+(263.6 KiB initial JavaScript gzip). Prebuild covered icons, profile, graph,
+locales and the other static gates. Keyboard, control sizing, focus, current
+window and wrapping checks covered seven routes in five viewport/locale
+profiles across all four locales. The project catalogue verified the visible
+buttons in 112 action groups across all 43 documents in each of Chromium
+at 320px (English) and WebKit at 390px (Traditional Chinese). Every measured
+target fitted its row and was at least 44px in both dimensions. All 11
+profile journeys and four maintained WebKit mobile UI profiles passed.
+Phone measurements use browser emulation. Copy feedback was tested with a
+disposable clipboard stub.
+
+Two early checks ran before the requested DOM or focus style had settled.
+The catalogue now waits for hydration and the open disclosure. The focus
+check waits for its applied colour. An initial mobile UI run also sampled
+Search before it was visible in one landscape profile. That profile passed
+on the baseline and in the final maintained suite.
+
+The icon runner initially timed out at the final keyboard shortcut after a
+project window closed. Window closing returns focus on the next animation
+frame. The check now waits for the menu or desktop launcher to regain focus
+before sending the standalone shortcut. A separate close-and-reopen journey
+observed the Apple menu receive focus and the shortcut open the secret window
+at both 320px and 1440px. The corrected compiled audits passed all 188 identity
+states and 1,848 visible image decodes with zero image failures or page errors.
+
+The three-page visual comparison, original and revised screenshots, failed
+receipts and final checks are among 254 files read back and hash-verified in
+`~/.local/share/samuel-homepage/review-archive/system7-navy-controls-20261212.tar.gz`.
+The adjacent manifest contains the per-file hashes. Archive SHA-256
+`9de504f0e65d106d6a1ffcda43b76de749697c218834e82bd075d7e6f4376ceb`.
+
 ## System 7 accent-bar review — 12 December 2026
 
 The review starts at `683589f`, tagged `system7-before-harmonisation-20261212`.
@@ -22,7 +73,7 @@ previously covered the last game button. The revised tray gives the hint its
 own space at both ends. Skills retained keyboard-operated disclosures and a
 44px minimum target. The four scientific exhibits passed 16 Chromium/WebKit
 checks at 320px and 1440px for their revised captions and controls.
-[Design guidance](SYSTEM7_DESIGN_BENCHMARK.md#accent-bars-and-window-furniture)
+[Revised design guidance](SYSTEM7_DESIGN_BENCHMARK.md#navy-controls-and-button-placement)
 
 Prebuild and the optimized production build passed, including profile, graph,
 locales, icons and output budgets (263.6 KiB initial JavaScript gzip). The final

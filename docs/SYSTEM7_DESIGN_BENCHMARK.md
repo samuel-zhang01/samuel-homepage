@@ -8,20 +8,23 @@ The 4 October 2026 first-visitor and visibility reviews establish the current co
 
 Orbital Lab, Desk Arcade and Home Lab are the visual references for calm chrome and clear experiments. Keep warm reading paper, hard window shadows, recessed lists, complete explanations and scientific instrument colours. State colours still distinguish outcomes, uncertainties and errors beside their results; instructions and contribution sections stay visible.
 
-## Accent bars and window furniture
+## Navy controls and button placement
 
-The window title and the Find dialog use a centered label over a bounded 14px
-stripe band. The spectroscopy dialog uses the same treatment. Inside a window,
-the Projects tabs sit in a plain gray tray. Desk Accessories and the RUN/HACK
-masthead use warm paper with a single gray rule.
+The active phone window and selected Finder-style rows use the original
+navy fill with light text. The Projects drawer in About has a warm paper face
+and a navy prompt. Keyboard focus and hover invert the drawer. Its resting
+left edge matches the adjacent drawers.
 
 | Role | Treatment in the portfolio |
 | --- | --- |
-| Selected file or document | Navy row and light text inside the list. |
-| Phone window switcher | A recessed gray control for one open window. With several windows open, navy identifies the current one. |
-| Expandable skill | A native disclosure triangle, a thin rule between rows, visible keyboard focus and a 44px minimum target. |
-| Instrument caption | Dark type on light gray for plot setup, state vectors and view descriptions. Series colours, legends and result states belong to their data. |
-| Arcade navigation | The phone tray uses gray, the selected game uses its own colour, and the scroll hint has space beside the buttons. The desktop cabinet has its dark surround. |
+| Current app or file | Navy also identifies the only open app in the phone switcher. |
+| Peer actions | Use `.s7-action-row` for About actions, Skills evidence, document links, Contact actions and project action groups. It shares an 8px gutter and the existing beveled button faces. Wide panes use label-sized controls. In compact panes, two actions share a row when each has at least 7.5rem (5.5rem for the shorter Contact commands). A single action on a line fills the row. |
+| Project launch | The main launch keeps its outlined face and its own row in a compact document. Back, sharing and related links retain their existing labels and keyboard order. |
+| Expandable skill | A triangle in a raised rectangular summary with a 44px minimum target. The label for a group of related projects occupies its own line above the links. |
+| Arcade navigation | Use the dark cabinet and its selected-game colour. On phones the gold scroll hint has its own space beside the scrolling buttons. |
+
+Window and Find titles retain their bounded 14px stripe band. Desk Accessories,
+RUN/HACK and the scientific exhibits retain their original mastheads and captions.
 
 ## Historical reference and visual evidence
 
