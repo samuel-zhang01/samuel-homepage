@@ -1,5 +1,35 @@
 # Verification and maintenance
 
+## Navy controls production release — 12 December 2026
+
+The protected workflow deployed `ad885235e031a6c762fa4e893fd8d6540e6b5647`
+at 14:00 UTC. The main verification and deployment jobs both passed. The VPS
+activation receipt identifies the same revision and healthy image, with seven
+successful canary checks and seven release checks. The original version remains
+available on GitHub at `system7-before-harmonisation-20261212` (`683589f`).
+[Deployment run](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/48981334106)
+
+Before release, the About drawer showed a 3px navy left edge on all three public
+hostnames. After release, `me.samuelzhang.co.uk`, `samuelzhang.dev` and
+`www.samuelzhang.dev` served matching hashes for all four stylesheets on About.
+Each hostname passed certificate, homepage, Arcade, security-header and
+same-host HTTP-to-HTTPS redirect checks.
+
+Seven routes passed on each hostname in English desktop Chromium and
+Traditional Chinese WebKit at 320px, for 42 public route checks. The drawer
+edge was gone, the active phone switcher was navy with one or multiple windows
+open, and both buttons in the Neural CFD toolbar measured 284px wide on phones.
+The gold Arcade hint cleared the last game button. No page errors or horizontal
+document overflow were observed. Phone checks used browser emulation. An initial
+WebKit check sampled the toolbar before a button was visible on the UK host.
+The final check waited for a visible button and the screenshot waited for visible
+icons to load.
+
+The 40 release evidence files were read back and hash-verified in
+`~/.local/share/samuel-homepage/review-archive/navy-controls-production-20261212-ad88523.tar.gz`.
+The adjacent manifest records each file hash. The archive SHA-256 is
+`b8331eaea17b6d4e5289bffc06bfa2bac4846dfc5414d1feebfb4b97d64213fd`.
+
 ## Navy controls and button layouts — 12 December 2026
 
 The revised proposal restores the original navy window switcher, raised

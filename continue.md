@@ -1,15 +1,17 @@
 # Continue here
 
-The revised 12 December design is on `design/system7-navy-controls`. It keeps
+The 12 December navy-controls design shipped at 14:00 UTC as `ad88523` on
+`me.samuelzhang.co.uk`, `samuelzhang.dev` and `www.samuelzhang.dev`. It keeps
 the navy selection, raised Skills controls, original cabinet and instrument
 colours. The permanent 3px navy edge on About’s Projects drawer is gone. About,
 Skills, Documents, Contact and project windows share button spacing and wrapping.
-[Navy controls and visual comparisons](docs/VERIFICATION.md#navy-controls-and-button-layouts--12-december-2026)
+[Production checks](docs/VERIFICATION.md#navy-controls-production-release--12-december-2026)
+· [Design and visual comparisons](docs/VERIFICATION.md#navy-controls-and-button-layouts--12-december-2026)
 
 The first, grayer proposal and its 21-page visual audit are preserved at
 `54bdb4a` on `design/system7-harmonisation`. The original homepage is tagged
 `system7-before-harmonisation-20261212` at `683589f` and was restored from a
-standalone Git bundle. The last deployed application revision is `8e24047`.
+standalone Git bundle. The recovery tag is also on GitHub.
 [First design review](docs/VERIFICATION.md#system-7-accent-bar-review--12-december-2026)
 
 Minefield shipped on 4 December at production revision `8e24047`. The VPS

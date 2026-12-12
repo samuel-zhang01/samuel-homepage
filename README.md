@@ -50,10 +50,12 @@ uses display-timed animation, starts paused, and respects reduced-motion setting
 
 The desktop, project archive and mobile Note Pad were recaptured on 5 October
 2026 from a production build of that day's checkout. The orbital image and
-animation remain earlier reference captures. The latest production application is
-`fc517a8`, released on 13 November 2026 through the
-[protected workflow](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/43353293491).
-It retains the startup sequence while preparing useful assets, reduces phone
+animation remain earlier reference captures. The 12 December 2026 release
+(`ad88523`) keeps the navy selection and unifies button layout across the
+profile and project windows. The drawer and phone controls were verified on
+both public domains. [Production checks](docs/VERIFICATION.md#navy-controls-production-release--12-december-2026)
+
+The 13 November mobile release retains the startup sequence while preparing useful assets, reduces phone
 image loading, improves window navigation and game layouts, and repairs game
 focus, first moves and session preservation. Public phone checks pass in all four
 languages across Chromium and WebKit; the exact healthy revision and served icon
