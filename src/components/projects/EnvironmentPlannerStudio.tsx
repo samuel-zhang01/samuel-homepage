@@ -274,7 +274,7 @@ function resolveTensorFlow(profile: Profile, blocked: boolean, mode: PlannerMode
       verification:
         mode === "source" ? "Import and list physical GPU devices" : "Treat Metal acceleration as unproven until a physical-device probe passes",
       tone: "warning",
-      note: "The source does not install a separate tensorflow-metal package, so the acceleration claim needs runtime evidence.",
+      note: "The installer omits the separate tensorflow-metal package. Check which devices TensorFlow detects on the Mac.",
     };
   }
 
@@ -378,7 +378,7 @@ function resolvePlan(profile: Profile, mode: PlannerMode, locale: Locale): Resol
       {
         id: "runtime-evidence",
         tone: "warning",
-        title: "Runtime not evidenced",
+        title: "Platform tests missing",
         detail: "The repository contains implementation logic, but no CI job or retained installation log that demonstrates all platform branches.",
       },
     );
@@ -760,7 +760,7 @@ function failureNarrative(failure: FailureId, failedPackage: CorePackage, plan: 
       outcome: "SUPPLY-CHAIN GATE",
       tone: "blocked" as const,
       headline: "Unreviewed remote execution is blocked before launch",
-      detail: "The adaptation requires a versioned installer that can be reviewed, plus integrity evidence. It intentionally does not generate or execute a replacement command.",
+      detail: "The planner requires a versioned installer and its checksum before this step can proceed.",
       trace: ["installer provenance → missing", "checksum → missing", "execution → blocked"],
     },
   };

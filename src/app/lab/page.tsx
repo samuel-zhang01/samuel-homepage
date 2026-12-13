@@ -3,7 +3,7 @@ import SystemSevenDesktop from "@/components/SystemSevenDesktop";
 
 export const metadata = sectionMetadata("/lab", {
   title: "Home Lab",
-  description: "A documented private-infrastructure inventory and source-audited six-service Compose exhibit.",
+  description: "Explore my home lab and try a six-service map based on its Docker Compose configuration.",
 });
 
 export default function LabPage() {

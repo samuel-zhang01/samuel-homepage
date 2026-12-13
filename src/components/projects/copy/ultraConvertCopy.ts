@@ -56,17 +56,17 @@ export const ultraConvertCopy = {
     "获取 UltraConvert",
     "取得 UltraConvert"
   ],
-  "Download the Mac preview": [
-    "下载 Mac 预览版",
-    "下載 Mac 預覽版"
+  "Download for Mac": [
+    "下载 Mac 版",
+    "下載 Mac 版"
   ],
   "Install and start": [
     "安装并开始使用",
     "安裝並開始使用"
   ],
-  "v1.6.0 · Apple Silicon · engines installed separately": [
-    "v1.6.0 · Apple Silicon · 转换引擎另行安装",
-    "v1.6.0 · Apple Silicon · 轉換引擎另行安裝"
+  "macOS 13+ · Tested on Apple Silicon. The download includes an Intel build. Install conversion engines separately.": [
+    "macOS 13 及以上版本。已在 Apple Silicon 上测试，下载包也包含 Intel 版本。转换引擎需另行安装。",
+    "macOS 13 或更新版本。已在 Apple Silicon 上測試，下載檔也包含 Intel 版本。轉檔引擎需另行安裝。"
   ],
   "Explore UltraConvert": [
     "体验 UltraConvert",

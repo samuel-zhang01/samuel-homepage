@@ -55,18 +55,18 @@ export function ItalianLearningStudio() {
   return <ProjectCopy copy={italianCopy}><DemoWindow
     appName="Parliamo!"
     title="A small Italian learning day"
-    status="Disposable practice"
+    status="October 2026 sample"
     purpose="Turn class material into a daily route: guided lessons, grammar practice and later recall."
     tryThis="Compare a supported and an intensive day at 30, 45 or 60 minutes. Then try the grammar gap with and without a hint."
     watchFor="Time blocks follow the selected programme. A supported correction counts as practice while the first attempt stays intact."
-    footer={<span>48 sources · 36 missions · 28 grammar units · 224 exercises · 3 programmes</span>}
+    footer={<span>October 2026 edition · 48 sources · 36 missions · 28 grammar units · 224 exercises</span>}
   >
     <div className={styles.studio}>
       <div className={styles.actions}>
         <a className="s7-button is-primary" href="https://italian.samuelzhang.co.uk" target="_blank" rel="noreferrer">Open the learning portal</a>
         <MacButton onClick={reset}>Reset demo</MacButton>
       </div>
-      <p className={styles.note}>These are temporary illustrative samples of the live portal. This window does not save progress. The full app saves plans, drafts, vocabulary and practice in your browser, with a downloadable backup.</p>
+      <p className={styles.note}>This sample recreates a study day from the October 2026 edition. Progress lasts until you close the window. The full portal saves your work in your browser and lets you download a backup.</p>
       <section className={styles.paper} aria-labelledby="academy-plan-title">
         <h3 id="academy-plan-title">Choose a longer study day</h3>
         <p>Explore the first study day of each programme. The same budget makes different room for grammar when the day has one or two units.</p>
@@ -195,8 +195,8 @@ export function ItalianLearningStudio() {
       </section> : null}
       <aside className={styles.paper}>
         <h3>Practice alongside your materials</h3>
-        <p>The live portal links 48 source PDFs and presentations to 36 missions, 28 grammar units and 224 varied exercises. Three study programmes offer supported A1, intensive preparation and grammar repair.</p>
-        <p>It also offers personal word banks, tense checks and 936 page or slide companions. Some companions are reference guidance rather than exercises. Personal writing is self-checked; the preparation check is not a language certificate.</p>
+        <p>The October edition paired 48 class files with 36 missions, 28 grammar units and 224 exercises. Its three programmes offered guided A1 study, intensive preparation and grammar revision.</p>
+        <p>That edition also included personal word banks, tense checks and guides to 936 pages and slides. Some guides offered practice and others supplied reading notes. Learners checked their own writing.</p>
         <p>Class files and learner data stay private. These portfolio samples use a few original tasks; the full portal contains the complete practice paths. Earlier downloadable workbooks remain supplementary practice.</p>
       </aside>
     </div>

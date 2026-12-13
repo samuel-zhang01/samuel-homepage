@@ -389,13 +389,13 @@ export const innovationModelsStudioCopy = {
     "归一化份额",
     "歸一化份額"
   ],
-  "Evidence-pressure mismatch": [
-    "证据与压力不匹配",
-    "證據與壓力不匹配"
+  "Pressure is ahead of readiness": [
+    "推进压力超过准备程度",
+    "推進壓力超過準備程度"
   ],
-  "What decision can be delayed, reduced or staged while the weakest evidence gap is tested?": [
-    "在验证最薄弱的证据缺口时，哪些决策可以推迟、缩小或分阶段实施？",
-    "在驗證最薄弱的證據缺口時，哪些決策可以推遲、縮小或分階段實施？"
+  "Which decision could wait while the team tests its least certain assumption?": [
+    "团队在检验最不确定的假设时，哪项决策可以暂缓？",
+    "團隊在檢驗最不確定的假設時，哪項決策可以暫緩？"
   ],
   "Bridge is the live question": [
     "当前问题是如何衔接",
@@ -441,9 +441,9 @@ export const innovationModelsStudioCopy = {
     "Orbit 项目",
     "Orbit 項目"
   ],
-  "Evidence maturity": [
-    "证据成熟度",
-    "證據成熟度"
+  "How well the idea has been tested": [
+    "想法的测试充分程度",
+    "構想的測試充分程度"
   ],
   "Integration readiness": [
     "整合准备度",
@@ -465,9 +465,9 @@ export const innovationModelsStudioCopy = {
     "推迟整合",
     "推遲整合"
   ],
-  "Strengthen evidence": [
-    "增强证据",
-    "增強證據"
+  "Raise testing score": [
+    "提高测试分数",
+    "提高測試分數"
   ],
   "Reset scenario": [
     "重置场景",

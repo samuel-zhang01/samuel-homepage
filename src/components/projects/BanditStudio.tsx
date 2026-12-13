@@ -916,7 +916,7 @@ export function BanditStudio() {
                     const description = entry.policy === "epsilon"
                       ? "Fixed random exploration plus greedy empirical means."
                       : entry.policy === "ucb1"
-                        ? <>Optimism bonus <MathEquation tex={String.raw`\sqrt{\frac{2\log t}{n_a}}`} display={false} /> shrinks with evidence.</>
+                        ? <>Optimism bonus <MathEquation tex={String.raw`\sqrt{\frac{2\log t}{n_a}}`} display={false} /> is smaller for an arm sampled more often at the same round.</>
                         : <>Sample <MathEquation tex={String.raw`\operatorname{Beta}(\text{successes}+1,\text{failures}+1)`} display={false} />, then act greedily.</>;
                     return (
                       <article key={entry.policy}>

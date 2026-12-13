@@ -699,7 +699,7 @@ function OverviewView({ range, accountId, rangeLedger, allTransfers, anomalies }
           <div className={styles.panelTitle}><div><span>DETERMINISTIC INTELLIGENCE</span><h3 id="finance-signals-title">Explainable signals</h3></div></div>
           <ul className={styles.signalStack}>
             <li><span className={styles.signalGood}>✓</span><div><strong>{scopedTransfers.length} transfer groups neutralised</strong><p>{money(moved)} moved once between accounts; both legs stay outside income and spending.</p></div></li>
-            <li><span className={anomalies.length ? styles.signalWarn : styles.signalGood}>{anomalies.length || "✓"}</span><div><strong>{anomalies.length ? "Review queue has evidence" : "No anomalies at this threshold"}</strong><p>{anomalies[0]?.reason ?? "Category z-score and two-day duplicate checks are clear."}</p></div></li>
+            <li><span className={anomalies.length ? styles.signalWarn : styles.signalGood}>{anomalies.length || "✓"}</span><div><strong>{anomalies.length ? "Transactions to review" : "No anomalies at this threshold"}</strong><p>{anomalies[0]?.reason ?? "Category z-score and two-day duplicate checks are clear."}</p></div></li>
             <li><span className={styles.signalGood}>✓</span><div><strong>Bank balances reconcile</strong><p>Opening + normalised movements = closing. The investment CSV is treated as a cash ledger.</p></div></li>
           </ul>
         </section>
@@ -817,7 +817,7 @@ function LedgerView({ rangeLedger, defaultTransfers, anomalies }: {
               <div><dt>Category</dt><dd>{selected.category} <span>{selected.confidence}% · {selected.categorySource}</span></dd></div>
               <div><dt>Budget treatment</dt><dd>{sourceStatus(selected)}</dd></div>
               <div><dt>Transfer group</dt><dd>{transferIds.get(selected.id) ?? "Not matched"}</dd></div>
-              <div><dt>Anomaly evidence</dt><dd>{anomalyReasons.get(selected.id)?.map((reason) => projectText(locale, financeCopy, reason)).join("; ") ?? "No flag at selected threshold"}</dd></div>
+              <div><dt>Why this transaction was flagged</dt><dd>{anomalyReasons.get(selected.id)?.map((reason) => projectText(locale, financeCopy, reason)).join("; ") ?? "No flag at selected threshold"}</dd></div>
             </dl>
             <div className={styles.signatureBox}><span>TRANSACTION IDENTITY</span><code>{dedupeShape(selected)}</code><p>A provider transaction ID identifies a row when available. Otherwise its date, amount, description and occurrence within the statement form the duplicate check.</p></div>
           </div>
@@ -858,7 +858,7 @@ function RecurringView() {
         <PlotPanHint />
         <div className={styles.patternTableWrap} role="region" aria-label="Recurring candidates" tabIndex={0}>
           <table className={styles.patternTable}>
-            <thead><tr><th>Merchant</th><th>Category</th><th>Cadence</th><th>Median gap</th><th>Typical</th><th>Monthly equivalent</th><th>Evidence</th><th>Status</th></tr></thead>
+            <thead><tr><th>Merchant</th><th>Category</th><th>Cadence</th><th>Median gap</th><th>Typical</th><th>Monthly equivalent</th><th>Payment days · regularity</th><th>Status</th></tr></thead>
             <tbody>
               {patterns.map((pattern) => (
                 <tr key={pattern.merchant}>
@@ -872,7 +872,7 @@ function RecurringView() {
                   <td><span className={pattern.status === "price_change" ? styles.priceChange : styles.activePattern}>{pattern.status === "price_change" ? "PRICE CHANGE" : "ACTIVE"}</span></td>
                 </tr>
               ))}
-              {!patterns.length && <tr><td colSpan={8} className={styles.emptyState}>No candidates pass these settings. Loosen the cadence tolerance or evidence thresholds.</td></tr>}
+              {!patterns.length && <tr><td colSpan={8} className={styles.emptyState}>No recurring payments match. Widen the monthly tolerance or lower the minimum count or regularity.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -893,7 +893,7 @@ function TransfersView() {
       <section className={`${styles.financePanel} ${styles.transferControls}`} aria-labelledby="transfer-model-title">
         <div className={styles.panelTitle}><div><span>CONFIGURABLE PRECISION</span><h3 id="transfer-model-title">Cross-account matcher</h3></div></div>
         <label><span>Date window <strong>{`±${windowDays} ${windowDays === 1 ? "day" : "days"}`}</strong></span><input type="range" min={0} max={5} step={1} value={windowDays} onChange={(event) => setWindowDays(Number(event.target.value))} /></label>
-        <label className={styles.checkControl}><input type="checkbox" checked={requireEvidence} onChange={(event) => setRequireEvidence(event.target.checked)} /><span><strong>Require descriptor evidence</strong><small>Generic “account move”, “funding” or “settlement” tokens. Amount equality remains mandatory.</small></span></label>
+        <label className={styles.checkControl}><input type="checkbox" checked={requireEvidence} onChange={(event) => setRequireEvidence(event.target.checked)} /><span><strong>Require a transfer keyword</strong><small>Look for “account move”, “portfolio funding”, “card settlement” or “self transfer” in either description. Both amounts must match.</small></span></label>
         <div className={styles.matchFormula}><span>SCORE</span><MathEquation tex={String.raw`10-|\Delta d|+5\,\mathbf{1}_{\mathrm{descriptor}}`} label="Transfer matching score" /><p>Greedy one-to-one matching prevents an incoming row from being reused. Same-account pairs are rejected.</p></div>
         <div className={styles.transferMetrics}>
           <div><span>MATCHES</span><strong>{matches.length}</strong></div>
@@ -903,7 +903,7 @@ function TransfersView() {
       </section>
 
       <section className={styles.financePanel} aria-labelledby="transfer-flow-title">
-        <div className={styles.panelTitle}><div><span>ROUTE EVIDENCE</span><h3 id="transfer-flow-title">Matched money flows</h3></div><span className={styles.rowCount}>excluded from budget</span></div>
+        <div className={styles.panelTitle}><div><span>BETWEEN ACCOUNTS</span><h3 id="transfer-flow-title">Matched money flows</h3></div><span className={styles.rowCount}>excluded from budget</span></div>
         <div className={styles.transferFlows}>
           {matches.map((match) => (
             <article key={match.id}>
@@ -912,7 +912,7 @@ function TransfersView() {
                 <div><i style={{ width: `${Math.max(12, (match.amount / maxAmount) * 100)}%` }} /><b>→</b></div>
                 <span>{accountFor(match.incoming.accountId).shortLabel}</span>
               </div>
-              <div className={styles.transferDetail}><strong>{money(match.amount)}</strong><span>{match.days}d gap · score {match.score} · {match.evidence ? "descriptor evidence" : "amount/date only"}</span><code>{match.id}</code></div>
+              <div className={styles.transferDetail}><strong>{money(match.amount)}</strong><span>{match.days}d gap · score {match.score} · {match.evidence ? "transfer keyword found" : "amount/date only"}</span><code>{match.id}</code></div>
             </article>
           ))}
           {!matches.length && <p className={styles.emptyState}>No pairs pass this configuration.</p>}
@@ -1029,7 +1029,7 @@ export function FinanceStudio() {
           <div className={styles.thresholdStrip}>
             <span>Category anomaly threshold</span>
             {[2, 3, 4].map((threshold) => <button type="button" key={threshold} className={anomalyThreshold === threshold ? styles.active : ""} onClick={() => setAnomalyThreshold(threshold)} aria-pressed={anomalyThreshold === threshold}>{threshold}σ</button>)}
-            <small>{`Flagged records: ${anomalies.length}, including duplicate evidence`}</small>
+            <small>{`Flags: ${anomalies.length} (includes possible duplicates)`}</small>
           </div>
         )}
         {view === "wealth" && <WealthView />}

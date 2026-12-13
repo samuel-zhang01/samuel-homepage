@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
   // Permit the public HTTPS hostnames as well as trusted LAN development
   // origins. Production requests are additionally host-checked in middleware.
   allowedDevOrigins: ["127.0.0.1", "host.docker.internal", "192.168.*.*", "10.*.*.*", "me.samuelzhang.co.uk", "samuelzhang.dev", "www.samuelzhang.dev"],
+  // The desktop updates the active window’s metadata as soon as it mounts.
+  // Put route metadata in the initial head before that update can run.
+  htmlLimitedBots: /.*/,
   output: "standalone",
   poweredByHeader: false,
   reactStrictMode: true,

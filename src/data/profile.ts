@@ -28,7 +28,7 @@ export type ProfileEducation = {
   title: string;
   institution: string;
   period: string;
-  result: string;
+  result?: string;
   modules: string[];
   description: string;
   achievements: string[];
@@ -80,8 +80,8 @@ export const profileExperiences: ProfileExperience[] = [
     role: "Founder & Product Lead · Part-time",
     company: "COVERD",
     location: "London",
-    copy: "Developed early company-aware voice-interview experiments, then evolved that research into COVERD’s current product: an ATS-connected recruitment-intelligence layer that reviews applications across specialist dimensions, enriches evidence with automated voice interviews and returns reasoned shortlists while recruiters keep the decision.",
-    detail: "Led early discovery with four design partners and pivoted from candidate-side CV tooling. By April 2026, tested three voice-interview architectures across 20 candidate interviews; voice enrichment remains optional when application evidence is incomplete.",
+    copy: "I built COVERD to help recruiters review job applications. It connects to their applicant tracking system and explains why each candidate made the shortlist. Recruiters make the final decision.",
+    detail: "After working with four design partners, I shifted from tools for jobseekers to tools for recruiters. By April 2026, I had tested three voice-interview designs across 20 candidate interviews. Recruiters can use a voice interview when an application leaves a question open.",
     tag: "FOUNDER",
   },
   {
@@ -91,7 +91,7 @@ export const profileExperiences: ProfileExperience[] = [
     role: "Web Application Developer & Product Owner · Part-time",
     company: "Pfizer Analytical R&D",
     location: "London",
-    copy: "Owned the roadmap and stakeholder adoption for GROWMAT, an internal enterprise product. Its external showcase documents the architecture and outcomes; live data, source code, credentials and non-public operating context remain private.",
+    copy: "After my placement, I stayed on part-time to lead development of GROWMAT. The lab team switched from its spreadsheet to GROWMAT for day-to-day planning.",
     tag: "PRODUCT",
   },
   {
@@ -101,8 +101,8 @@ export const profileExperiences: ProfileExperience[] = [
     role: "Data Analyst Undergraduate",
     company: "Pfizer Analytical R&D",
     location: "Sandwich",
-    copy: "Built and delivered GROWMAT within a regulated R&D environment, improving an internal planning process and supporting wider product adoption. Its external showcase is public; live company data, source code, credentials and non-public operating context remain private. Also explored scientific modelling workflows for pharmaceutical research.",
-    detail: "Worked across product discovery, full-stack delivery, reliability and change management. Pharmaceutical modelling datasets, parameters and results remain confidential.",
+    copy: "I built GROWMAT with Pfizer’s Analytical R&D team to help them plan workloads and see how much capacity they had. I also explored how modelling could support pharmaceutical research.",
+    detail: "The external showcase explains how GROWMAT works. The pharmaceutical modelling data, parameters and results remain private.",
     tag: "DATA",
   },
   {
@@ -152,10 +152,9 @@ export const profileEducation: ProfileEducation[] = [
   {
     id: "imperial", mark: "ICL", title: "MSc AI Applications & Innovation",
     institution: "Imperial College London", period: "Sep 2025 — Sep 2026",
-    result: "Predicted Distinction",
     modules: ["Deep Learning", "AI Safety", "Innovation Management", "Machine Learning in Medical Imaging", "Machine Learning in Climate Change"],
     description: "Applied AI study connecting model development, safety and the practical work of introducing new technology. The linked archive includes medical imaging, scientific machine learning, evaluation and venture-design projects.",
-    achievements: ["Degree result recorded in the CV as Predicted Distinction.", "Research and coursework span microrobot perception, MRI reconstruction, fluid-flow surrogates and decisions under uncertainty."],
+    achievements: ["Research and coursework span microrobot perception, MRI reconstruction, fluid-flow surrogates and decisions under uncertainty."],
     sourceIds: ["cv", "archive:microrobot-vision", "archive:trustworthy-mri-reconstruction", "archive:neural-cfd-surrogates"],
   },
   {
@@ -170,10 +169,10 @@ export const profileEducation: ProfileEducation[] = [
 ];
 
 export const profileSkillGroups = [
-  { id: "applied-ai", title: "Applied AI & Recruitment Systems", summary: "Application evidence, specialist evaluation and human decisions connected in one product." },
-  { id: "engineering", title: "Software & Product Engineering", summary: "Interfaces, services and data models shaped around an inspectable workflow." },
-  { id: "evaluation", title: "Search, Data & Evaluation", summary: "Baselines, provenance and failure analysis that explain what a model can support." },
-  { id: "infrastructure", title: "Infrastructure & Delivery", summary: "Connected services, repeatable environments and explicit recovery limits." },
+  { id: "applied-ai", title: "Applied AI & Recruitment Systems", summary: "How COVERD reviews applications, follows up with candidates and helps recruiters build a shortlist." },
+  { id: "engineering", title: "Software & Product Engineering", summary: "The interfaces, APIs and databases behind my applications." },
+  { id: "evaluation", title: "Search, Data & Evaluation", summary: "How I compare models, choose test data and investigate errors." },
+  { id: "infrastructure", title: "Infrastructure & Delivery", summary: "How I connect services, set up GPU environments and plan database backups." },
   { id: "scientific", title: "Scientific & Quantitative Computing", summary: "Computational models grounded in chemistry, experiment design and numerical checks." },
   { id: "product", title: "Product, Leadership & Adoption", summary: "Discovery, product ownership and teaching that help people use technical work." },
 ];
@@ -183,13 +182,13 @@ export const profileSkillGroups = [
 export const profileSkills: ProfileSkill[] = [
   {
     id: "ai-orchestration", group: "applied-ai", title: "Multi-agent application review",
-    description: "COVERD reviews applications across specialist dimensions and retains supporting evidence for recruiter inspection.",
+    description: "COVERD checks different parts of an application and links each recommendation to the material a recruiter can read.",
     projectSlugs: ["coverd-ai"], originIds: ["coverd"], conceptIds: ["language-applications", "human-review"], sourceIds: ["cv", "archive:coverd-ai"],
   },
   {
-    id: "voice-interviews", group: "applied-ai", title: "Voice interviews & evidence gathering",
-    description: "Three voice-interview architectures were tested across 20 candidate interviews by April 2026; the current product uses optional interviews to fill application evidence gaps.",
-    projectSlugs: ["coverd-yasa", "coverd-ai"], originIds: ["coverd"], conceptIds: ["language-applications"], sourceIds: ["cv", "archive:coverd-yasa"],
+    id: "voice-interviews", group: "applied-ai", title: "Voice interviews",
+    description: "By April 2026, I had tested three designs across 20 candidate interviews. COVERD can ask follow-up questions when a recruiter needs more detail.",
+    projectSlugs: ["coverd-ai"], originIds: ["coverd"], conceptIds: ["language-applications"], sourceIds: ["cv", "archive:coverd-ai"],
   },
   {
     id: "human-oversight", group: "applied-ai", title: "Human review & responsible AI",
@@ -208,8 +207,8 @@ export const profileSkills: ProfileSkill[] = [
   },
   {
     id: "data-modelling", group: "engineering", title: "SQL, PostgreSQL & data modelling",
-    description: "The GROWMAT showcase documents ten source datasets feeding eleven governed tables, scheduled calculations and capacity views.",
-    projectSlugs: ["growmat", "home-automation-stack"], originIds: ["pfizer", "pfizer-placement"], conceptIds: ["scheduling", "infrastructure"], sourceIds: ["cv", "growmat-showcase"],
+    description: "In GROWMAT, ten datasets feed eleven PostgreSQL tables used to calculate workloads and available capacity. In YASA, the database connects bookings to attendees and reserved time slots.",
+    projectSlugs: ["growmat", "coverd-yasa"], originIds: ["pfizer", "pfizer-placement", "coverd"], conceptIds: ["scheduling", "infrastructure"], sourceIds: ["growmat-showcase", "archive:coverd-yasa"],
   },
   {
     id: "retrieval-ranking", group: "evaluation", title: "Retrieval, document intelligence & ranking",
@@ -223,8 +222,8 @@ export const profileSkills: ProfileSkill[] = [
   },
   {
     id: "causal-evaluation", group: "evaluation", title: "Causal & off-policy evaluation",
-    description: "The off-policy laboratory compares causal assumptions, propensity weighting and evaluation methods through reproducible experiments.",
-    projectSlugs: ["causal-ope-lab"], originIds: ["imperial"], conceptIds: ["causal-inference", "evaluation"], sourceIds: ["archive:causal-ope-lab"],
+    description: "In my Imperial coursework I studied how adjusting for different variables changes a causal estimate. In week 11 of my independent STUDY-RL course, I compared five ways of estimating a new policy’s performance from earlier decisions.",
+    projectSlugs: ["causal-ope-lab", "study-rl"], originIds: ["imperial", "personal-projects"], conceptIds: ["causal-inference", "evaluation"], sourceIds: ["archive:causal-ope-lab", "archive:study-rl"],
   },
   {
     id: "containers", group: "infrastructure", title: "Docker, Linux & Proxmox",
@@ -233,13 +232,13 @@ export const profileSkills: ProfileSkill[] = [
   },
   {
     id: "recovery", group: "infrastructure", title: "Backups, reliability & recovery",
-    description: "GROWMAT documents scheduled backups and retention. The home-lab audit exposes restore-testing and recovery-evidence gaps rather than treating a backup schedule as proof of recovery.",
+    description: "GROWMAT scheduled daily database backups with 180 days of retention. My home lab has a restore script, but I have no recorded restore-test result for the setup shown here.",
     projectSlugs: ["browser-view", "growmat", "home-automation-stack"], originIds: ["pfizer", "personal-projects"], conceptIds: ["recovery", "evaluation"], sourceIds: ["archive:browser-view", "growmat-showcase", "archive:home-automation-stack"],
   },
   {
     id: "accelerators", group: "infrastructure", title: "Accelerator & scientific environments",
     description: "The environment planner checks accelerator compatibility. GROMACS work covers GPU-capable container setup and topology preprocessing, with its scope recorded separately from earlier research.",
-    projectSlugs: ["deep-learning-environment-resolver", "gromacs-hpc"], originIds: ["personal-projects"], conceptIds: ["recovery", "quantum"], sourceIds: ["archive:deep-learning-environment-resolver", "archive:gromacs-hpc"],
+    projectSlugs: ["deep-learning-environment-resolver", "gromacs-hpc"], originIds: ["personal-projects"], conceptIds: ["recovery", "infrastructure"], sourceIds: ["archive:deep-learning-environment-resolver", "archive:gromacs-hpc"],
   },
   {
     id: "scientific-programming", group: "scientific", title: "Julia, MATLAB & scientific Python",
@@ -258,7 +257,7 @@ export const profileSkills: ProfileSkill[] = [
   },
   {
     id: "product-discovery", group: "product", title: "Customer discovery & product ownership",
-    description: "COVERD discovery involved four design partners and a product pivot. GROWMAT work combined roadmap ownership, stakeholder adoption and delivery in regulated R&D.",
+    description: "At COVERD, conversations with four design partners changed who we built the product for. At Pfizer, I led development of GROWMAT after my placement. The lab team used it for day-to-day planning.",
     projectSlugs: ["coverd-ai", "growmat"], relatedProjectSlugs: ["ai-venture-reasoning"], originIds: ["coverd", "pfizer", "pfizer-placement"], conceptIds: ["innovation", "governance"], sourceIds: ["cv", "growmat-showcase", "archive:coverd-ai"],
   },
   {

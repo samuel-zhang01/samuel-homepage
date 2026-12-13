@@ -26,14 +26,14 @@ const PILLARS = [
     short: "Lead share",
     label: "Historical lead share",
     colour: "#16705a",
-    description: "Availability-attested, recency-aware lead/follow evidence—not a statement of current appetite.",
+    description: "Past placements show when an insurer led or followed. A broker still needs to check its current appetite.",
   },
   {
     key: "quality",
     short: "Quality",
     label: "Wording / quality",
     colour: "#a65f00",
-    description: "Included only when evidence is market-conditional; otherwise it stays unassessed.",
+    description: "Wording is assessed only when the clauses can be linked to this insurer.",
   },
 ] as const;
 
@@ -119,7 +119,7 @@ const SCENARIOS: Scenario[] = [
         evidence: {
           trading: "Good synthetic placement history, with fewer exact territory peers.",
           appetite: "High recency-weighted synthetic lead share for this class and region.",
-          quality: "Synthetic clause-role evidence suggests a close fit, pending human review.",
+          quality: "The example clauses appear to fit this risk. A broker still needs to read them.",
         },
         reliability: 0.82,
         authorityVerified: true,
@@ -131,7 +131,7 @@ const SCENARIOS: Scenario[] = [
         signals: { trading: 78, appetite: 61, quality: 88 },
         evidence: {
           trading: "Above-panel synthetic ranking on risk shape and prior interactions.",
-          appetite: "Moderate synthetic participation; evidence is thinner for layered renewals.",
+          appetite: "This insurer took part in some example placements, with fewer records for layered renewals.",
           quality: "Highest synthetic market-conditional wording alignment in this panel.",
         },
         reliability: 0.76,
@@ -143,8 +143,8 @@ const SCENARIOS: Scenario[] = [
         descriptor: "Regional commercial market",
         signals: { trading: 59, appetite: 68, quality: null },
         evidence: {
-          trading: "Mixed synthetic ranking evidence with narrower industry breadth.",
-          appetite: "Recent synthetic lead/follow evidence exists at class level.",
+          trading: "The example ranking varies across a small set of industries.",
+          appetite: "The example includes recent lead and follow placements for this class.",
           quality: "Not assessed: no policy-wording comparison is available for this insurer.",
         },
         reliability: 0.6,
@@ -158,7 +158,7 @@ const SCENARIOS: Scenario[] = [
         evidence: {
           trading: "Cold-start estimate uses only the synthetic line-level prior.",
           appetite: "Sparse synthetic participation is smoothed toward the panel prior.",
-          quality: "Synthetic market-conditional wording evidence is comparatively strong.",
+          quality: "The wording in this example fits this insurer relatively well.",
         },
         reliability: 0.45,
         authorityVerified: true,
@@ -196,7 +196,7 @@ const SCENARIOS: Scenario[] = [
         evidence: {
           trading: "Synthetic peer-risk ranking is positive but class breadth is moderate.",
           appetite: "Synthetic lead share is below this panel's centre for new casualty risks.",
-          quality: "Synthetic wording evidence is available and broadly aligned.",
+          quality: "The example clauses broadly fit this insurer.",
         },
         reliability: 0.69,
         authorityVerified: true,
@@ -209,7 +209,7 @@ const SCENARIOS: Scenario[] = [
         evidence: {
           trading: "Synthetic history is usable, although exact class peers are limited.",
           appetite: "Moderate synthetic lead participation after recency weighting.",
-          quality: "Unassessed: evidence is document-level, not market-conditional.",
+          quality: "Unassessed. The document does not identify an insurer for these clauses.",
         },
         reliability: 0.56,
         authorityVerified: true,
@@ -222,7 +222,7 @@ const SCENARIOS: Scenario[] = [
         evidence: {
           trading: "Top synthetic risk-to-market ranking with strong territory overlap.",
           appetite: "Broad and recent synthetic lead/follow support in comparable placements.",
-          quality: "Synthetic market-conditional wording evidence is available.",
+          quality: "The example includes clauses linked to this insurer.",
         },
         reliability: 0.91,
         authorityVerified: true,
@@ -247,7 +247,7 @@ const SCENARIOS: Scenario[] = [
         signals: { trading: 50, appetite: 60, quality: 82 },
         evidence: {
           trading: "Cold-start estimate uses the synthetic casualty prior.",
-          appetite: "Limited synthetic evidence is smoothed toward the class baseline.",
+          appetite: "With few past placements in the example, the estimate moves closer to the class average.",
           quality: "Strong synthetic wording signal, but history remains shallow.",
         },
         reliability: 0.43,
@@ -260,8 +260,8 @@ const SCENARIOS: Scenario[] = [
         descriptor: "Capacity under review",
         signals: { trading: 66, appetite: null, quality: null },
         evidence: {
-          trading: "A synthetic trading descriptor exists without corroborating evidence.",
-          appetite: "Unassessed: the evidence contract is not satisfied.",
+          trading: "The example includes a trading description only.",
+          appetite: "Unassessed. The example has no dated lead or follow placements for this insurer.",
           quality: "Unassessed: no market-specific result is available.",
         },
         reliability: 0.48,
@@ -297,7 +297,7 @@ const SCENARIOS: Scenario[] = [
         descriptor: "Property-specialty market",
         signals: { trading: 64, appetite: 58, quality: null },
         evidence: {
-          trading: "Synthetic placement evidence transfers only partially to this class.",
+          trading: "Only some past placements in the example are comparable to this class.",
           appetite: "Some recent synthetic participation, but exact peers are sparse.",
           quality: "Not assessed: no policy-wording comparison is available for this insurer.",
         },
@@ -311,7 +311,7 @@ const SCENARIOS: Scenario[] = [
         signals: { trading: 81, appetite: 69, quality: 91 },
         evidence: {
           trading: "Strong synthetic ranking across class, territory, and risk-shape signals.",
-          appetite: "Positive synthetic lead-share evidence with usable recency support.",
+          appetite: "Recent placements in the example support the estimated lead share.",
           quality: "Top synthetic market-conditional wording alignment in the panel.",
         },
         reliability: 0.87,
@@ -338,7 +338,7 @@ const SCENARIOS: Scenario[] = [
         evidence: {
           trading: "Cold-start estimate uses only a synthetic line-level prior.",
           appetite: "Promising synthetic recent lead share, with limited effective support.",
-          quality: "Strong synthetic wording evidence; broader validation is still required.",
+          quality: "The example clauses fit well. A broker still needs to check the full wording.",
         },
         reliability: 0.49,
         authorityVerified: true,
@@ -350,8 +350,8 @@ const SCENARIOS: Scenario[] = [
         descriptor: "Capacity under review",
         signals: { trading: 72, appetite: null, quality: null },
         evidence: {
-          trading: "A synthetic trading descriptor exists without corroborating evidence.",
-          appetite: "Unassessed: the evidence contract is not satisfied.",
+          trading: "The example includes a trading description only.",
+          appetite: "Unassessed. The example has no dated lead or follow placements for this insurer.",
           quality: "Unassessed: no market-specific result is available.",
         },
         reliability: 0.46,
@@ -705,7 +705,7 @@ export function InsuranceMatchingDemo() {
               </div>
               <fieldset className={styles.normalisationFieldset}>
                 <legend>Score transform</legend>
-                <label><input type="radio" name="insurance-normalisation" checked={normalisation === "calibrated"} onChange={() => setNormalisation("calibrated")} /><span><strong>Calibrated scale</strong><small>Use each synthetic 0–100 pillar value directly.</small></span></label>
+                <label><input type="radio" name="insurance-normalisation" checked={normalisation === "calibrated"} onChange={() => setNormalisation("calibrated")} /><span><strong>Original example scores</strong><small>Use each synthetic 0–100 pillar value directly.</small></span></label>
                 <label><input type="radio" name="insurance-normalisation" checked={normalisation === "panel"} onChange={() => setNormalisation("panel")} /><span><strong>Panel min–max</strong><small>Stretch each pillar to the current candidate panel.</small></span></label>
               </fieldset>
             </>
@@ -757,7 +757,7 @@ export function InsuranceMatchingDemo() {
             </div>
             <div className={styles.rankSummary}>
               <strong>{workbenchMode === "evidence" ? "No auto-rank" : "Ranked panel · what-if"}</strong>
-              <span>{workbenchMode === "evidence" ? "broker order preserved" : normalisation === "panel" ? "relative panel view" : "calibrated view"}</span>
+              <span>{workbenchMode === "evidence" ? "broker order preserved" : normalisation === "panel" ? "relative panel view" : "original scores"}</span>
             </div>
           </div>
           <p className={styles.resultStatus} aria-live="polite" aria-atomic="true">{resultStatus}</p>
@@ -986,9 +986,9 @@ export function InsuranceMatchingDemo() {
           <section>
             <h4 className={styles.groundedLabel}>My approach</h4>
             <ul>
-              <li>A risk-layer candidate contract with broker-supplied market order and three separate evidence agents.</li>
-              <li>Historical trading performance as a LightGBM/LambdaRank risk-to-market signal with temporal evidence discipline.</li>
-              <li>Availability-attested, recency-aware lead-share evidence and explicit confidence.</li>
+              <li>For each risk layer, three checks sit alongside the insurers in the order the broker supplied.</li>
+              <li>A LightGBM ranking model uses past placements to compare insurers for a risk.</li>
+              <li>The lead-share estimate takes account of which records are available and how recent they are.</li>
               <li>Wording remains visible inside Quality; it is not counted again as a fourth vote.</li>
               <li>Cold-start fallbacks, market identity checks, null handling and broker review boundaries.</li>
               <li>The current audited implementation retires the cross-pillar composite until a shared objective is validated.</li>
@@ -1000,7 +1000,7 @@ export function InsuranceMatchingDemo() {
               <li>Every risk, market identity, explanation, signal value and confidence level.</li>
               <li>The retired-sandbox adjustable weights, panel min–max transform and displayed composite equation.</li>
               <li>Every rank re-ordering and Top-3 outcome; these are sensitivity probes, not the current application&apos;s policy.</li>
-              <li>The authority flag, evidence thresholds, review reasons and ranking outcomes.</li>
+              <li>The authority check, minimum number of checks, review notes and rankings all use fictional examples.</li>
 
             </ul>
           </section>

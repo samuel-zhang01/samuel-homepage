@@ -4,7 +4,11 @@ import type { KnowledgeEdge, KnowledgeNode } from "../data/knowledgeGraph";
  * never presented as proof of employment or proficiency. */
 export function knowledgeRelationLabel(selected: KnowledgeNode, node: KnowledgeNode, relation: KnowledgeEdge["relation"]): string {
   if (relation === "related-context") return selected.kind === "skill" || node.kind === "skill" ? "Related subject context" : "Related research context";
-  if (relation === "evidenced-by") return selected.kind === "skill" ? "Where I used this skill" : selected.kind === "document" ? "Skill supported by this document" : "Skill demonstrated in this project";
+  if (relation === "evidenced-by") {
+    if (node.kind === "document") return "Read about this skill";
+    if (selected.kind === "document") return "Skill described here";
+    return selected.kind === "skill" ? "Where I used this skill" : "Skill demonstrated in this project";
+  }
   if (relation === "practised-in") return selected.kind === "skill" ? "Practised in this record" : "Skill practised in this record";
   if (relation === "documents") return selected.kind === "document" ? "Project documented here" : "Document for this project";
   if (relation === "supports-record") return selected.kind === "document" ? "Record supported by this document" : "Document supporting this record";
@@ -39,7 +43,9 @@ export const knowledgeGraphExtensionCopy: Record<string, readonly [string, strin
   "Follow shared subjects to explore how my projects, skills and studies connect.": ["沿着共同主题，探索我的项目、技能和学习如何相互关联。", "沿著共同主題，探索我的專案、技能與學習如何彼此連結。"],
   "Where I used this skill": ["运用这项技能的工作", "運用這項技能的工作"],
   "Related subject context": ["相关学科背景", "相關學科背景"],
-  "Skill supported by this document": ["此文档支持的技能", "此文件支持的技能"],
+  "Read about this skill": ["阅读技能介绍", "閱讀技能介紹"],
+  "Skill described here": ["文中介绍的技能", "文中介紹的技能"],
+  "Related work": ["相关工作", "相關工作"],
   "Skill demonstrated in this project": ["此项目展示的技能", "此專案展示的技能"],
   "Practised in this record": ["在此经历中运用", "在此經歷中運用"],
   "Skill practised in this record": ["此经历中运用的技能", "此經歷中運用的技能"],

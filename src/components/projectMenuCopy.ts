@@ -8,11 +8,11 @@ export const projectMenuCopy = {
   "CV Studio": ["CV Studio · 简历工作台", "CV Studio · 履歷工作台"],
   "Analyse a CV against a role, prepare application PDFs and track the next step in a private visitor workspace.": ["在独立访客工作区中对照岗位分析简历、生成申请 PDF，并跟进下一步。", "在獨立訪客工作區中對照職位分析履歷、產生申請 PDF，並追蹤下一步。"],
 
-  "An English–Italian A1 study studio with 28 grammar units, guided courses and daily practice from 5 to 60 minutes.": ["英意双语 A1 学习工作室，提供 28 个语法单元、引导课程和每天 5 至 60 分钟的练习。", "英義雙語 A1 學習工作室，提供 28 個文法單元、引導課程和每天 5 至 60 分鐘的練習。"],
+  "Learn Italian with short bilingual lessons, grammar practice and a daily plan that fits the time you have.": ["用英语和意大利语对照的小课学意大利语、练语法，还可以按当天有多少时间安排练习。", "用英語和義大利語對照的短課學義大利語、練文法，也能依當天有多少時間安排練習。"],
   "An English–Italian learning companion with 36 five-minute missions, flexible daily plans and browser-saved progress.": ["英意双语学习助手，提供 36 个五分钟任务、灵活的每日计划和浏览器内保存的进度。", "英義雙語學習助手，提供 36 個五分鐘任務、彈性的每日計畫和瀏覽器內儲存的進度。"],
 
   "VideoMate": ["VideoMate", "VideoMate"],
-  "A personal finance workspace for net worth, connected bank accounts, two trading platforms and recurring-payment checks.": ["个人财务工作台：查看净资产、已连接银行账户和两个交易平台，并检查定期付款。","個人財務工作台：查看淨資產、已連接銀行帳戶和兩個交易平台，並檢查定期付款。"],
+  "See your net worth across bank and investment accounts, track regular bills and spot changes in what you pay.": ["汇总银行和投资账户的净资产，查看定期账单和每次扣款的变化。", "彙整銀行與投資帳戶的淨資產，查看定期帳單和每次扣款的變化。"],
   "Orbital Lab": [
     "原子轨道实验室",
     "原子軌域實驗室"
@@ -81,10 +81,7 @@ export const projectMenuCopy = {
     "色彩工作室",
     "色彩工作室"
   ],
-  "Build accessible palettes, check contrast and save favourite swatches.": [
-    "创建易于阅读的配色，检查对比度并保存常用色样。",
-    "建立易於閱讀的配色，檢查對比度並保存常用色樣。"
-  ],
+  "Choose a colour, see whether black or white text reads better on it, and save the swatch.": ["选一种颜色，看看上面用黑字还是白字更清楚，再把色样保存下来。", "選一種顏色，看看上面用黑字或白字比較清楚，再把色票存下來。"],
   "coverd.ai": [
     "coverd.ai",
     "coverd.ai"
@@ -94,10 +91,7 @@ export const projectMenuCopy = {
     "GROWMAT",
     "GROWMAT"
   ],
-  "A seven-component workload modelling platform designed to replace a fragile spreadsheet workflow with scheduled calculation, governed editing and live capacity views.": [
-    "由七个组件组成的工作量建模平台，以定时计算、受控编辑和实时产能视图替代脆弱的电子表格流程。",
-    "由七個元件組成的工作量建模平台，以定時計算、受控編輯和實時產能視圖替代脆弱的電子表格流程。"
-  ],
+  "GROWMAT helps lab planners see which jobs put their team over capacity. Its workload forecast refreshes every two hours.": ["GROWMAT 帮助实验室的排程人员找出哪些任务会超出团队的处理能力。工作量预测每两小时更新一次。", "GROWMAT 協助實驗室的排程人員找出哪些工作會超出團隊的負荷。工作量預測每兩小時更新一次。"],
   "Insurance Lead-Market Matching": [
     "保险承保市场匹配",
     "保險承保市場匹配"
@@ -123,10 +117,7 @@ export const projectMenuCopy = {
     "YASA",
     "YASA"
   ],
-  "A self-hosted scheduling platform with four allocation modes, timezone-safe availability, calendar sync and race-resistant booking.": [
-    "自托管预约平台，提供四种分配方式、正确换算时区的可用时间、日历同步与并发预约防护。",
-    "自架預約平台，提供四種分配方式、正確換算時區的可預約時間、行事曆同步與併發預約防護。"
-  ],
+  "Find a time with one host or a whole team. YASA checks their calendars and shows available times in the guest’s time zone.": ["约一位主持人或整个团队时，YASA 会查看他们的日历，并按访客所在的时区显示可约时段。", "與一位主持人或整個團隊預約時，YASA 會查看他們的行事曆，並依訪客所在的時區顯示可預約時段。"],
   "Parliamo! Italian Learning Portal": [
     "Parliamo! 意大利语学习门户",
     "Parliamo! 意大利語學習門戶"
@@ -381,8 +372,8 @@ export const projectMenuCopy = {
   "I reconstructed heart MRI from fewer measurements and checked whether the important structures survived.": ["我用更少的测量重建心脏 MRI，并检查重要结构是否保留下来。","我用更少的量測重建心臟 MRI，並檢查重要結構是否保留下來。"],
   "I used microscope images to estimate a tiny robot’s tilt and depth, so its position can be tracked.": ["我用显微镜图像估计微型机器人的倾斜角度和深度，以便追踪位置。","我用顯微鏡影像估計微型機器人的傾斜角度和深度，以便追蹤位置。"],
   "Ultra Convert": ["Ultra Convert","Ultra Convert"],
-  "My Mac app for converting images, audio, video, documents and data in one reviewed batch.": ["我的 Mac 应用，把图片、音频、视频、文档和数据放在同一批次中检查并转换。","我的 Mac 應用程式，把圖片、音訊、影片、文件和資料放在同一批次中檢查並轉換。"],
-  "Get the Mac preview": ["获取 Mac 预览版","取得 Mac 預覽版"],
+  "Select images, audio, video, documents and data files together in Finder, then review the conversions before they run.": ["在访达中一次选中图像、音频、视频、文档和数据文件，查看转换设置后即可开始。", "在 Finder 中一次選取影像、音訊、影片、文件和資料檔，確認轉換設定後即可開始。"],
+  "Download Ultra Convert for Mac": ["下载 Mac 版 Ultra Convert", "下載 Mac 版 Ultra Convert"],
   "Get the source preview": ["获取源码预览版","取得原始碼預覽版"],
   "My offline app for checking damaged videos, making playable copies and moving a collection into a new folder.": ["我的离线应用，用于检查受损视频、制作可播放副本，并把视频集合迁移到新文件夹。","我的離線應用程式，用於檢查受損影片、製作可播放副本，並把影片集合遷移到新資料夾。"],
   "My MATLAB app for inspecting spectral peaks and making clear figures from laboratory measurements.": ["我用 MATLAB 开发的应用，用于查看光谱峰并将实验室测量绘制成清晰的图表。","我用 MATLAB 開發的應用，用於檢視光譜峰並將實驗室量測繪製成清楚的圖表。"],

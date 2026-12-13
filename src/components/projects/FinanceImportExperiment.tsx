@@ -24,9 +24,9 @@ export function FinanceImportExperiment() {
 
   return <ProjectCopy copy={financeImportCopy}><section className={styles.lab} aria-labelledby="finance-import-question">
     <header className={styles.heading}>
-      <span>IMPORT IDENTITY · EXECUTED IN YOUR BROWSER</span>
+      <span>STATEMENT IMPORT · SEPTEMBER 2026 VERSION</span>
       <h3 id="finance-import-question">Follow each row into the ledger</h3>
-      <p>Run overlapping exports against an initially empty ledger. Every click computes row identities, attempts insertion and records the resulting balance.</p>
+      <p>These four examples replay the September 2026 importer with invented transactions. Import each statement to see which rows it kept and whether the balances matched.</p>
     </header>
     <nav className={styles.chapters} aria-label="Import edge cases">
       {financeImportScenarios.map((item) => <button key={item.id} aria-pressed={scenarioId === item.id} onClick={() => { setScenarioId(item.id); reset(); }}>{item.label}</button>)}
@@ -75,7 +75,7 @@ export function FinanceImportExperiment() {
         {state.ledger.map((row) => <p key={row.identity}><code style={{ overflowWrap: "anywhere" }}>{row.identity}</code> · {pounds(row.amount)}</p>)}
         <ol>{state.history.map((item, index) => <li key={index}>{`${item.name}: ${item.inserted} added, ${item.ignored} ignored, reconciliation ${item.reconciled ? "passed" : "failed"}.`}</li>)}</ol>
       </section>
-      <p className={styles.note}>Amounts use whole pennies. A repeated identity retains the first stored row, while reconciliation flags stay visible for review. The other finance views use a separate 51-row example ledger.</p>
+      <p className={styles.note}>The other finance views use a separate ledger of 51 fictional transactions.</p>
     </div>
   </section></ProjectCopy>;
 }

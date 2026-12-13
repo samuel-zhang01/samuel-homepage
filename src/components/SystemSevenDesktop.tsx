@@ -542,19 +542,19 @@ const INITIAL_WINDOWS: WindowState[] = [
 ];
 
 const DESKTOP_ICONS: DesktopIcon[] = [
-  { id: "about", label: "Start Here", description: "Biography, current work, a recent field note and clear routes through the portfolio." },
+  { id: "about", label: "Start Here", description: "I’m Samuel Zhang, an applied AI engineer in London. Explore my work in laboratory planning, recruitment and research." },
   { id: "projects", label: "Projects", description: "Selected products, research and technical builds." },
-  { id: "coverd", label: "COVERD", description: "My startup, product thesis and responsible-AI principles." },
+  { id: "coverd", label: "COVERD", description: "COVERD reviews applications from an applicant tracking system and gives recruiters a shortlist with supporting reasons. Recruiters make the final decision." },
   { id: "experience", label: "Experience", description: "Professional history from emergency operations to applied AI." },
-  { id: "documents", label: "Documents", description: "Read the Applied AI CV and learning material in one continuous reader." },
+  { id: "documents", label: "Documents", description: "Read my CV, the GROWMAT showcase and my Italian and reinforcement learning notes." },
   { id: "games", label: "Desk Arcade", description: "Seven playful, local games with old-Mac mischief and small pieces of my work." },
   { id: "desk", label: "Desk Accessories", description: "Eight everyday tools and a fast atomic-orbital lab, all in your browser." },
   { id: "orbitals", label: "Orbital Lab", description: "Explore atomic orbitals in a fast, browser-local ASCII laboratory." },
   { id: "skills", label: "Skills", description: "Technical, product, research and leadership capabilities." },
   { id: "education", label: "Education", description: "Imperial, King’s College London and academic awards." },
-  { id: "lab", label: "Home Lab", description: "My self-hosted AI, storage and automation infrastructure." },
+  { id: "lab", label: "Home Lab", description: "Explore my home lab and try a six-service map based on its Docker Compose configuration." },
   { id: "scrapbook", label: "Interests", description: "Photography, hiking, music, teaching and life outside work." },
-  { id: "contact", label: "Contact", description: "Email, LinkedIn and GitHub without leaving the desktop." },
+  { id: "contact", label: "Contact", description: "Email me or find me on LinkedIn and GitHub." },
 ];
 
 const APP_ROUTES: Record<AppId, string> = {
@@ -714,9 +714,9 @@ function AboutApp({ openApp, locale, openSelectedProjects }: { openApp: (id: App
             <PixelIcon kind={getProjectIcon("ocean-depths-finance")} />
           </div>
           <div className="finance-update-card__copy">
-            <span>JUST UPDATED · AM I BROKE?</span>
+            <span>Am I Broke? · Personal finance</span>
             <h2 id="finance-update-title">The finance app I&apos;ve been building.</h2>
-            <p>Net worth, five bank and credit accounts, two trading platforms, and a recurring-payment checker.</p>
+            <p>I built it to track net worth and spot recurring payments. You can try it here with sample accounts.</p>
             <a className="s7-button" href={`/${localeSlug(locale)}/projects?project=ocean-depths-finance&view=demo`}>Explore the finance demo →</a>
           </div>
         </article>
@@ -795,7 +795,7 @@ function AboutApp({ openApp, locale, openSelectedProjects }: { openApp: (id: App
           <legend>Selected work</legend>
           <dl>
             <div><dt><a href={`/${localeSlug(locale)}/projects?project=coverd-ai`}>COVERD</a></dt><dd>Reviews job applications and gives recruiters a shortlist with supporting reasons. Recruiters make the final decision.</dd></div>
-            <div><dt><a href={`/${localeSlug(locale)}/projects?project=growmat`}>GROWMAT</a></dt><dd>A laboratory planning tool that replaces spreadsheet workflows with workload and capacity views. Read the public showcase.</dd></div>
+            <div><dt><a href={`/${localeSlug(locale)}/projects?project=growmat`}>GROWMAT</a></dt><dd>The lab team switched from a spreadsheet to GROWMAT for day-to-day planning. They use it to compare incoming work with available capacity.</dd></div>
             <div><dt><a href={`/${localeSlug(locale)}/projects?project=trustworthy-mri-reconstruction`}>Scientific AI</a></dt><dd>MRI reconstruction, fluid-flow surrogates and microrobot vision, with experiments you can inspect.</dd></div>
             <div><dt><a href={`/${localeSlug(locale)}/experience#kcl-teaching`}>People</a></dt><dd>20+ teaching sessions for 80+ students and a careers panel for more than 100.</dd></div>
           </dl>
@@ -865,7 +865,7 @@ function CareerProjectLinks({ originId, locale }: { originId: string; locale: Lo
       const project = projects.find((item) => item.slug === slug);
       const pdf = !project?.demo ? project?.artifacts?.find((artifact) => artifact.kind === "PDF") : undefined;
       return project ? <a key={slug} onClick={event => { if (openProject && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); if (pdf && openActivity) openActivity({ slug, kind: "pdf", artifactHref: pdf.href }); else openProject(slug); } }} className="mac-button" href={pdf ? `/${localeSlug(locale)}/projects${projectActivitySearch({ slug, kind: "pdf", artifactHref: pdf.href })}` : `/${localeSlug(locale)}/projects?project=${slug}`} >
-        <span>{t(origin.relatedProjects?.includes(slug) ? "Related subject context" : pdf ? "Open showcase PDF" : "Open project")}</span><strong>{t(project.shortTitle ?? project.title)} →</strong>
+        <span>{t(origin.relatedProjects?.includes(slug) ? "Projects on a related topic" : pdf ? "Open showcase PDF" : "Open project")}</span><strong>{t(project.shortTitle ?? project.title)} →</strong>
       </a> : null;
     });
   return <nav className="career-projects" aria-label={`${t("Explore the work")} · ${t(origin.label)}`} lang={locale}>
@@ -902,7 +902,7 @@ function ProfileSkillEvidence({ skill, locale }: { skill: (typeof profileSkills)
   const openProject = useContext(ProjectOpenContext);
   const t = (source: string) => translateText(locale, source);
   return <div className="skill-capability__evidence">
-    <div className="button-row s7-action-row" role="group" aria-label={t("Project evidence")}>
+    <div className="button-row s7-action-row" role="group" aria-label={t("Projects using this skill")}>
       {skill.projectSlugs.map(slug => {
         const project = projects.find(item => item.slug === slug);
         if (!project) return null;
@@ -912,8 +912,8 @@ function ProfileSkillEvidence({ skill, locale }: { skill: (typeof profileSkills)
       })}
       <a className="mac-button" href={`/${localeSlug(locale)}/projects?view=map&node=${encodeURIComponent(`skill:${skill.id}`)}`}>{t("View relationship map")} →</a>
     </div>
-    {skill.relatedProjectSlugs?.length ? <div className="button-row s7-action-row" role="group" aria-label={t("Related subject context")}>
-      <span>{t("Related subject context")}: </span>
+    {skill.relatedProjectSlugs?.length ? <div className="button-row s7-action-row" role="group" aria-label={t("Projects on a related topic")}>
+      <span>{t("Projects on a related topic")}: </span>
       {skill.relatedProjectSlugs.map(slug => {
         const project = projects.find(item => item.slug === slug);
         return project ? <a className="mac-button" key={slug} href={`/${localeSlug(locale)}/projects?project=${slug}`} onClick={event => {
@@ -1042,7 +1042,7 @@ function EducationApp({ locale }: { locale: Locale }) {
                 aria-hidden="true"
               /> : degree.mark}
             </div>
-            <div><span>{degree.period}</span><h4>{degree.title}</h4><p>{degree.institution} · {degree.result}</p></div>
+            <div><span>{degree.period}</span><h4>{degree.title}</h4><p>{degree.institution}{degree.result && <> · {degree.result}</>}</p></div>
           </div>
           <div className="education-detail">
             <p>{degree.description}</p>
@@ -1369,11 +1369,11 @@ const SAM_WORDS = [
   { answer: "LONDON", clue: "The city connecting King’s, Imperial, Marsh and COVERD.", fact: "My work spans research, insurance, education and responsible AI across London." },
   { answer: "DOCKER", clue: "The container tool linking shipped products, the home lab and reproducible environments.", fact: "I use Docker for product services, deployments and a home lab that connects data, automation and everyday tools." },
   { answer: "BANDIT", clue: "A sequential-decision problem balancing exploration with exploitation.", fact: "The Sequential Decisions Lab compares epsilon-greedy, UCB1 and Thompson Sampling over paired synthetic seeds." },
-  { answer: "CAUSAL", clue: "The adjustment lens kept separate from off-policy evaluation.", fact: "The Causal Adjustment and OPE Lab distinguishes intervention questions from evaluation of a new logged policy." },
-  { answer: "POLICY", clue: "What the OPE workbench evaluates without deploying it.", fact: "The local OPE fixture exposes propensity support, effective sample size and estimator disagreement before any policy claim." },
+  { answer: "CAUSAL", clue: "The adjustment lens kept separate from off-policy evaluation.", fact: "The lab uses past decisions and outcomes to estimate how a different policy might perform." },
+  { answer: "POLICY", clue: "What the OPE workbench evaluates without deploying it.", fact: "The demo compares several ways to estimate a new policy’s value from past decisions." },
   { answer: "SENSOR", clue: "What the air-quality decision lab tries to choose economically.", fact: "The Air-Quality ML Decision Lab joins source data QA and model results to an explicit sensor-budget trade-off." },
   { answer: "NEURAL", clue: "A family of scientific models whose internal structure I open for inspection.", fact: "I explore neural networks for locating microrobots, reconstructing MRI images and approximating fluid flow." },
-  { answer: "BROKER", clue: "The human who retains authority in the insurance decision-support workflow.", fact: "The insurance matching work keeps evidence pillars separate and leaves their final synthesis to broker judgement." },
+  { answer: "BROKER", clue: "The human who retains authority in the insurance decision-support workflow.", fact: "Brokers compare the model’s suggestions and decide which insurers to approach." },
   { answer: "MARKET", clue: "A candidate destination for an insurance risk—and the subject of a tiny Julia simulator.", fact: "My projects include insurance-market decision support and a small stochastic model of stock-price impact." },
   { answer: "SOLUTE", clue: "The dissolved component in the solid–liquid equilibrium workbench.", fact: "The solubility exhibit solves an invented solute workflow in log-composition space and reconciles mole and mass reporting bases." },
   { answer: "ENERGY", clue: "A quantity tracked while simulating molecular motion.", fact: "The computational-chemistry exhibit reports deterministic velocity-Verlet energy drift so integrator error stays visible." },
@@ -1381,7 +1381,7 @@ const SAM_WORDS = [
   { answer: "HIKING", clue: "An unhurried interest involving boots, conversation and somewhere new.", fact: "I value long walks for curiosity, shared conversation and the story on the way home." },
   { answer: "LAMBDA", clue: "A symbol connecting regularisation paths and an insurance ranking model.", fact: "The archive discusses lambda shrinkage in the air-quality companion and LambdaRank in insurance decision support." },
   { answer: "TENSOR", clue: "The object followed through several rotatable model-architecture diagrams.", fact: "The scientific models show how tensors pass through layers, skip connections and steps that preserve measured data." },
-  { answer: "RECALL", clue: "The spaced-practice loop inside the Italian learning portal.", fact: "Parliamo structures a 56-day plan around adaptive practice, four-way spaced recall and progress records." },
+  { answer: "RECALL", clue: "The spaced-practice loop inside the Italian learning portal.", fact: "In Parliamo, you can practise recalling words from your own word bank." },
   { answer: "CARBON", clue: "The element named in the air-quality telemetry’s CO₂ signal.", fact: "My home telemetry includes Bluetooth air-quality measurements flowing into SQL-backed dashboards." },
 ] as const;
 
@@ -1910,7 +1910,7 @@ function LabApp({ locale }: { locale: Locale }) {
     { group: "Operations", code: "CT", name: "Portainer", host: "Container operations", description: "A visual control room for container health, deployments, images and networks." },
     { group: "Operations", code: "CI", name: "GitHub Actions Runner", host: "Self-hosted CI", description: "Runs CI jobs on my hardware across different CPU architectures." },
     { group: "Operations", code: "HP", name: "Homepage", host: "Service directory", description: "A documented directory for service links and operational notes." },
-    { group: "Operations", code: "JOB", name: "Ofelia", host: "Job scheduler", description: "Runs automated database backups and recurring maintenance inside Docker." },
+    { group: "Operations", code: "JOB", name: "Ofelia", host: "Job scheduler", description: "The Compose file schedules a daily PostgreSQL backup with Ofelia." },
     { group: "Data", code: "SQL", name: "PostgreSQL", host: "Application data", description: "Stores environmental telemetry, product data and historical measurements." },
     { group: "Data", code: "CO2", name: "Aranet Air Quality", host: "BLE → SQL → Grafana", description: "Documents a Bluetooth-to-dashboard path for CO₂, temperature, humidity and pressure." },
     { group: "Data", code: "HA", name: "Home Assistant", host: "Automation hub", description: "Connects sensors, energy data and smart-home devices into one event-driven system." },
@@ -1933,12 +1933,12 @@ function LabApp({ locale }: { locale: Locale }) {
       </header>
       <div className="lab-summary">
         <p>
-          My home lab brings together local AI, private storage, environmental sensors and everyday applications. Proxmox and Docker keep experiments separate, while a shared network connects the services. The project map explains six of those services and lets you explore what happens when a backup or dependency fails.
+          These are services I’ve used at home for local AI, storage and automation. The map follows six services from one Docker Compose file. You can try a backup failure there and see which services depend on each other.
         </p>
         <dl>
           <div><dt>Interactive map</dt><dd>6 services</dd></div>
           <div><dt>Compute</dt><dd>Proxmox + Docker</dd></div>
-          <div><dt>Database backups</dt><dd>Daily schedule</dd></div>
+          <div><dt>PostgreSQL backup schedule</dt><dd>Daily in the Compose file</dd></div>
           <div><dt>Service catalogue</dt><dd>{services.length}</dd></div>
         </dl>
       </div>

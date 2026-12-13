@@ -1099,17 +1099,17 @@ export const mriCopy = {
     "这个互动规则演示下游质量门槛的运作方式。报告提出按不确定性标记待复核图像，但没有规定这里的 Dice 阈值；它不是临床决策规则。",
     "這個互動規則演示下游品質門檻的運作方式。報告提出按不確定性標記待複核影像，但沒有規定這裡的 Dice 閾值；它不是臨床決策規則。"
   ],
-  "TASK-LEVEL EVIDENCE": [
-    "任务层面的证据",
-    "任務層面的證據"
+  "SEGMENTATION RESULTS": [
+    "分割结果",
+    "分割結果"
   ],
   "MC uncertainty ↔ segmentation error": [
     "MC 不确定性 ↔ 分割误差",
     "MC 不確定性 ↔ 分割誤差"
   ],
-  "Positive but moderate spatial correlation in the final table. At R=8×, reported Dice is 0.477 versus 0.231 for zero-fill—more than double.": [
-    "最终表格显示正向但中等程度的空间相关。在 R=8× 时，报告中的 Dice 为 0.477，而零填充为 0.231，前者超过后者两倍。",
-    "最終表格顯示正向但中等程度的空間相關。在 R=8× 時，報告中的 Dice 為 0.477，而零填充為 0.231，前者超過後者兩倍。"
+  "The study found a small positive correlation between uncertainty and segmentation error. At eightfold undersampling, the Dice score was 0.477 after reconstruction and 0.231 with zero-filling.": [
+    "研究发现不确定性与分割误差之间呈较弱的正相关。在八倍欠采样下，重建后的 Dice 得分为 0.477，零填充时为 0.231。",
+    "研究發現不確定性和分割誤差之間呈微弱正相關。在八倍欠取樣下，重建後的 Dice 分數為 0.477，零填補時為 0.231。"
   ],
   "UNDERSTANDING THE STUDY": [
     "理解这项研究",
@@ -1268,9 +1268,9 @@ export const mriCopy = {
     "不确定性尺度",
     "不確定性尺度"
   ],
-  "Only three ensemble members, with moderate uncertainty-to-segmentation correlation.": [
-    "集成仅含三个模型，且不确定性与分割误差的相关程度有限。",
-    "整合僅含三個模型，且不確定性與分割誤差的相關程度有限。"
+  "The ensemble used three models. MC Dropout uncertainty had a small positive correlation with segmentation error (r = 0.193).": [
+    "集成方法使用了三个模型。MC Dropout 的不确定性与分割误差之间呈较弱的正相关（r = 0.193）。",
+    "集成方法使用了三個模型。MC Dropout 的不確定性與分割誤差之間呈微弱正相關（r = 0.193）。"
   ],
   "Use boundary": [
     "适用范围",

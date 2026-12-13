@@ -1,17 +1,17 @@
 import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 export const financeImportCopy = {
-  "IMPORT IDENTITY · EXECUTED IN YOUR BROWSER": [
-    "导入记录标识 · 在浏览器中实时计算",
-    "匯入記錄標識 · 在瀏覽器中即時計算"
+  "STATEMENT IMPORT · SEPTEMBER 2026 VERSION": [
+    "对账单导入 · 2026 年 9 月版",
+    "對帳單匯入 · 2026 年 9 月版"
   ],
   "Follow each row into the ledger": [
     "追踪每条记录如何进入账本",
     "追蹤每條記錄如何進入帳本"
   ],
-  "Run overlapping exports against an initially empty ledger. Every click computes row identities, attempts insertion and records the resulting balance.": [
-    "从空账本开始，导入内容重叠的导出文件。每次点击都会计算记录标识、尝试插入，并记录最终余额。",
-    "從空帳本開始，匯入內容重疊的匯出檔案。每次點選都會計算記錄標識、嘗試插入，並記錄最終餘額。"
+  "These four examples replay the September 2026 importer with invented transactions. Import each statement to see which rows it kept and whether the balances matched.": [
+    "这四个示例用虚构交易重现 2026 年 9 月版的导入逻辑。逐份导入对账单，可以看到该版保留了哪些记录，以及余额是否相符。",
+    "這四個範例用虛構交易重現 2026 年 9 月版的匯入邏輯。逐份匯入對帳單，可以看到該版保留了哪些紀錄，以及餘額是否相符。"
   ],
   "Import edge cases": [
     "导入边界情况",
@@ -185,9 +185,9 @@ export const financeImportCopy = {
     "{0}：新增 {1} 条，忽略 {2} 条，对账{3}。",
     "{0}：新增 {1} 條，忽略 {2} 條，對帳{3}。"
   ],
-  "Amounts use whole pennies. A repeated identity retains the first stored row, while reconciliation flags stay visible for review. The other finance views use a separate 51-row example ledger.": [
-    "金额按整数便士计算。遇到重复标识时，保留首条已存储记录，并持续显示对账标记供检查。其他财务视图使用另一份包含 51 条记录的示例账本。",
-    "金額按整數便士計算。遇到重複標識時，保留首條已儲存記錄，並持續顯示對帳標記供檢查。其他財務檢視使用另一份包含 51 條記錄的示例帳本。"
+  "The other finance views use a separate ledger of 51 fictional transactions.": [
+    "其他财务视图使用另一份含 51 笔虚构交易的账本。",
+    "其他財務畫面使用另一份含 51 筆虛構交易的帳本。"
   ],
   "Repeated charges": [
     "重复扣款",
@@ -209,9 +209,9 @@ export const financeImportCopy = {
     "导出文件修正已有交易时会发生什么？",
     "匯出檔案修正已有交易時會發生什麼？"
   ],
-  "A provider ID takes precedence over the amount. The source keeps the first stored row even when the incoming amount changes. The changed-content marker here is an added review aid. Both parsed statements balance independently.": [
-    "提供方标识的优先级高于金额。即使传入金额变化，原项目仍保留首条已存储记录。这里新增的内容变化标记用于辅助检查。两份解析后的账单各自都能对平。",
-    "提供方標識的優先順序高於金額。即使傳入金額變化，原專案仍保留首條已儲存記錄。這裡新增的內容變化標記用於輔助檢查。兩份解析後的帳單各自都能對平。"
+  "Both example statements balance, but their amounts differ for the same transaction ID. The September importer kept the first amount. The December 2026 importer updates ordinary bank records and separately checks conflicting broker transactions.": [
+    "两份示例对账单各自平衡，但同一交易编号的金额不同。9 月版保留首次导入的金额。2026 年 12 月版会更新普通银行交易记录，并单独检查有冲突的券商交易。",
+    "兩份範例對帳單各自平衡，但同一交易編號的金額不同。9 月版保留首次匯入的金額。2026 年 12 月版會更新一般銀行交易紀錄，並另外檢查有衝突的券商交易。"
   ],
   "Balance mismatch": [
     "余额不符",
@@ -221,21 +221,21 @@ export const financeImportCopy = {
     "对账失败后，记录会怎样处理？",
     "對帳失敗後，記錄會怎樣處理？"
   ],
-  "The source records the reconciliation result and then attempts every insertion. A £10 difference therefore appears alongside a stored transaction. The flag is available for review after import.": [
-    "原项目会记录对账结果，然后尝试插入每一条记录。因此，即使差额为 £10，交易仍会被存储。导入后可以检查这一标记。",
-    "原專案會記錄對帳結果，然後嘗試插入每一條記錄。因此，即使差額為 £10，交易仍會被儲存。匯入後可以檢查這一標記。"
+  "In the September importer, a £10 balance difference flags this statement for review. The transaction is still added to the ledger.": [
+    "在 9 月版中，10 英镑的余额差额会使这份对账单被标记为待复核。交易仍会记入账本。",
+    "在 9 月版中，10 英鎊的餘額差額會讓這份對帳單被標記為待複核。交易仍會記入帳本。"
   ],
   "Empty statement": [
     "空账单",
     "空帳單"
   ],
-  "What does a successful status establish for an empty statement?": [
-    "空账单显示成功，究竟证明了什么？",
-    "空帳單顯示成功，究竟證明了什麼？"
+  "Why did this empty statement pass?": [
+    "这份空对账单当时为什么能通过检查？",
+    "這份空對帳單當時為什麼能通過檢查？"
   ],
-  "The source treats an empty transaction list as reconciled. Here the declared balance differs by £10 and the status still passes. Reviewing the residual alongside the status exposes this special case.": [
-    "原项目将空交易列表视为对账通过。本例声明的余额相差 £10，但状态仍然通过。将差额与状态一起查看，才能发现这一特殊情况。",
-    "原專案將空交易列表視為對帳通過。本例宣告的餘額相差 £10，但狀態仍然通過。將差額與狀態一起檢視，才能發現這一特殊情況。"
+  "The September importer marked this empty statement as balanced despite a £10 difference. The December 2026 importer compares the opening and closing balances and flags this example as a mismatch.": [
+    "9 月版将这份空对账单标为平衡，尽管差了 10 英镑。2026 年 12 月版会比较期初和期末余额，因此会将这个示例标为不符。",
+    "9 月版將這份空對帳單標為平衡，儘管差了 10 英鎊。2026 年 12 月版會比較期初和期末餘額，因此會將這個範例標為不符。"
   ],
   "Fixture merchant": [
     "示例商户",

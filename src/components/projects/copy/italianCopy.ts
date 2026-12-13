@@ -5,9 +5,9 @@ export const italianCopy = {
     "一天一点意大利语",
     "一天一點義大利語"
   ],
-  "Disposable practice": [
-    "临时练习",
-    "暫存練習"
+  "October 2026 sample": [
+    "2026 年 10 月示例",
+    "2026 年 10 月範例"
   ],
   "Parliamo!": [
     "Parliamo!",
@@ -225,13 +225,13 @@ export const italianCopy = {
     "时间分配随所选方案改变。借助提示完成的订正计入练习，首次作答记录仍会保留。",
     "時間分配隨所選方案改變。藉助提示完成的訂正計入練習，首次作答紀錄仍會保留。"
   ],
-  "48 sources · 36 missions · 28 grammar units · 224 exercises · 3 programmes": [
-    "48 份材料 · 36 个任务 · 28 个语法单元 · 224 道练习 · 3 套方案",
-    "48 份材料 · 36 個任務 · 28 個文法單元 · 224 道練習 · 3 套方案"
+  "October 2026 edition · 48 sources · 36 missions · 28 grammar units · 224 exercises": [
+    "2026 年 10 月版 · 48 份资料 · 36 个任务 · 28 个语法单元 · 224 道练习",
+    "2026 年 10 月版 · 48 份教材 · 36 個任務 · 28 個文法單元 · 224 道練習"
   ],
-  "These are temporary illustrative samples of the live portal. This window does not save progress. The full app saves plans, drafts, vocabulary and practice in your browser, with a downloadable backup.": [
-    "这些是正式学习网站的临时示例，本窗口不会保存进度。完整版会在浏览器中保存计划、草稿、词汇及练习记录，并提供备份下载。",
-    "這些是正式學習網站的暫存範例，本視窗不會儲存進度。完整版會在瀏覽器中儲存計畫、草稿、詞彙及練習紀錄，並提供備份下載。"
+  "This sample recreates a study day from the October 2026 edition. Progress lasts until you close the window. The full portal saves your work in your browser and lets you download a backup.": [
+    "这个示例重现了 2026 年 10 月版的一天学习安排，关闭窗口即清除进度。完整网站会在浏览器中保存学习记录，也支持下载备份。",
+    "這個範例重現了 2026 年 10 月版的一天學習安排，關閉視窗就會清除進度。完整網站會在瀏覽器中儲存學習紀錄，也能下載備份。"
   ],
   "Choose a longer study day": [
     "安排较长的学习时段",
@@ -385,13 +385,13 @@ export const italianCopy = {
     "在帮助下完成或答错的内容在一个模拟日后返回，独立答对的内容在三个模拟日后返回。新一轮回忆会隐藏先前的答案和提示。本示例不评定语言能力等级。",
     "在協助下完成或答錯的內容在一個模擬日後返回，獨立答對的內容在三個模擬日後返回。新一輪回想會隱藏先前的答案和提示。本範例不評定語言能力等級。"
   ],
-  "The live portal links 48 source PDFs and presentations to 36 missions, 28 grammar units and 224 varied exercises. Three study programmes offer supported A1, intensive preparation and grammar repair.": [
-    "正式网站把 48 份 PDF 和演示文稿与 36 个任务、28 个语法单元及 224 道多样化练习相连接。三套学习方案分别用于 A1 引导巩固、强化准备和语法补强。",
-    "正式網站把 48 份 PDF 和簡報與 36 個任務、28 個文法單元及 224 道多樣化練習相連結。三套學習方案分別用於 A1 引導鞏固、密集準備和文法補強。"
+  "The October edition paired 48 class files with 36 missions, 28 grammar units and 224 exercises. Its three programmes offered guided A1 study, intensive preparation and grammar revision.": [
+    "10 月版把 48 份课堂资料与 36 个任务、28 个语法单元和 224 道练习对应起来。三条学习路线分别侧重 A1 引导学习、强化准备和语法复习。",
+    "10 月版將 48 份課堂教材與 36 個任務、28 個文法單元和 224 道練習對應起來。三條學習路線分別著重 A1 引導學習、密集準備和文法複習。"
   ],
-  "It also offers personal word banks, tense checks and 936 page or slide companions. Some companions are reference guidance rather than exercises. Personal writing is self-checked; the preparation check is not a language certificate.": [
-    "网站还提供个人词汇库、时态检查，以及 936 张对应页面或幻灯片的辅助卡。部分卡片提供参考指引，并非练习。个人写作由学习者自行检查；准备度检查不等于语言认证。",
-    "網站還提供個人詞彙庫、時態檢查，以及 936 張對應頁面或投影片的輔助卡。部分卡片提供參考指引，並非練習。個人寫作由學習者自行檢查；準備度檢查不等於語言認證。"
+  "That edition also included personal word banks, tense checks and guides to 936 pages and slides. Some guides offered practice and others supplied reading notes. Learners checked their own writing.": [
+    "该版还包括个人词库、时态检查和 936 页教材及幻灯片的学习指南。有些指南提供练习，其余提供阅读提示。写作由学习者自行检查。",
+    "該版也包括個人詞庫、時態檢查和 936 頁教材及投影片的學習指南。有些指南提供練習，其餘提供閱讀提示。寫作由學習者自行檢查。"
   ],
   "Class files and learner data stay private. These portfolio samples use a few original tasks; the full portal contains the complete practice paths. Earlier downloadable workbooks remain supplementary practice.": [
     "课堂文件与学习者资料保持私密。此作品集仅展示少量原创任务，完整练习路径位于正式网站。此前可下载的练习册仍作为补充材料。",

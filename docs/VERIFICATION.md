@@ -1,5 +1,53 @@
 # Verification and maintenance
 
+## Project copy and translations — 13 December 2026
+
+Three reviewers traced 43 catalogue entries, 29 project experiences, 10 career
+and education records, 18 skills and six documents to their source. Nine
+catalogue entries needed corrections. YASA opens a real calendar, Ultra Convert
+now links to the release series, and the current Parliamo course has 91 short
+lessons and 65 grammar units. The finance import exercise identifies its
+September version and explains two cases where the December importer behaves
+differently. The MRI plot identifies the model behind a correlation of 0.193.
+Samuel confirmed that the GROWMAT team switched from its spreadsheet for daily
+planning. The lab map describes a six-service configuration and a backup schedule.
+The private inventory passed its structural check with partial coverage.
+Runtime availability and a completed restore were outside this review.
+
+Reviewed UK and US English, Simplified Chinese and Traditional Chinese. The
+translator returned localised descriptions and explanations for every one of
+the graph’s 109 nodes and 404 links. Education and all four downloadable CVs
+omit the Imperial MSc result at Samuel’s request. PDF text comparisons, rendered
+page comparisons and the 32 original link targets and rectangles passed. The
+Traditional Chinese PDF retained its embedded typeface through a direct edit
+to the text stream. Its corresponding TeX source was updated too.
+
+The complete prebuild, lint and compiled production-output check passed on
+the local review branch. The browser checks exercised the following paths.
+
+| Journey | Result |
+| --- | --- |
+| Project detail, titles, summaries, sharing descriptions, source links and document sections | 172 of 172, covering 43 projects in four locales |
+| About, RUN/HACK, Home Lab, Documents, Contact, COVERD, Education and YASA | 32 of 32, including phone layouts, keyboard navigation and a sample run |
+| Graph to CV, timeline and related project | 12 of 12 in Chromium, Firefox and WebKit, including a 320px window |
+| Ultra Convert, finance import and venture exercise controls | 12 of 12 across four locales |
+| Initial HTML sharing descriptions and downloadable CV byte hashes | 24 of 24 route responses and four of four PDFs |
+
+A first-load check reproduced duplicate page descriptions when the desktop
+mounted before streamed route metadata arrived. The server now includes the
+metadata in the initial head. Browser checks assert a single description that
+matches the visible project in each locale. Historical study metrics were
+compared with the recorded studies. Model training, live customer outcomes
+and operational recovery were outside the test scope.
+
+The local archive contains 100 files, including the seven-page review, per-project
+source notes, failed runs and final screenshots. Every archived member was read
+back and verified against its SHA-256. The archive is
+`~/.local/share/samuel-homepage/review-archive/portfolio-copy-review-20261213.tar.gz`
+with an adjacent manifest. Its SHA-256 is
+`8931695248678dc62cf6b9e4379421cb044e9c860ba42589189280634fab61c8`.
+The December 12 production release is recorded below.
+
 ## Navy controls production release — 12 December 2026
 
 The protected workflow deployed `ad885235e031a6c762fa4e893fd8d6540e6b5647`

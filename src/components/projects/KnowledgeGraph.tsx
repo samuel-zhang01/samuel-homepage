@@ -89,9 +89,9 @@ const graphMetadataTranslations: Record<string, readonly [string, string]> = {
     "我做过转动光谱、流体方程和轨道计算方面的工作。这些项目展示了各项结果所依据的测量与假设。",
     "我做過轉動光譜、流體方程和軌域計算方面的工作。這些專案展示了各項結果所依據的測量與假設。"
   ],
-  "These projects look at insurance lead allocation, human review and causal analysis, with the evidence for each choice kept visible.": [
-    "这些项目涉及保险线索分配、人工审阅和因果分析，也保留了每项选择的依据。",
-    "這些專案涉及保險線索分配、人工審閱和因果分析，也保留了每項選擇的依據。"
+  "How do brokers choose which insurers to approach? When should a model hand a decision to a person? These projects explore both questions, alongside causal analysis.": [
+    "经纪人如何选择要联系的保险公司？模型应在何时把判断交给人？这些项目探讨这两个问题，也涉及因果分析。",
+    "經紀人如何選擇要聯絡的保險公司？模型應在何時把判斷交給人？這些專案探討這兩個問題，也涉及因果分析。"
   ],
   "Apps for planning, learning and everyday tasks. Each project explains the data and rules behind the screen.": [
     "用于规划、学习和日常事务的应用。每个项目都会说明界面背后的数据和规则。",
@@ -133,9 +133,9 @@ const graphMetadataTranslations: Record<string, readonly [string, string]> = {
     "探索与多臂老虎机",
     "探索與多臂老虎機"
   ],
-  "Allocate repeated decisions between gathering information and using the evidence already available.": [
-    "在反复决策中，分配收集新信息与利用已有证据的机会。",
-    "在反覆決策中，分配收集新資訊與利用已有證據的機會。"
+  "A bandit algorithm chooses when to try an unfamiliar option and when to repeat one that has worked well.": [
+    "多臂老虎机算法在尝试新选项和重复选择以往表现好的选项之间作出取舍。",
+    "多臂老虎機演算法會在嘗試新選項和重複選擇過去表現好的選項之間做取捨。"
   ],
   "Language-model training": [
     "语言模型训练",
@@ -149,9 +149,9 @@ const graphMetadataTranslations: Record<string, readonly [string, string]> = {
     "语言模型应用",
     "語言模型應用"
   ],
-  "Use language models to interpret text, gather evidence and support a person’s decision.": [
-    "使用语言模型解释文本、收集证据，并支持人的决策。",
-    "使用語言模型解釋文字、收集證據，並支援人的決策。"
+  "Language models can extract details from applications or insurance documents and point readers to the relevant passages.": [
+    "语言模型可以从求职申请或保险文件中提取细节，并指出相关段落。",
+    "語言模型可以從求職申請或保險文件中擷取細節，並指出相關段落。"
   ],
   "Text processing & matching": [
     "文本处理与匹配",
@@ -229,9 +229,9 @@ const graphMetadataTranslations: Record<string, readonly [string, string]> = {
     "人工审阅与模型转交",
     "人工審閱與模型轉交"
   ],
-  "Route evidence to a person, retain the basis of a recommendation and decide when a model should defer.": [
-    "把证据交给人审阅，保留建议依据，并判断模型何时该交由人处理。",
-    "把證據交給人審閱，保留建議依據，並判斷模型何時該交由人處理。"
+  "A model can pass a difficult case to a reviewer. The projects explore which cases to refer and what the reviewer needs to see.": [
+    "模型可以把难以判断的个案交给人处理。这些项目探讨哪些个案需要转交，以及审核人员需要看到哪些信息。",
+    "模型可以把難以判斷的個案交由人員處理。這些專案探討哪些個案需要轉交，以及審查人員需要看到哪些資訊。"
   ],
   "Connect measured frequencies and intensities to molecular structure through prediction, matching and visual analysis.": [
     "通过预测、匹配和可视化分析，将测量频率及强度与分子结构联系起来。",
@@ -289,9 +289,9 @@ const graphMetadataTranslations: Record<string, readonly [string, string]> = {
     "创新与创业设计",
     "創新與創業設計"
   ],
-  "Connect a proposed product to its evidence, organisational setting, adoption path and resource needs.": [
-    "将拟议产品与其证据、组织背景、采用路径和资源需求联系起来。",
-    "將擬議產品與其證據、組織背景、採用路徑和資源需求聯繫起來。"
+  "For a new product, who would use it, who controls the budget and what would it take to introduce it?": [
+    "一款新产品会由谁使用、谁掌管预算、引入它需要哪些条件？",
+    "一款新產品會由誰使用、誰掌管預算、導入它需要哪些條件？"
   ],
   "Ethics & governance": [
     "伦理与治理",
@@ -761,7 +761,7 @@ export function KnowledgeGraph({ active, locale, initialNode, onSelectionChange,
         const linked = graphIndex.neighbours(node.id).filter((entry) => entry.node.kind === "project");
         return <article key={node.id}>
           <div className={styles.timelineDate}>{t(node.period ?? "")}</div>
-          <div className={styles.timelineRecord}><h3><button onClick={() => { select(node.id); stageRef.current?.scrollIntoView({ block: "start" }); }} className={styles.timelineTitle}><span>{t(node.label)}</span>{" "}<span aria-hidden="true">↗</span></button></h3><p>{t(node.description)}</p><div className={styles.timelineProjects}>{linked.map(({ node: project, edge }) => <button key={project.id} onClick={() => { select(project.id); stageRef.current?.scrollIntoView({ block: "start" }); }} title={graphConnectionText(locale, edge)}><span>{t(project.shortLabel)}</span>{" "}<small>{t(project.period ?? "")}</small>{" "}<span aria-hidden="true">→</span></button>)}</div><a href={graphNodeHref(node, localeSlug)}>{t("Open CV record")} →</a></div>
+          <div className={styles.timelineRecord}><h3><button onClick={() => { select(node.id); stageRef.current?.scrollIntoView({ block: "start" }); }} className={styles.timelineTitle}><span>{t(node.label)}</span>{" "}<span aria-hidden="true">↗</span></button></h3><p>{t(node.description)}</p><div className={styles.timelineProjects}>{linked.map(({ node: project, edge }) => <button key={project.id} onClick={() => { select(project.id); stageRef.current?.scrollIntoView({ block: "start" }); }} title={graphConnectionText(locale, edge)}><span>{t(project.shortLabel)}</span>{" "}<small>{[edge.relation === "related-context" ? t("Related work") : "", t(project.period ?? "")].filter(Boolean).join(" · ")}</small>{" "}<span aria-hidden="true">→</span></button>)}</div><a href={graphNodeHref(node, localeSlug)}>{t("Open CV record")} →</a></div>
         </article>;
       })}</div>
     </details>

@@ -1159,12 +1159,11 @@ function SegmentationView() {
           </p>
         </div>
         <div className={styles.evidencePanel}>
-          <span className={styles.microLabel}>TASK-LEVEL EVIDENCE</span>
+          <span className={styles.microLabel}>SEGMENTATION RESULTS</span>
           <strong>r = 0.193</strong>
           <h4>MC uncertainty ↔ segmentation error</h4>
           <p>
-            Positive but moderate spatial correlation in the final table. At R=8×, reported Dice is
-            0.477 versus 0.231 for zero-fill—more than double.
+            The study found a small positive correlation between uncertainty and segmentation error. At eightfold undersampling, the Dice score was 0.477 after reconstruction and 0.231 with zero-filling.
           </p>
         </div>
       </div>
@@ -1250,7 +1249,7 @@ function AuditView() {
         <div>
           <span>02</span>
           <strong>Uncertainty scale</strong>
-          <p>Only three ensemble members, with moderate uncertainty-to-segmentation correlation.</p>
+          <p>The ensemble used three models. MC Dropout uncertainty had a small positive correlation with segmentation error (r = 0.193).</p>
         </div>
         <div>
           <span>03</span>

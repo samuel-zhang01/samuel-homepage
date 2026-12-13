@@ -4,7 +4,7 @@ import SystemSevenDesktop from "@/components/SystemSevenDesktop";
 export const metadata = sectionMetadata("/about", {
   title: "About Samuel Zhang",
   description:
-    "My people, product, research and creative work in a System 7-inspired desktop.",
+    "I’m Samuel Zhang, an applied AI engineer in London. Explore my work in laboratory planning, recruitment and research.",
 });
 
 export default function AboutPage() {

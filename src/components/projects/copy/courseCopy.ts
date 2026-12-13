@@ -437,9 +437,9 @@ export const courseCopy = {
     "最终分数",
     "最終分數"
   ],
-  "Weighted evidence score: sum of active weight times evidence value, divided by active weights, times 100": [
-    "有效权重与依据值的乘积之和，除以有效权重之和，再乘以 100",
-    "有效權重與依據值的乘積之和，除以有效權重之和，再乘以 100"
+  "Course match score. Multiply each active preference score by its weight, sum the results, divide by the sum of the active weights and multiply by 100.": [
+    "课程匹配分。将各项已启用偏好的得分乘以其权重，求和后除以已启用权重之和，再乘以 100。",
+    "課程匹配分數。將各項已啟用偏好的分數乘以其權重，加總後除以已啟用權重總和，再乘以 100。"
   ],
   "points ·": [
     "分 ·",
@@ -461,9 +461,9 @@ export const courseCopy = {
     "模型限制",
     "模型限制"
   ],
-  "The duration component is only a documented course-length proxy because the source catalog has no weekly workload. Mock rating and enrollment counts are not verified quality or popularity evidence.": [
-    "由于原始课程目录没有每周学习量，时长项只以课程总周数作为代理。示例评分与报名人数不能作为已验证的质量或受欢迎程度证据。",
-    "由於原始課程目錄沒有每週學習量，時長項只以課程總週數作為代理。示例評分與報名人數不能作為已驗證的品質或受歡迎程度證據。"
+  "The course list gives the number of weeks but no weekly study hours. Ratings and enrolment counts are made up for the example.": [
+    "课程表列出了周数，没有每周学习时数。评分和报名人数均为虚构的示例数据。",
+    "課程表列出了週數，沒有每週學習時數。評分和報名人數都是虛構的範例資料。"
   ],
   "SAME INPUT · TWO BEHAVIOURS": [
     "相同输入 · 两种行为",

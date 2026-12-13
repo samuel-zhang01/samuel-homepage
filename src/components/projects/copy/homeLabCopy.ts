@@ -153,9 +153,9 @@ export const homeLabCopy = {
     "Compose 顶层配置中唯一的具名网络。",
     "Compose 頂層配置中唯一的具名網路。"
   ],
-  "Five of the six Compose services explicitly join this network. Membership records declared connectivity. Runtime dependencies and reachability need separate evidence.": [
-    "六个 Compose 服务中有五个显式加入此网络。成员关系记录了配置中的连接；运行时依赖和实际可达性仍需另行验证。",
-    "六個 Compose 服務中有五個顯式加入此網路。成員關係記錄了配置中的連線；執行時依賴和實際可達性仍需另行驗證。"
+  "Five of the six services join this network in the Compose file. To check whether they can reach one another, they would need to be running.": [
+    "Compose 文件将六个服务中的五个加入此网络。要检查它们能否互通，需要实际运行这些服务。",
+    "Compose 檔案將六個服務中的五個加入這個網路。要檢查它們能否互通，需要實際執行這些服務。"
   ],
   "Declared networks": [
     "已配置网络",
@@ -429,9 +429,9 @@ export const homeLabCopy = {
     "终点",
     "終點"
   ],
-  "Evidence": [
-    "配置依据",
-    "配置依據"
+  "Configuration or script": [
+    "配置或脚本",
+    "設定或指令稿"
   ],
   "Dependency path tracer": [
     "依赖路径追踪器",
@@ -461,7 +461,7 @@ export const homeLabCopy = {
     "二维地图",
     "二維地圖"
   ],
-  "Evidence table": [
+  "Relationship table": [
     "关系表",
     "關係表"
   ],
@@ -565,9 +565,9 @@ export const homeLabCopy = {
     "恢复演练",
     "恢復演練"
   ],
-  "Record evidence gaps; reset scenario.": [
-    "记录待验证事项，并重置场景。",
-    "記錄待驗證事項，並重置場景。"
+  "Review the recovery steps, then reset the scenario.": [
+    "查看恢复步骤，然后重置场景。",
+    "查看復原步驟，再重設情境。"
   ],
   "Inject fault": [
     "注入故障",
@@ -641,9 +641,9 @@ export const homeLabCopy = {
     "在此记录启动顺序；没有健康检查时，不能据此证明服务就绪、运行时故障传播或恢复成功。",
     "在此記錄啟動順序；沒有健康檢查時，不能據此證明服務就緒、執行時故障傳播或恢復成功。"
   ],
-  "RECOVERY EVIDENCE": [
-    "恢复验证",
-    "恢復驗證"
+  "RESTORE TEST": [
+    "恢复测试",
+    "還原測試"
   ],
   "Compose configuration inventory": [
     "Compose 配置清单",

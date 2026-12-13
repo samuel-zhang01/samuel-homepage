@@ -69,9 +69,9 @@ export const financeCopy = {
   "Toggle accounts in Net worth, inspect both trading platforms, then check recurring payments for price changes.": ["在净资产中切换账户，查看两个交易平台，再检查定期付款中的价格变化。","在淨資產中切換帳戶，查看兩個交易平台，再檢查定期付款中的價格變化。"],
   "Debt reduces net worth; broker cash and holdings count once. Every amount here is fictional.": ["债务会减少净资产；券商现金和持仓只计算一次。此处所有金额均为虚构。","債務會減少淨資產；券商現金和持倉只計算一次。此處所有金額均為虛構。"],
   "Explore Ledger’s connected-finance workflow with fictional balances. No live bank connections or private data.": ["通过虚构余额体验 Ledger 的账户连接流程。不连接真实银行，也不使用私人数据。","通過虛構餘額體驗 Ledger 的帳戶連接流程。不連接真實銀行，也不使用私人資料。"],
-  "Flagged records: {0}, including duplicate evidence": [
-    "已标记记录：{0} 条，包含疑似重复的依据",
-    "已標記紀錄：{0} 筆，包含疑似重複的依據"
+  "Flags: {0} (includes possible duplicates)": [
+    "共 {0} 条标记（含疑似重复交易）",
+    "共 {0} 筆標記（含疑似重複交易）"
   ],
   "Harbour Current •01": [
     "Harbour 活期账户 •01",
@@ -493,9 +493,9 @@ export const financeCopy = {
     "在账户间转移一次；两端记录均不计入收入与支出。",
     "在帳戶間轉移一次；兩端記錄均不計入收入與支出。"
   ],
-  "Review queue has evidence": [
-    "待检查记录有具体依据",
-    "待檢查記錄有具體依據"
+  "Transactions to review": [
+    "待复核的交易",
+    "待複核的交易"
   ],
   "No anomalies at this threshold": [
     "此阈值下没有异常",
@@ -641,9 +641,9 @@ export const financeCopy = {
     "未匹配",
     "未匹配"
   ],
-  "Anomaly evidence": [
-    "异常依据",
-    "異常依據"
+  "Why this transaction was flagged": [
+    "标记这笔交易的原因",
+    "標記這筆交易的原因"
   ],
   "No flag at selected threshold": [
     "在所选阈值下没有标记",
@@ -749,9 +749,9 @@ export const financeCopy = {
     "折算月度金额",
     "折算月度金額"
   ],
-  "Evidence": [
-    "依据",
-    "依據"
+  "Payment days · regularity": [
+    "付款天数 · 周期吻合率",
+    "付款天數 · 週期吻合率"
   ],
   "Status": [
     "状态",
@@ -765,9 +765,9 @@ export const financeCopy = {
     "有效",
     "有效"
   ],
-  "No candidates pass these settings. Loosen the cadence tolerance or evidence thresholds.": [
-    "没有候选符合这些设置。请放宽周期容差或证据阈值。",
-    "沒有候選符合這些設定。請放寬週期容差或證據閾值。"
+  "No recurring payments match. Widen the monthly tolerance or lower the minimum count or regularity.": [
+    "没有符合条件的定期付款。可放宽月度间隔容差，或降低最低付款次数或周期吻合率。",
+    "沒有符合條件的定期付款。可放寬每月間隔的容許範圍，或降低付款次數或週期吻合率的下限。"
   ],
   "CONFIGURABLE PRECISION": [
     "可调匹配精度",
@@ -785,13 +785,13 @@ export const financeCopy = {
     "天",
     "天"
   ],
-  "Require descriptor evidence": [
-    "要求描述文字依据",
-    "要求描述文字依據"
+  "Require a transfer keyword": [
+    "须含转账关键词",
+    "須含轉帳關鍵字"
   ],
-  "Generic “account move”, “funding” or “settlement” tokens. Amount equality remains mandatory.": [
-    "检查“账户转移”“入金”或“结算”等通用描述。金额相等仍是必要条件。",
-    "檢查“帳戶轉移”“入金”或“結算”等通用描述。金額相等仍是必要條件。"
+  "Look for “account move”, “portfolio funding”, “card settlement” or “self transfer” in either description. Both amounts must match.": [
+    "任一笔交易的说明须含“account move”“portfolio funding”“card settlement”或“self transfer”。两笔金额必须相同。",
+    "任一筆交易的說明須含「account move」、「portfolio funding」、「card settlement」或「self transfer」。兩筆金額必須相同。"
   ],
   "SCORE": [
     "评分",
@@ -817,9 +817,9 @@ export const financeCopy = {
     "账本两端记录",
     "帳本兩端記錄"
   ],
-  "ROUTE EVIDENCE": [
-    "转账路径依据",
-    "轉帳路徑依據"
+  "BETWEEN ACCOUNTS": [
+    "账户之间",
+    "帳戶之間"
   ],
   "Matched money flows": [
     "已匹配的资金流",
@@ -833,9 +833,9 @@ export const financeCopy = {
     "天间隔 · 评分",
     "天間隔 · 評分"
   ],
-  "descriptor evidence": [
-    "有描述依据",
-    "有描述依據"
+  "transfer keyword found": [
+    "含转账关键词",
+    "含轉帳關鍵字"
   ],
   "amount/date only": [
     "仅凭金额与日期",

@@ -3,7 +3,7 @@ import SystemSevenDesktop from "@/components/SystemSevenDesktop";
 
 export const metadata = sectionMetadata("/documents", {
   title: "Documents",
-  description: "Read my localised CV and reviewed learning material without leaving the portfolio.",
+  description: "Read my CV, the GROWMAT showcase and my Italian and reinforcement learning notes.",
 });
 
 export default function DocumentsPage() {

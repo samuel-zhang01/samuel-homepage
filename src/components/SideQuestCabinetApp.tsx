@@ -27,15 +27,15 @@ const dayMoments = [
   ["10:30", "The track opened", "More than 100 runners and builders gathered at London Stadium Community Track. There was a DJ, live commentary, food, recovery space and a lot of weather moving in."],
   ["12:30", "Run and build", "The five-and-a-half-hour relay began. Only the teammate out on the 400-metre loop could direct the build; stop running and the event rules required the build to stop too."],
   ["15:00", "Mid-race checkpoint", "Ideas, context and sore legs changed hands. Javiera Rubio, Andrés Daniel Godoy Ortiz and I kept SideQuest moving through phone dictation and repeated handovers."],
-  ["17:54", "The last event-day commit", "The sixth hackathon commit landed at 17:54 London time—roughly six minutes before hands-in. The source history makes the deadline visible."],
+  ["17:54", "The last event-day commit", "Our sixth commit landed at 17:54 London time, about six minutes before submissions closed."],
   ["18:00", "Hands off", "The run/build window closed. Over the next hour, judges chose the final five; at 19:00 each finalist had five minutes and one screen."],
   ["RESULT", "Second place", "After 44 additional team kilometres in the rain, SideQuest placed second. The prize mattered; the people and the strange electricity of the day mattered more."],
 ] as const;
 
 const teammates = [
   ["SZ", "Samuel Zhang", "Arrived after a morning 5K and kept building through the rain-soaked relay."],
-  ["JR", "Javiera Rubio", "Flew in from Milan, supplied the owner-scoped Strava data and applied the necessary peer pressure to join."],
-  ["AG", "Andrés Daniel Godoy Ortiz", "Joined without hesitation and became the namesake of SideQuest’s evidence-to-challenge agent."],
+  ["JR", "Javiera Rubio", "Flew in from Milan, shared summaries from her Strava runs and talked me into joining."],
+  ["AG", "Andrés Daniel Godoy Ortiz", "Said yes straight away. We named the part of SideQuest that suggests the next run after him."],
 ] as const;
 
 const judgingCriteria = [
@@ -69,12 +69,12 @@ const challengeOptions = {
 
 const loopSteps = ["Observe", "Estimate", "Ask", "Intervene", "Rally", "Reassess"] as const;
 const loopDetails = [
-  "Import aggregate Strava evidence or finish a validated GPS session.",
-  "Compare recent and baseline windows while stating coverage and missing fields.",
-  "Turn uncertainty into a measurable question, never a diagnosis.",
-  "Propose one bounded run with a success measure and explicit safety stop.",
+  "Start with a Strava activity summary or a completed GPS run.",
+  "Compare recent runs with earlier ones and check which measurements are missing.",
+  "Pick one question the runner can answer on their next outing.",
+  "Suggest one run, how to judge it and when to stop.",
   "Send the challenge to a friend; pledges are commitments, not payments.",
-  "Store the outcome as new evidence and run the loop again.",
+  "Save how the run went and use it to plan the next one.",
 ] as const;
 
 const cheersByLocale: Record<Locale, readonly string[]> = {
@@ -317,27 +317,27 @@ function BuildPanel({ locale, active }: { locale: Locale; active: boolean }) {
   const runnerPoint = visibleRoute[visibleRoute.length - 1];
 
   return <>{localizeSideQuestTree(locale, <>
-    <ChapterHeading chapter="CHAPTER 04 · THE APP" title="SideQuest, built between laps" intro="A social running app that turns private activity evidence into measurable friend challenges and a privacy-aware live run." />
+    <ChapterHeading chapter="CHAPTER 04 · THE APP" title="SideQuest, built between laps" intro="We built SideQuest so friends could suggest a running challenge or cheer someone on live." />
     <div className={styles.buildSummary}>
-      <article><span>01</span><div><strong>Read the evidence</strong><p>Owner-scoped Strava aggregates; raw routes never became portfolio assets.</p></div></article>
-      <article><span>02</span><div><strong>Ask a better question</strong><p>Turn missing context into one bounded subsequent run—not a diagnosis.</p></div></article>
-      <article><span>03</span><div><strong>Bring a friend live</strong><p>Ephemeral camera, coarsened route, cheers and an accept-or-decline challenge.</p></div></article>
+      <article><span>01</span><div><strong>Look back at past runs</strong><p>This example uses activity totals from Strava. The runner’s GPS tracks stay private.</p></div></article>
+      <article><span>02</span><div><strong>Plan the next run</strong><p>If a run has no effort rating, the next challenge can ask the runner to record one.</p></div></article>
+      <article><span>03</span><div><strong>Cheer from the sidelines</strong><p>Friends can watch the live camera, follow a rough outline of the route and send cheers.</p></div></article>
     </div>
     <div role="group" className={styles.buildTabs} aria-label="SideQuest feature demos">
-      <button type="button" className={`s7-button ${view === "evidence" ? styles.isActive : ""}`} aria-pressed={view === "evidence"} onClick={() => setView("evidence")}>Strava evidence</button>
-      <button type="button" className={`s7-button ${view === "question" ? styles.isActive : ""}`} aria-pressed={view === "question"} onClick={() => setView("question")}>Subsequent run</button>
+      <button type="button" className={`s7-button ${view === "evidence" ? styles.isActive : ""}`} aria-pressed={view === "evidence"} onClick={() => setView("evidence")}>Run history</button>
+      <button type="button" className={`s7-button ${view === "question" ? styles.isActive : ""}`} aria-pressed={view === "question"} onClick={() => setView("question")}>Next run</button>
       <button type="button" className={`s7-button ${view === "live" ? styles.isActive : ""}`} aria-pressed={view === "live"} onClick={() => setView("live")}>Live relay</button>
     </div>
 
     {view === "evidence" && <div className={styles.evidenceDemo}>
       <article className={styles.sourceCard}>
-        <div className={styles.cardLabel}><span>PRIVATE STRAVA ADAPTER</span><strong>READ ONLY</strong></div>
+        <div className={styles.cardLabel}><span>Javi’s Strava runs</span><strong>READ ONLY</strong></div>
         <div className={styles.sourceNumbers}><div><strong>209</strong><span>usable activities</span></div><div><strong>188</strong><span>with heart rate</span></div><div><strong>10</strong><span>with perceived effort</span></div></div>
-        <p>These documented counts belong to Javi&apos;s owner-scoped export—not my running history. Coverage describes available evidence; it is not a health or fitness score.</p>
+        <p>Javi shared these totals with us. Heart rate and perceived effort were only available for some runs.</p>
       </article>
       <form className={styles.runForm} onSubmit={normaliseRun}>
-        <div className={styles.cardLabel}><span>TRY THE DATA SHAPE</span><strong>BROWSER ONLY</strong></div>
-        <h3>Add a hypothetical subsequent run</h3><p>Nothing is uploaded or stored. This demonstrates how a new GPS run joined the same neutral observation contract.</p>
+        <div className={styles.cardLabel}><span>Try a sample run</span><strong>BROWSER ONLY</strong></div>
+        <h3>Enter a sample run</h3><p>Enter a distance, time and effort rating to see the pace. The example runs in your browser.</p>
         <div className={styles.runFields}>
           <label>Distance <span><input type="number" min="0.1" step="0.1" value={sandboxDistance} onChange={(event) => setSandboxDistance(event.target.value)} /> km</span></label>
           <label>Moving time <span><input type="number" min="1" step="1" value={sandboxMinutes} onChange={(event) => setSandboxMinutes(event.target.value)} /> min</span></label>
@@ -357,7 +357,7 @@ function BuildPanel({ locale, active }: { locale: Locale; active: boolean }) {
         <div className={styles.cardLabel}><span>FRIEND CHALLENGE</span><strong>{challengeState.toUpperCase()}</strong></div>
         <label htmlFor="challenge-focus">Choose a question</label>
         <ClassicSelect id="challenge-focus" value={challengeKey} onChange={(event) => { setChallengeKey(event.target.value as keyof typeof challengeOptions); setChallengeState("draft"); }}>{Object.entries(challengeOptions).map(([key, challenge]) => <option key={key} value={key}>{challenge[0]}</option>)}</ClassicSelect>
-        <dl><div><dt>Question</dt><dd>{activeChallenge[1]}</dd></div><div><dt>Bounded run</dt><dd>{activeChallenge[2]}</dd></div><div><dt>Success</dt><dd>{activeChallenge[3]}</dd></div><div><dt>Safety stop</dt><dd>Stop for chest discomfort, dizziness, faintness, unusual breathlessness or concerning pain. Stopping safely counts.</dd></div></dl>
+        <dl><div><dt>Question</dt><dd>{activeChallenge[1]}</dd></div><div><dt>Suggested run</dt><dd>{activeChallenge[2]}</dd></div><div><dt>Success</dt><dd>{activeChallenge[3]}</dd></div><div><dt>Safety stop</dt><dd>Stop for chest discomfort, dizziness, faintness, unusual breathlessness or concerning pain. Stopping safely counts.</dd></div></dl>
         <div className={styles.challengeActions}>
           {challengeState === "draft" && <button className="s7-button" type="button" onClick={() => setChallengeState("sent")}>Send to a friend</button>}
           {challengeState === "sent" && <><button className="s7-button" type="button" onClick={() => setChallengeState("accepted")}>Accept</button><button className="s7-button" type="button" onClick={() => setChallengeState("declined")}>Decline</button></>}
@@ -398,12 +398,12 @@ function BuildPanel({ locale, active }: { locale: Locale; active: boolean }) {
     </div>}
 
     <section className={styles.technicalNotes}>
-      <h3>Technical field notes & prototype boundaries</h3>
+      <h3>How it worked on the day</h3>
       <div>
-        <section><span>DATA</span><p>Private, owner-scoped Strava export; 209 aggregate runs belonged to Javi. Raw routes were never browser assets.</p></section>
-        <section><span>SUBSEQUENT RUNS</span><p>Validated live GPS samples were normalised into the same distance, time, pace, effort and freshness contract, then reassessed.</p></section>
+        <section><span>DATA</span><p>Javi shared totals from 209 runs. Her GPS tracks stay private.</p></section>
+        <section><span>SUBSEQUENT RUNS</span><p>A new GPS run supplied distance and time. The runner could add how hard it felt before choosing another challenge.</p></section>
         <section><span>LIVE</span><p>Authenticated WebSocket sessions relayed ephemeral camera chunks. Spectators saw an abstracted route; cheers and challenge decisions persisted.</p></section>
-        <section><span>HONEST LIMITS</span><p>The hackathon guest flow was not production authentication, pledge commitments did not charge money, and the live relay was designed for limited event concurrency.</p></section>
+        <section><span>At the hackathon</span><p>The hackathon guest flow was not production authentication, pledge commitments did not charge money, and the live relay was designed for limited event concurrency.</p></section>
       </div>
     </section>
     <div className={styles.buildLinks}><a className="s7-button" href="https://genesis.hiddenlayers.co.uk" target="_blank" rel="noreferrer">Original event deployment ↗</a><a className="s7-button" href="https://github.com/samuel-zhang01/sidequest" target="_blank" rel="noreferrer">SideQuest source ↗</a></div>
@@ -485,7 +485,7 @@ export default function SideQuestCabinetApp({ locale, active = true }: { locale:
       </div>
 
       <footer className={styles.footer}>
-        <span>Source-grounded RUN/HACK field journal · documentary photos shared by Samuel Zhang</span>
+        <span>Field notes and photos from Samuel Zhang</span>
         <div><a href="https://www.therunninghackathon.com/" target="_blank" rel="noreferrer">Official event ↗</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7500232962580353024/" target="_blank" rel="noreferrer">My field note ↗</a></div>
       </footer>
     </div>

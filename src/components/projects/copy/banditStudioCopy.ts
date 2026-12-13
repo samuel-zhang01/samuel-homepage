@@ -681,9 +681,9 @@ export const banditStudioCopy = {
     "乐观奖励项",
     "樂觀獎勵項"
   ],
-  "shrinks with evidence.": [
-    "随证据增加而缩小。",
-    "隨證據增加而縮小。"
+  "is smaller for an arm sampled more often at the same round.": [
+    "在同一轮中，该选项被抽取的次数越多，这一项就越小。",
+    "在同一回合中，該選項被抽取的次數越多，這一項就越小。"
   ],
   "Sample": [
     "采样",

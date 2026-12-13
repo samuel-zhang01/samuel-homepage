@@ -1,6 +1,14 @@
 import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 export const desktopCopy = {
+  "I’m Samuel Zhang, an applied AI engineer in London. Explore my work in laboratory planning, recruitment and research.": ["我是 Samuel Zhang，在伦敦做应用 AI 工程。这里介绍我在实验室规划、招聘和科研方面的工作。", "我是 Samuel Zhang，在倫敦從事應用 AI 工程。這裡介紹我在實驗室規劃、招募和研究方面的工作。"],
+  "Explore my home lab and try a six-service map based on its Docker Compose configuration.": ["看看我的家庭实验室，还可以试试根据 Docker Compose 配置制作的六服务交互图。", "看看我的家庭實驗室，也可以試用依 Docker Compose 設定製作的服務圖，探索其中的六個服務。"],
+  "In Parliamo, you can practise recalling words from your own word bank.": ["在 Parliamo 里，你可以用自己的词库练习回忆单词。", "在 Parliamo 裡，你可以用自己的單字庫練習回想單字。"],
+  "Email me or find me on LinkedIn and GitHub.": ["给我发邮件，或在 LinkedIn 和 GitHub 上找到我。", "寄電子郵件給我，或到 LinkedIn 和 GitHub 找我。"],
+  "Brokers compare the model’s suggestions and decide which insurers to approach.": ["经纪人比较模型的建议，然后决定联系哪些保险公司。", "經紀人比較模型的建議，再決定聯絡哪些保險公司。"],
+  "The lab uses past decisions and outcomes to estimate how a different policy might perform.": ["实验用以往的决策与结果，估计换一种策略会有怎样的表现。", "實驗用過去的決策與結果，估計換一種策略會有怎樣的表現。"],
+  "The demo compares several ways to estimate a new policy’s value from past decisions.": ["演示会对比几种方法，看看如何用过去的决策估算新策略的价值。", "示範會比較幾種方法，看看如何用過去的決策估算新策略的價值。"],
+  "The Compose file schedules a daily PostgreSQL backup with Ofelia.": ["Compose 文件使用 Ofelia 安排每日 PostgreSQL 备份。", "Compose 檔案用 Ofelia 排定每日 PostgreSQL 備份。"],
   "Settings": ["设置", "設定"],
   "Desktop appearance, language and comfort settings.": ["桌面外观、语言与使用偏好设置。", "桌面外觀、語言與使用偏好設定。"],
   "Opening application…": ["正在打开应用…", "正在開啟應用程式…"],
@@ -21,10 +29,7 @@ export const desktopCopy = {
     "精选作品",
     "精選作品"
   ],
-  "Read the Applied AI CV and learning material in one continuous reader.": [
-    "在同一阅读器中浏览应用 AI 简历与学习资料。",
-    "在同一閱讀器中瀏覽應用 AI 履歷與學習資料。"
-  ],
+  "Read my CV, the GROWMAT showcase and my Italian and reinforcement learning notes.": ["阅读我的简历、GROWMAT 项目介绍，以及我的意大利语和强化学习笔记。", "閱讀我的履歷、GROWMAT 專案介紹，以及我的義大利語和強化學習筆記。"],
   "Learning atlas · PDF": [
     "学习图谱 · PDF",
     "學習圖譜 · PDF"
@@ -69,22 +74,13 @@ export const desktopCopy = {
     "家庭实验室从自行组装的服务器，逐渐扩展到 Proxmox 虚拟机、容器与不同 CPU 架构。一次数据库丢失让我牢记：制定备份计划只是开始，还必须练习恢复。",
     "家庭實驗室從自行組裝的伺服器，逐漸擴展到 Proxmox 虛擬機、容器與不同 CPU 架構。一次資料庫遺失讓我牢記：訂定備份排程只是開始，還必須練習復原。"
   ],
-  "My home lab brings together local AI, private storage, environmental sensors and everyday applications. Proxmox and Docker keep experiments separate, while a shared network connects the services. The project map explains six of those services and lets you explore what happens when a backup or dependency fails.": [
-    "我的家庭实验室集成本地 AI、私人存储、环境传感器与日常应用。Proxmox 和 Docker 隔离不同实验，共享网络连接各项服务。项目图展示其中六项服务，并可探索备份或依赖项发生故障时的影响。",
-    "我的家庭實驗室整合本機 AI、私人儲存、環境感測器與日常應用程式。Proxmox 與 Docker 隔離不同實驗，共享網路串接各項服務。專案圖展示其中六項服務，並可探索備份或相依服務發生故障時的影響。"
-  ],
+  "These are services I’ve used at home for local AI, storage and automation. The map follows six services from one Docker Compose file. You can try a backup failure there and see which services depend on each other.": ["这些是我在家里用过的服务，涵盖本地 AI、存储和自动化。服务图展示一份 Docker Compose 文件中的六个服务。你可以模拟一次备份失败，看看哪些服务彼此依赖。", "這些是我在家裡用過的服務，涵蓋本機 AI、儲存和自動化。服務圖展示一份 Docker Compose 檔案中的六個服務。你可以模擬一次備份失敗，看看哪些服務彼此相依。"],
   "Interactive map": [
     "交互图",
     "互動圖"
   ],
-  "Database backups": [
-    "数据库备份",
-    "資料庫備份"
-  ],
-  "Daily schedule": [
-    "每日执行",
-    "每日執行"
-  ],
+  "PostgreSQL backup schedule": ["PostgreSQL 备份计划", "PostgreSQL 備份排程"],
+  "Daily in the Compose file": ["Compose 文件设为每天运行", "Compose 檔案設為每天執行"],
   "Service catalogue": [
     "服务目录",
     "服務目錄"

@@ -28,7 +28,7 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
   "insurance-matching": {
     problem: "Brokers must match a risk to suitable markets using placement history, market appetite and policy wording that can be incomplete or out of date.",
     contribution: "I studied insurer selection for my MSc thesis and built a broker-facing prototype. It brings together a ranking learned from past placements, each insurer’s lead history, and relevant policy wording. I keep the three views separate so a broker can understand why an insurer appears and decide what to investigate next.",
-    pipeline: "risk and candidate markets → ranking, history and wording analysis → provenance, confidence and abstention → broker review",
+    pipeline: "risk and candidate insurers → compare placement history, lead share and wording → flag missing checks → broker review",
     walkthrough: "Select Market 06 and load its missing history and wording. Authority must still be confirmed before you can pin it; undo a check to see why the gate returns.",
   },
   "cv-keywords": {
@@ -47,13 +47,13 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
     problem: "A valid meeting time must work across time zones, busy calendars and allocation rules, even when two visitors try to book it together.",
     contribution: "I implemented individual, weighted round-robin, collective and first-available scheduling, with local working hours, buffers, UTC reservations and final conflict checks. The product also connects calendar events, email and booking-management links.",
     pipeline: "working hours and busy calendars → host allocation → UTC reservation with ten-minute expiry → database conflict check → calendar, email and ICS",
-    walkthrough: "Choose a meeting time and guest time zone, answer the booking questions and confirm. Download the calendar invitation, then reschedule or cancel. Try a competing booking to see the final conflict check protect the time.",
+    walkthrough: "Open my booking page and choose your time zone to see the available times. Confirming the form books a meeting with me.",
   },
   "italian-learning": {
     problem: "At mid-A1, a grammar slide often needs a simpler explanation, a worked example and several chances to use the pattern. Learners also need a realistic route through their materials when daily study time changes.",
     contribution: "I built source-linked grammar lessons with six exercise formats, three paced study programmes and a personal word bank. The practice engine keeps first answers, hints and later corrections distinct, saves unfinished work, and schedules recall. Page companions connect original tasks to the class materials. Stable lesson IDs and validated backups carry existing progress into the expanded course.",
     pipeline: "reviewed page or slide → bilingual explanation and original practice → first-attempt or supported answer → personal use and delayed recall",
-    walkthrough: "Compare programme recipes at 30, 45 and 60 minutes. Try the grammar sample with a hint or a wrong answer, then inspect the supported correction and later recall. In the greeting mission, write a personal response and complete its self-check.",
+    walkthrough: "Open Today for a short Italian lesson, or try Word Quest under Practice. Type a word from its English clue, check your first answer and see when it comes up for review.",
   },
   "course-recommender": {
     problem: "A course catalogue can offer many options without making it clear which ones suit a learner’s interests and constraints.",
@@ -198,10 +198,10 @@ export const projectCaseStudies: Record<string, ProjectStory> = {
 },
 
   "coverd-ai": {
-    problem: "Application evidence and interview context arrive in separate systems, making a shortlist difficult to explain.",
+    problem: "When applications and interview notes sit in different places, recruiters have to piece together why someone made the shortlist.",
     contribution: "I founded COVERD and led work on application review and company-aware voice interviews within recruiters’ existing applicant tracking systems.",
-    pipeline: "ATS applications → specialist evidence review → voice enrichment → reasoned shortlist → recruiter decision",
-    walkthrough: "Open the COVERD product file and trace one application through evidence review, voice enrichment and the human decision boundary.",
+    pipeline: "application → specialist review → voice follow-up → shortlist with reasons → recruiter decision",
+    walkthrough: "In the worked example, edit the application and see which statements appear under each of the six review questions. Add a follow-up answer and download the review notes.",
   },
   "gromacs-hpc": {
     problem: "Running GPU-assisted molecular simulation on a Windows workstation requires the Linux, driver and container layers to work together.",

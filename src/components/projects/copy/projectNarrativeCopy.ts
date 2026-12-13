@@ -34,19 +34,22 @@ export const projectNarrativeCopy = {
   "CV and job description → local keyword review → visitor-owned text and selected layout → PDF → application timeline": ["简历与岗位描述 → 本地关键词审阅 → 访客文字与所选版式 → PDF → 申请时间线", "履歷與職位描述 → 本機關鍵詞審閱 → 訪客文字與所選版式 → PDF → 申請時間軸"],
   "Open CV Studio, paste a CV and job description into Keyword studio, and review their keyword coverage. Send the reviewed draft to Document builder for a CV without an AI call, or track the application with its dates and notes.": ["打开 CV Studio，在关键词工作室粘贴简历与岗位描述，检查关键词覆盖情况。将审阅后的草稿发送到文档生成器，无需调用 AI 即可生成简历；也可以记录申请日期与备注。", "開啟 CV Studio，在關鍵詞工作室貼上履歷與職位描述，檢查關鍵詞涵蓋情況。將審閱後的草稿傳送到文檔產生器，無需呼叫 AI 即可產生履歷；也可以記錄申請日期與備註。"],
 
-  "An English–Italian A1 study studio with 28 grammar units, guided courses and daily practice from 5 to 60 minutes.": ["英意双语 A1 学习工作室，提供 28 个语法单元、引导课程和每天 5 至 60 分钟的练习。", "英義雙語 A1 學習工作室，提供 28 個文法單元、引導課程和每天 5 至 60 分鐘的練習。"],
-  "I expanded my class-material companion into a supported A1 study course. Its 28 grammar units cover 25 core topics and three stretch topics, with 224 original exercises, worked examples, hints and personal writing tasks. A 14-study-day intensive route prepares for further study; 28-day supported and 10-day repair routes offer different paces. Seven time budgets run from 5 to 60 minutes, alongside the existing 36 short missions. I reviewed 48 lesson files and classified all 936 pages: 730 practice cards reuse 113 original task patterns, while 206 cards provide reference guidance. Each card links practice to the supplied page or slide. A personal word bank schedules recall, and grammar checks retain the first answer separately from corrections or hinted attempts. XP and badges recognise practice without mistake penalties. Drafts, learning records and validated backups stay on the learner’s device. The English and Italian teaching content runs as a static site. Personal writing is self-assessed; the grammar diagnostics guide A2 preparation and do not certify proficiency.": ["我把课堂资料辅助工具扩展成有引导的 A1 学习课程。28 个语法单元涵盖 25 个核心主题和 3 个拓展主题，配有 224 道原创练习、例题、提示和个人写作任务。14 个学习日的强化路线为后续学习做准备；28 日引导路线和 10 日查漏补缺路线提供不同节奏。七档时间预算从 5 至 60 分钟不等，并保留原有的 36 个短任务。我审阅了 48 份课程文件，对全部 936 页进行了分类：730 张练习卡复用 113 种原创任务模式，另有 206 张卡提供参考指引。每张卡把练习连接到对应教材页或幻灯片。个人词库安排回忆练习，语法检查分别保留首次作答、订正和使用提示的尝试。经验值和徽章记录练习，不因错误扣分。草稿、学习记录和经过校验的备份保存在学习者的设备上。英语与意大利语教学内容以静态网站提供。个人写作由学习者自评；语法诊断用于指导 A2 准备，不提供语言能力认证。", "我把課堂資料輔助工具擴展成有引導的 A1 學習課程。28 個文法單元涵蓋 25 個核心主題和 3 個延伸主題，配有 224 道原創練習、例題、提示和個人寫作任務。14 個學習日的密集路線為後續學習做準備；28 日引導路線和 10 日補強路線提供不同步調。七種時間預算從 5 至 60 分鐘不等，並保留原有的 36 個短任務。我審閱了 48 份課程檔案，對全部 936 頁進行分類：730 張練習卡重用 113 種原創任務模式，另有 206 張卡提供參考指引。每張卡把練習連到對應教材頁或投影片。個人詞庫安排回想練習，文法檢查分別保留首次作答、訂正和使用提示的嘗試。經驗值和徽章記錄練習，不因錯誤扣分。草稿、學習紀錄和經過驗證的備份儲存在學習者的裝置上。英語與義大利語教學內容以靜態網站提供。個人寫作由學習者自評；文法診斷用於引導 A2 準備，不提供語言能力認證。"],
-  "28 grammar units and 224 original exercises": ["28 个语法单元与 224 道原创练习", "28 個文法單元與 224 道原創練習"],
-  "14-, 28- and 10-study-day courses; 5–60 minutes daily": ["14、28 和 10 个学习日的课程；每天 5–60 分钟", "14、28 和 10 個學習日的課程；每天 5–60 分鐘"],
-  "730 page-linked practice cards from 113 original patterns": ["730 张对应教材页的练习卡，来自 113 种原创任务模式", "730 張對應教材頁的練習卡，來自 113 種原創任務模式"],
-  "First-attempt evidence, supported corrections and delayed recall": ["首次作答记录、提示辅助订正与延后回忆", "首次作答紀錄、提示輔助訂正與延後回想"],
+  "Learn Italian with short bilingual lessons, grammar practice and a daily plan that fits the time you have.": ["用英语和意大利语对照的小课学意大利语、练语法，还可以按当天有多少时间安排练习。", "用英語和義大利語對照的短課學義大利語、練文法，也能依當天有多少時間安排練習。"],
+  "I built Parliamo! around my Italian classes. Choose a course or set aside 5 to 60 minutes for a daily lesson. You can practise grammar, listen to a short scene or recall words from your personal word bank. When you correct a grammar answer, you can still see how you did on your first try. The companion notes link to the relevant page or slide in your own class materials. You assess your own writing, and your progress stays in this browser.": ["我围绕自己的意大利语课程开发了 Parliamo!。你可以选一门课程，也可以每天留出 5 到 60 分钟上一节短课。既能练语法、听情景对话，也能复习个人词库里的单词。订正语法题后，仍然可以查看第一次作答的情况。配套笔记会指向你手头教材中对应的页面或幻灯片。写作由你自行评估，学习进度保存在当前浏览器中。", "我依照自己上的義大利語課開發了 Parliamo!。你可以選一門課，也可以每天留 5 到 60 分鐘上一堂短課。既能練文法、聽情境對話，也能複習個人詞庫裡的單字。訂正文法題後，仍可查看第一次作答的情形。配套筆記會標出你手邊教材中對應的頁面或投影片。寫作由你自行評量，學習進度存在目前的瀏覽器裡。"],
+  "91 short lessons and 65 grammar units": ["91 节短课和 65 个语法单元", "91 堂短課和 65 個文法單元"],
+  "Daily plans from 5 to 60 minutes": ["每天可安排 5 到 60 分钟", "每天可安排 5 到 60 分鐘"],
+  "Companion notes for 1,752 pages and slides": ["1,752 页教材和幻灯片的配套笔记", "1,752 頁教材與投影片的配套筆記"],
+  "3,109 vocabulary entries across 78 word banks": ["78 个词库，共 3,109 个词条", "78 個詞庫，共 3,109 個詞條"],
   "At mid-A1, a grammar slide often needs a simpler explanation, a worked example and several chances to use the pattern. Learners also need a realistic route through their materials when daily study time changes.": ["在 A1 中段，语法幻灯片往往需要配上更简单的解释、例题，以及多次运用句型的机会。每天能投入的时间变化时，学习者也需要切实可行的教材学习路线。", "在 A1 中段，文法投影片往往需要配上更簡單的解釋、例題，以及多次運用句型的機會。每天能投入的時間改變時，學習者也需要切實可行的教材學習路線。"],
   "I built source-linked grammar lessons with six exercise formats, three paced study programmes and a personal word bank. The practice engine keeps first answers, hints and later corrections distinct, saves unfinished work, and schedules recall. Page companions connect original tasks to the class materials. Stable lesson IDs and validated backups carry existing progress into the expanded course.": ["我构建了对应资料的语法课程，包含六种练习形式、三条不同节奏的学习路线和个人词库。练习引擎区分首次作答、提示和后续订正，保存未完成内容并安排回忆练习。页面学习卡把原创任务连接到课堂资料。固定的课程编号和经过校验的备份，让已有进度延续到扩展后的课程。", "我建置了對應資料的文法課程，包含六種練習形式、三條不同步調的學習路線和個人詞庫。練習引擎區分首次作答、提示和後續訂正，儲存未完成內容並安排回想練習。頁面學習卡把原創任務連到課堂資料。固定的課程編號和經過驗證的備份，讓既有進度延續到擴展後的課程。"],
   "reviewed page or slide → bilingual explanation and original practice → first-attempt or supported answer → personal use and delayed recall": ["已审阅的教材页或幻灯片 → 双语解释与原创练习 → 首次或提示辅助作答 → 个人运用与延后回忆", "已審閱的教材頁或投影片 → 雙語解釋與原創練習 → 首次或提示輔助作答 → 個人運用與延後回想"],
-  "Compare programme recipes at 30, 45 and 60 minutes. Try the grammar sample with a hint or a wrong answer, then inspect the supported correction and later recall. In the greeting mission, write a personal response and complete its self-check.": ["比较 30、45 和 60 分钟的学习安排。在语法示例中使用提示或故意答错，观察辅助订正和后续回忆。在问候任务中写个人回答，并完成自查。", "比較 30、45 和 60 分鐘的學習安排。在文法範例中使用提示或故意答錯，觀察輔助訂正和後續回想。在問候任務中寫個人回答，並完成自查。"],
+  "Open Today for a short Italian lesson, or try Word Quest under Practice. Type a word from its English clue, check your first answer and see when it comes up for review.": [
+    "打开 Today 上一节意大利语短课，或在 Practice 中尝试 Word Quest。根据英语提示输入单词，查看第一次作答和下次复习日期。",
+    "打開 Today 上一堂義大利語短課，或在 Practice 中試試 Word Quest。根據英文提示輸入單字，查看第一次作答與下次複習日期。"
+  ],
   "An English–Italian learning companion with 36 five-minute missions, flexible daily plans and browser-saved progress.": ["英意双语学习助手，提供 36 个五分钟任务、灵活的每日计划和浏览器内保存的进度。", "英義雙語學習助手，提供 36 個五分鐘任務、彈性的每日計畫和瀏覽器內儲存的進度。"],
   "I reread 47 supplied lesson PDFs and presentations and built 36 original missions around selected learning outcomes. Each mission moves from noticing a pattern to two recall checks and a short personal response, with references to the source pages. Learners choose a 5-, 10- or 15-minute budget and their study days; reviews take priority and missed days carry forward. First-attempt results stay visible after retries. Progress, drafts and plans stay in the browser, with validated backup import and export. The public portal runs as a static site on my VPS. Its English and Italian interfaces include the teaching content. It complements the materials; writing is self-assessed and the path does not certify language proficiency.": ["我重新阅读了 47 份课程 PDF 和演示文稿，围绕选定的学习目标设计了 36 个原创任务。每项任务从观察规律开始，接着完成两道回忆题和简短的个人表达，并注明教材页码。学习者可以选择每天 5、10 或 15 分钟及学习日；优先安排复习，错过的任务顺延。重试后仍保留首次作答的结果。进度、草稿和计划保存在浏览器中，支持经过格式校验的备份导入和导出。公开网站以静态站点运行在我的 VPS 上，界面和教学内容均提供英语与意大利语。它用于配合教材学习；写作由学习者自评，学习路径不提供语言能力认证。", "我重新閱讀了 47 份課程 PDF 和簡報，圍繞選定的學習目標設計了 36 個原創任務。每項任務從觀察規律開始，接著完成兩道回想題和簡短的個人表達，並註明教材頁碼。學習者可以選擇每天 5、10 或 15 分鐘及學習日；優先安排複習，錯過的任務順延。重試後仍保留首次作答的結果。進度、草稿和計畫儲存在瀏覽器中，支援經過格式驗證的備份匯入和匯出。公開網站以靜態站點運行在我的 VPS 上，介面和教學內容均提供英語與義大利語。它用於配合教材學習；寫作由學習者自評，學習路徑不提供語言能力認證。"],
-  "The live portal stores learning progress on your device. Local PDFs are opened in your browser and are not uploaded. The portfolio demo uses temporary state. Public source has no explicit licence; the earlier workbooks are supplementary practice.": ["正式网站将学习进度保存在你的设备上。本地 PDF 仅在浏览器中打开，不会上传。作品集演示使用临时状态。公开代码未声明明确的许可证；此前的练习册可用作补充练习。", "正式網站將學習進度儲存在你的裝置上。本機 PDF 僅在瀏覽器中開啟，不會上傳。作品集示範使用暫存狀態。公開程式碼未聲明明確的授權條款；先前的練習冊可用作補充練習。"],
+  "The portal saves progress on your device and opens your own PDFs locally. The two downloadable workbooks are earlier practice materials. The public source has no explicit licence.": ["学习进度保存在你的设备上。你也可以在本地打开自己的 PDF。这里提供下载的两本练习册是我早期编写的练习材料。公开源码未注明许可证。", "學習進度存在你的裝置上。你也可以在本機開啟自己的 PDF。這裡提供下載的兩本練習冊是我早期編寫的練習材料。公開原始碼未註明授權條款。"],
   "I turned a review of 47 lesson files into 36 original bilingual missions, a flexible daily planner and delayed recall. Stable lesson IDs preserve progress as new PDFs are added; a repository-scoped new-material workflow guides future updates.": ["我审阅了 47 份课程文件，并据此设计了 36 个原创双语任务、灵活的每日计划和延后复习。固定的课程编号让新增 PDF 时仍能保留进度；仓库内的 new-material 工作流指导后续更新。", "我審閱了 47 份課程檔案，並據此設計了 36 個原創雙語任務、彈性的每日計畫和延後複習。固定的課程編號讓新增 PDF 時仍能保留進度；儲存庫內的 new-material 工作流程指導後續更新。"],
   "lesson pages → original five-minute mission → first-attempt recall and personal output → browser progress and delayed review": ["教材页码 → 原创五分钟任务 → 首次回忆与个人表达 → 浏览器进度与延后复习", "教材頁碼 → 原創五分鐘任務 → 首次回想與個人表達 → 瀏覽器進度與延後複習"],
   "Change the daily time budget, try a greeting mission and deliberately retry one answer. Complete the self-check, then advance the simulated review day to see the interval change.": ["调整每天的时间预算，试做问候任务，并故意答错一次再重试。完成自评后，前进到模拟复习日，观察复习间隔的变化。", "調整每天的時間預算，試做問候任務，並故意答錯一次再重試。完成自評後，前進到模擬複習日，觀察複習間隔的變化。"],
@@ -96,7 +99,10 @@ export const projectNarrativeCopy = {
   "Download an ICS invitation, reschedule or cancel": ["下载 ICS 邀请、改期或取消", "下載 ICS 邀請、改期或取消"],
   "Change the puzzle rule, save it and drop a new example file into the watched folder. Reorder Convert and Rename to see why action order matters. Try Finder actions, or convert and download an image in the image tab.": ["修改积木规则，保存后向监控文件夹投放新示例文件。调整转换与重命名顺序，查看操作顺序的作用。试用 Finder 操作，或在图片标签中转换并下载图片。", "修改積木規則，儲存後向監看資料夾放入新範例檔案。調整轉換與重新命名順序，查看操作順序的影響。試用 Finder 操作，或在圖片分頁轉換並下載圖片。"],
   "Select Broken MP4 index and play the repair. Step through inspection, the candidate and verification: the new collection stays empty until the copy passes. Try damaged frames with remux, or adjust the shortening limit for an incomplete recording.": ["选择损坏的 MP4 索引并播放修复流程。逐步检查、生成候选副本并验证：副本通过前，新集合保持为空。尝试用重新封装修复损坏画面，或调整不完整录制的缩短限制。", "選擇損壞的 MP4 索引並播放修復流程。逐步檢查、產生候選副本並驗證：副本通過前，新集合保持空白。嘗試以重新封裝修復損壞畫面，或調整不完整錄製的縮短限制。"],
-  "Choose a meeting time and guest time zone, answer the booking questions and confirm. Download the calendar invitation, then reschedule or cancel. Try a competing booking to see the final conflict check protect the time.": ["选择会议时间和访客时区，回答预约问题并确认。下载日历邀请，然后改期或取消。尝试竞争预约，查看最终冲突检查如何保护该时段。", "選擇會議時段與訪客時區，回答預約問題並確認。下載行事曆邀請，然後改期或取消。嘗試競爭預約，查看最終衝突檢查如何保護該時段。"],
+  "Open my booking page and choose your time zone to see the available times. Confirming the form books a meeting with me.": [
+    "打开我的预约页，选择自己的时区，即可查看可约时段。确认表单后，系统会与我安排一次会议。",
+    "打開我的預約頁，選擇自己的時區，即可查看可預約時段。確認表單後，系統會安排和我的會議。"
+  ],
   "Batch converter": ["批量转换器", "批次轉換器"],
   "Folder rules": ["文件夹规则", "資料夾規則"],
   "Ultra Convert’s real Mac window with a photo, recording and document ready to convert": ["Ultra Convert 的真实 Mac 窗口，已准备好转换图片、录音和文档", "Ultra Convert 的真實 Mac 視窗，已準備好轉換圖片、錄音與文件"],
@@ -119,10 +125,10 @@ export const projectNarrativeCopy = {
   "Native GUI and CLI; platform qualification is still in progress": ["原生图形界面和命令行；平台验证仍在进行中", "原生圖形介面與命令列；平台驗證仍在進行中"],
   "local selection → full software decode → copy, remux or qualified encode → independent output verification → published result or review": ["本地选择 → 完整软件解码 → 复制、重新封装或合格编码 → 独立输出验证 → 发布结果或交由复核", "本機選擇 → 完整軟體解碼 → 複製、重新封裝或合格編碼 → 獨立輸出驗證 → 發佈結果或交由複核"],
   "CONNECTED ACCOUNTS, A CLEARER FINANCIAL PICTURE": ["连接账户，清晰掌握财务","連接帳戶，清晰掌握財務"],
-  "A personal finance workspace for net worth, connected bank accounts, two trading platforms and recurring-payment checks.": ["个人财务工作台：查看净资产、已连接银行账户和两个交易平台，并检查定期付款。","個人財務工作台：查看淨資產、已連接銀行帳戶和兩個交易平台，並檢查定期付款。"],
-  "Ledger brings Lunch Flow bank feeds and read-only SnapTrade investment connections together with retained PDF and CSV statement history. Net worth combines bank balances, broker cash, holdings and credit debt without counting connected and imported accounts twice. Spending, transaction review, recurring-payment checks and planning turn that account history into useful decisions. The blue-themed demo showcases five bank and credit accounts and two trading platforms, Trading 212 and Moomoo, using fictional balances and transactions. Toggle accounts in net worth, inspect investment values, find price changes in regular bills or explore the import and transfer checks.": ["Ledger 将 Lunch Flow 银行数据和只读 SnapTrade 投资连接与 PDF、CSV 账单历史整合。净资产汇总银行余额、券商现金、持仓和信用卡债务，避免重复计算已连接和导入账户。支出、交易复核、定期付款检查和规划让账户历史帮助财务决策。蓝色主题演示使用虚构余额和交易，展示五个银行及信用卡账户，以及 Trading 212 和 Moomoo 两个交易平台。可切换净资产账户、查看投资价值、发现定期账单价格变化，或探索导入与转账检查。","Ledger 將 Lunch Flow 銀行資料和只讀 SnapTrade 投資連接與 PDF、CSV 帳單歷史整合。淨資產彙總銀行餘額、券商現金、持倉和信用卡債務，避免重複計算已連接和匯入帳戶。支出、交易複核、定期付款檢查和規劃讓帳戶歷史幫助財務決策。藍色主題演示使用虛構餘額和交易，展示五個銀行及信用卡帳戶，以及 Trading 212 和 Moomoo 兩個交易平台。可切換淨資產帳戶、查看投資價值、發現定期帳單價格變化，或探索匯入與轉帳檢查。"],
-  "Net worth across five bank and credit accounts": ["五个银行及信用卡账户的净资产","五個銀行及信用卡帳戶的淨資產"],
-  "Two trading platforms: Trading 212 and Moomoo": ["两个交易平台：Trading 212 和 Moomoo","兩個交易平台：Trading 212 和 Moomoo"],
+  "See your net worth across bank and investment accounts, track regular bills and spot changes in what you pay.": ["汇总银行和投资账户的净资产，查看定期账单和每次扣款的变化。", "彙整銀行與投資帳戶的淨資產，查看定期帳單和每次扣款的變化。"],
+  "I built Am I Broke? to see my bank balances, investments and credit card debt in one place. It combines Lunch Flow bank feeds, read-only SnapTrade connections and imported PDF or CSV statements. The demo uses five fictional bank and credit accounts plus sample Trading 212 and Moomoo portfolios. Try removing an account from net worth or look for a price increase in a recurring bill.": ["我开发 Am I Broke? 是为了在一处查看银行余额、投资和信用卡欠款。它汇总 Lunch Flow 银行数据、SnapTrade 只读连接以及从 PDF 或 CSV 导入的对账单。演示使用五个虚构的银行和信用卡账户，以及 Trading 212 和 Moomoo 的示例投资组合。你可以从净资产计算中移除一个账户，或找出哪张定期账单涨价了。", "我開發 Am I Broke? 是為了在同一處查看銀行餘額、投資和信用卡欠款。它整合 Lunch Flow 銀行資料、SnapTrade 唯讀連線，以及從 PDF 或 CSV 匯入的對帳單。示範使用五個虛構的銀行和信用卡帳戶，以及 Trading 212 和 Moomoo 的範例投資組合。你可以從淨資產計算中移除一個帳戶，或找出哪張定期帳單漲價了。"],
+  "Five example bank and credit accounts": ["五个示例银行和信用卡账户", "五個範例銀行和信用卡帳戶"],
+  "Sample Trading 212 and Moomoo portfolios": ["Trading 212 和 Moomoo 示例投资组合", "Trading 212 和 Moomoo 範例投資組合"],
   "Recurring bills, price changes and spending review": ["定期账单、价格变化和支出复核","定期帳單、價格變化和支出複核"],
   "Fictional data with interactive account and investment filters": ["虚构数据与交互式账户及投资筛选","虛構資料與互動式帳戶及投資篩選"],
   "Orbital Lab": [
@@ -410,22 +416,13 @@ export const projectNarrativeCopy = {
     "让颜色与对比度一起工作",
     "讓顏色與對比度一起工作"
   ],
-  "Build accessible palettes, check contrast and save favourite swatches.": [
-    "创建易于阅读的配色，检查对比度并保存常用色样。",
-    "建立易於閱讀的配色，檢查對比度並保存常用色樣。"
-  ],
-  "Compare foreground and background colours, inspect the contrast ratio and keep favourite swatches. The result describes that colour pair; it is not an accessibility audit of an entire interface.": [
-    "比较前景色和背景色，查看对比度并保存常用色样。结果只描述这一组颜色，不能代表整个界面的无障碍水平。",
-    "比較前景色和背景色，查看對比度並保存常用色樣。結果只描述這一組顏色，不能代表整個介面的無障礙水平。"
-  ],
+  "Choose a colour, see whether black or white text reads better on it, and save the swatch.": ["选一种颜色，看看上面用黑字还是白字更清楚，再把色样保存下来。", "選一種顏色，看看上面用黑字或白字比較清楚，再把色票存下來。"],
+  "Pick a colour or enter its hex code. Colour Studio compares its contrast with black and white, shows the better ratio and lets you save up to twelve swatches.": ["选一个颜色或输入十六进制色值。色彩工作室分别计算它与黑色、白色的对比度，显示较高的一项。你最多可以保存十二个色样。", "選一個顏色或輸入十六進位色碼。色彩工作室分別計算它與黑色、白色的對比度，顯示較高的一項。你最多可以儲存十二個色票。"],
   "Relative luminance": [
     "相对亮度",
     "相對亮度"
   ],
-  "Foreground and background comparison": [
-    "前景色与背景色比较",
-    "前景色與背景色比較"
-  ],
+  "Black or white text on your chosen colour": ["在所选颜色上比较黑字和白字", "在所選顏色上比較黑字和白字"],
   "Contrast ratio and saved swatches": [
     "对比度与色样保存",
     "對比度與色樣保存"
@@ -455,10 +452,7 @@ export const projectNarrativeCopy = {
     "自动语音面试",
     "自動語音面試"
   ],
-  "Evidence synthesis": [
-    "信息依据整合",
-    "資訊依據整合"
-  ],
+  "Application review": ["申请材料评估", "應徵資料評估"],
   "Responsible AI": [
     "负责任的 AI",
     "負責任的 AI"
@@ -491,14 +485,8 @@ export const projectNarrativeCopy = {
     "企业内部产品",
     "企業內部產品"
   ],
-  "A seven-component workload modelling platform designed to replace a fragile spreadsheet workflow with scheduled calculation, governed editing and live capacity views.": [
-    "由七个组件组成的工作量建模平台，以定时计算、受控编辑和实时产能视图替代脆弱的电子表格流程。",
-    "由七個元件組成的工作量建模平台，以定時計算、受控編輯和實時產能視圖替代脆弱的電子表格流程。"
-  ],
-  "GROWMAT replaces a slow, conflict-prone workload spreadsheet with a connected planning system. Scheduled acquisition feeds PostgreSQL; a Julia service calculates workload and due-date projections; a Next.js scheduler supports governed edits; and Spotfire shows capacity, overdue work and future demand. The seven components support a two-hour calculation and visualisation cycle, with backup and recovery tooling for continued operation.": [
-    "GROWMAT 用互相连接的规划系统替代缓慢且容易冲突的工作量电子表格。定时采集将数据写入 PostgreSQL；Julia 服务计算工作量和到期时间；Next.js 排程界面支持受控修改；Spotfire 展示产能、逾期任务和未来需求。七个组件每两小时完成一轮计算与可视化，并配备备份和恢复工具以支持持续运行。",
-    "GROWMAT 用互相連接的規劃系統替代緩慢且容易衝突的工作量電子表格。定時採集將資料寫入 PostgreSQL；Julia 服務計算工作量和到期時間；Next.js 排程介面支持受控修改；Spotfire 展示產能、逾期任務和未來需求。七個元件每兩小時完成一輪計算與可視化，並配備備份和恢復工具以支持持續執行。"
-  ],
+  "GROWMAT helps lab planners see which jobs put their team over capacity. Its workload forecast refreshes every two hours.": ["GROWMAT 帮助实验室的排程人员找出哪些任务会超出团队的处理能力。工作量预测每两小时更新一次。", "GROWMAT 協助實驗室的排程人員找出哪些工作會超出團隊的負荷。工作量預測每兩小時更新一次。"],
+  "I built GROWMAT, and the team switched from its shared spreadsheet to the app for day-to-day planning. Planners edit the schedule in Next.js. A Julia service reads the data from PostgreSQL and calculates projected workloads and due dates. In Spotfire, planners can see overdue work and check whether the team has room for upcoming jobs.": ["我开发了 GROWMAT。团队随后把日常排程从共用表格转到了 GROWMAT，排程人员在 Next.js 应用中修改计划。Julia 服务从 PostgreSQL 读取数据，预测工作量和到期日期。排程人员可以在 Spotfire 中查看逾期任务，判断团队能否接下后续工作。", "我開發了 GROWMAT。團隊後來從共用試算表改用 GROWMAT 做日常排程，排程人員在 Next.js 應用程式裡調整計畫。Julia 服務從 PostgreSQL 讀取資料，推算工作量和到期日。排程人員可以在 Spotfire 查看逾期工作，判斷團隊能否接下後續任務。"],
   "Next.js": [
     "Next.js",
     "Next.js"
@@ -701,14 +689,8 @@ export const projectNarrativeCopy = {
     "团队排期与预约",
     "團隊排期與預約"
   ],
-  "A self-hosted scheduling platform with four allocation modes, timezone-safe availability, calendar sync and race-resistant booking.": [
-    "自托管预约平台，提供四种分配方式、正确换算时区的可用时间、日历同步与并发预约防护。",
-    "自架預約平台，提供四種分配方式、正確換算時區的可預約時間、行事曆同步與併發預約防護。"
-  ],
-  "I built a self-hosted booking product with individual, weighted round-robin, collective and first-available allocation. Host-local working hours, calendar conflicts, buffers, notice periods and daily caps determine which times are offered. A UTC reservation and final database conflict check protect confirmation from competing bookings. Microsoft Graph and Teams integration, email, ICS invitations and signed management links support the wider booking lifecycle. The reservation uses a canonical UTC key with a ten-minute expiry; a database overlap constraint provides a second safeguard against simultaneous bookings.": [
-    "我构建了自托管预约产品，支持个人、加权轮询、集体和首位可用四种分配方式。主持人的本地工作时段、日历冲突、缓冲时间、提前通知和每日上限共同决定可选时间。UTC 预留和最终数据库冲突检查避免竞争预订。Microsoft Graph 与 Teams、电子邮件、ICS 邀请和签名管理链接支持完整预约流程。预留使用统一的 UTC 键，十分钟后到期；数据库的时间重叠约束提供第二层保护，防止并发预约冲突。",
-    "我建置了自代管預約產品，支持個人、加權輪詢、集體和首位可用四種分配方式。主持人的本地工作時段、日曆衝突、緩衝時間、提前通知和每日上限共同決定可選時間。UTC 預留和最終資料庫衝突檢查避免競爭預約。Microsoft Graph 與 Teams、電子郵件、ICS 邀請和簽名管理連結支持完整預約流程。預留使用統一的 UTC 鍵，十分鐘後到期；資料庫的時間重疊約束提供第二層保護，防止並行預約衝突。"
-  ],
+  "Find a time with one host or a whole team. YASA checks their calendars and shows available times in the guest’s time zone.": ["约一位主持人或整个团队时，YASA 会查看他们的日历，并按访客所在的时区显示可约时段。", "與一位主持人或整個團隊預約時，YASA 會查看他們的行事曆，並依訪客所在的時區顯示可預約時段。"],
+  "I built YASA for individual and team bookings. A team can share meetings by weight, offer the first available host, or meet collectively. YASA checks working hours, calendar conflicts and buffers before offering a time, then checks again when the guest confirms. Guests can add the invitation to their calendars and use their booking link to reschedule or cancel.": ["我开发 YASA 来安排个人和团队会议。团队可以按权重轮流接待访客，安排最先有空的人，或要求全员出席。YASA 会核对工作时间、已有日程和会议间隔，再列出可约时段；访客确认时还会再查一次。访客可以将邀请添加到日历，也可以通过预约链接改期或取消。", "我開發 YASA 來安排個人和團隊會議。團隊可以依權重輪流接待訪客，安排最先有空的人，或要求全員出席。YASA 會核對工作時間、既有行程和會議間隔，再列出可預約時段；訪客確認時會再查一次。訪客可以把邀請加入行事曆，也可以透過預約連結改期或取消。"],
   "Microsoft Graph": [
     "Microsoft Graph",
     "Microsoft Graph"
@@ -733,10 +715,7 @@ export const projectNarrativeCopy = {
     "日历事件、邀请和预约管理链接",
     "日曆事件、邀請和預約管理連結"
   ],
-  "The interactive example uses fictional people and calendars and sends no bookings or messages.": [
-    "交互示例使用虚构人物和日历，不发送预约或消息。",
-    "互動示例使用虛構人物和日曆，不發送預約或消息。"
-  ],
+  "The link opens my live calendar. You can browse available times freely. Confirming a booking makes a real appointment with me.": ["链接会打开我的预约页面。你可以先查看空闲时段；确认预约后，我们就约好了。", "連結會開啟我的預約頁面。你可以先查看空檔；確認預約後，我們就約好了。"],
   "Systems": [
     "系统",
     "系統"
@@ -1384,10 +1363,7 @@ export const projectNarrativeCopy = {
     "比较自动处理覆盖率与人工审阅量",
     "比較自動處理覆蓋率與人工審閱量"
   ],
-  "Every claim shown in the interactive example is fictional. The linked public study has no explicit licence.": [
-    "交互示例中的理赔均为虚构。链接的公开研究没有明确许可。",
-    "互動示例中的理賠均為虛構。連結的公開研究沒有明確許可。"
-  ],
+  "The insurance claims in the demo are fictional. The public source has no explicit licence.": ["演示中的保险理赔案例均为虚构。公开源码未注明许可证。", "示範中的保險理賠案例均為虛構。公開原始碼未註明授權條款。"],
   "Causal Adjustment & OPE Lab": [
     "因果调整与离策略评估实验室",
     "因果調整與離策略評估實驗室"
@@ -1492,10 +1468,7 @@ export const projectNarrativeCopy = {
     "100 单位创新资源组合",
     "100 單位創新資源組合"
   ],
-  "Transition questions about evidence, integration and runway": [
-    "关于证据、整合和资金续航的转型问题",
-    "關於證據、整合和資金續航的轉型問題"
-  ],
+  "See how test results and time left affect the next funding decision": ["看看测试结果和剩余时间如何影响下一轮拨款", "看看測試結果和剩餘時間如何影響下一輪撥款"],
   "The interactive organisations and projects are fictional. Original assessed prose remains private.": [
     "交互组织与项目均为虚构。原始课程评估文章保持私密。",
     "互動組織與專案均為虛構。原始課程評估文章保持私密。"
@@ -2040,9 +2013,9 @@ export const projectNarrativeCopy = {
     "经纪人需要根据可能不完整或已经过时的承保历史、市场偏好和保单条款，为风险匹配适合的市场。",
     "經紀人需要根據可能不完整或已經過時的承保歷史、市場偏好和保單條款，為風險匹配適合的市場。"
   ],
-  "risk and candidate markets → ranking, history and wording analysis → provenance, confidence and abstention → broker review": [
-    "风险与候选市场 → 排序、历史与条款分析 → 来源、置信度与暂缓判断 → 经纪人审阅",
-    "風險與候選市場 → 排序、歷史與條款分析 → 來源、信心程度與暫緩判斷 → 經紀人審閱"
+  "risk and candidate insurers → compare placement history, lead share and wording → flag missing checks → broker review": [
+    "风险和候选保险公司 → 比较历史承保、领保占比和保单条款 → 标出缺失的检查项 → 经纪人复核",
+    "風險與候選保險公司 → 比較過往承保、主辦承保占比和保單條款 → 標出缺少的檢查項目 → 經紀人複核"
   ],
   "Select Market 06 and load its missing history and wording. Authority must still be confirmed before you can pin it; undo a check to see why the gate returns.": ["选择市场 06，载入缺失的历史和条款。确认授权后才能固定比较；撤销一项检查，看看为何限制再次出现。", "選擇市場 06，載入缺少的歷史與條款。確認授權後才能固定比較；撤銷一項檢查，看看為何限制再次出現。"],
   "Adapting a CV to each role takes time, and important experience can be overlooked when the job description uses different language.": [
@@ -2354,18 +2327,18 @@ export const projectNarrativeCopy = {
     "运行 Metropolis 采样器，比较高分子形状，逐步执行 velocity Verlet 并检查能量漂移，再计算基组或阳离子–π 能量差。",
     "執行 Metropolis 取樣器，比較高分子形狀，逐步執行 velocity Verlet 並檢查能量漂移，再計算基組或陽離子–π 能量差。"
   ],
-  "Application evidence and interview context arrive in separate systems, making a shortlist difficult to explain.": [
-    "申请材料和面试背景分散在不同系统中，使候选名单难以解释。",
-    "申請材料和麵試背景分散在不同系統中，使候選名單難以解釋。"
+  "When applications and interview notes sit in different places, recruiters have to piece together why someone made the shortlist.": [
+    "当申请材料和面试记录分开存放时，招聘人员得逐一查找候选人入围的理由。",
+    "申請資料和面試紀錄分散在不同地方時，招募人員得逐一找出候選人入圍的理由。"
   ],
   "I founded COVERD and led work on application review and company-aware voice interviews within recruiters’ existing applicant tracking systems.": ["我创立 COVERD，并带领团队在招聘人员现有的申请人追踪系统中开发申请审查和结合公司背景的语音面试。", "我創立 COVERD，並帶領團隊在招募人員現有的應徵者追蹤系統中開發申請審查及結合公司背景的語音面試。"],
-  "ATS applications → specialist evidence review → voice enrichment → reasoned shortlist → recruiter decision": [
-    "ATS 申请 → 专业材料审阅 → 语音信息补充 → 有理由的候选名单 → 招聘人员决定",
-    "ATS 申請 → 專業材料審閱 → 語音資訊補充 → 有理由的候選名單 → 招募人員決定"
+  "application → specialist review → voice follow-up → shortlist with reasons → recruiter decision": [
+    "申请材料 → 专项审阅 → 语音追问 → 列出入围人选及理由 → 招聘人员决定",
+    "申請資料 → 分項審閱 → 語音追問 → 列出入圍人選及理由 → 招募人員決定"
   ],
-  "Open the COVERD product file and trace one application through evidence review, voice enrichment and the human decision boundary.": [
-    "打开 COVERD 产品页面，沿一份申请追踪材料审阅、语音补充和人工决策。",
-    "打開 COVERD 產品頁面，沿一份申請追蹤材料審閱、語音補充和人工決策。"
+  "In the worked example, edit the application and see which statements appear under each of the six review questions. Add a follow-up answer and download the review notes.": [
+    "在示例中编辑申请材料，查看六个审阅问题分别对应哪些原话。补充一个追问的回答，再下载审阅记录。",
+    "在範例中編輯申請資料，查看六個審閱問題各自對應哪些原話。補上一個追問的回答，再下載審閱紀錄。"
   ],
   "Running GPU-assisted molecular simulation on a Windows workstation requires the Linux, driver and container layers to work together.": [
     "在 Windows 工作站上运行 GPU 辅助分子模拟，需要 Linux、驱动与容器层共同工作。",
@@ -2617,10 +2590,10 @@ export const projectNarrativeCopy = {
   "I studied insurer selection for my MSc thesis and built a broker-facing prototype. It brings together a ranking learned from past placements, each insurer’s lead history, and relevant policy wording. I keep the three views separate so a broker can understand why an insurer appears and decide what to investigate next.": ["我在硕士论文中研究承保机构选择，并制作了面向经纪人的原型。它结合从历史承保中学习的排序、各机构的主承保记录，以及相关保单条款。我把三个视图分别呈现，便于经纪人理解机构出现的原因，并决定下一步调查什么。","我在碩士論文中研究承保機構選擇，並製作了面向經紀人的原型。它結合從歷史承保中學習的排序、各機構的主承保記錄，以及相關保單條款。我把三個檢視分別呈現，便於經紀人理解機構出現的原因，並決定下一步調查什麼。"],
   "Ultra Convert": ["Ultra Convert","Ultra Convert"],
   "CONVERT FILES FROM FINDER": ["在 Finder 中转换文件","在 Finder 中轉換檔案"],
-  "My Mac app for converting images, audio, video, documents and data in one reviewed batch.": ["我的 Mac 应用，把图片、音频、视频、文档和数据放在同一批次中检查并转换。","我的 Mac 應用程式，把圖片、音訊、影片、文件和資料放在同一批次中檢查並轉換。"],
+  "Select images, audio, video, documents and data files together in Finder, then review the conversions before they run.": ["在访达中一次选中图像、音频、视频、文档和数据文件，查看转换设置后即可开始。", "在 Finder 中一次選取影像、音訊、影片、文件和資料檔，確認轉換設定後即可開始。"],
   "I built Ultra Convert to stop switching between separate tools for everyday file conversions. I can select a mixed batch in Finder, choose an output format for each category and review where the new files will go. It preserves originals, avoids overwriting existing outputs and remembers my format choices. The current Apple Silicon preview is installed with the release ZIP and its installer; the README explains the setup.": ["我制作 Ultra Convert，是为了日常文件转换时不用在不同工具间来回切换。我可以在 Finder 中选择混合文件，为每类文件指定输出格式，并检查新文件的保存位置。它保留原始文件，避免覆盖已有结果，并记住格式选择。目前的 Apple Silicon 预览版通过发布 ZIP 和安装程序安装；README 说明了设置步骤。","我製作 Ultra Convert，是為了日常檔案轉換時不用在不同工具間來回切換。我可以在 Finder 中選擇混合檔案，為每類檔案指定輸出格式，並檢查新檔案的儲存位置。它保留原始檔案，避免覆寫已有結果，並記住格式選擇。目前的 Apple Silicon 預覽版透過發布 ZIP 和安裝程式安裝；README 說明了設定步驟。"],
   "The browser walkthrough uses example filenames and shows the conversion choices. To convert your files, install the separate Mac app.": ["浏览器演示使用示例文件名，展示转换选择。要转换自己的文件，请安装独立的 Mac 应用。","瀏覽器示範使用範例檔名，展示轉換選擇。要轉換自己的檔案，請安裝獨立的 Mac 應用程式。"],
-  "Get the Mac preview": ["获取 Mac 预览版","取得 Mac 預覽版"],
+  "Download Ultra Convert for Mac": ["下载 Mac 版 Ultra Convert", "下載 Mac 版 Ultra Convert"],
   "Converting a photo, a recording and a document usually sends me through three different apps. I wanted one place to review the whole batch before creating the new files.": ["转换照片、录音和文档通常需要三个不同的应用。我想在一个地方检查整个批次，然后生成新文件。","轉換照片、錄音和文件通常需要三個不同的應用程式。我想在一個地方檢查整個批次，然後產生新檔案。"],
   "I built a Mac app that turns a Finder selection into one conversion queue. It recognises each file category, explains the available output formats and shows where the new files will be saved. Try the example batch to see a photo, recording and document prepared together.": ["我制作了一个 Mac 应用，把 Finder 选择变成一个转换队列。它识别每种文件类别，解释可用输出格式，并显示新文件的保存位置。试试示例批次，看看照片、录音和文档如何一起准备转换。","我製作了一個 Mac 應用程式，把 Finder 選擇變成一個轉換佇列。它辨識每種檔案類別，解釋可用輸出格式，並顯示新檔案的儲存位置。試試範例批次，看看照片、錄音和文件如何一起準備轉換。"],
   "Finder selection → recognise file categories → choose formats → review destinations → create separate converted files": ["Finder 选择 → 识别文件类别 → 选择格式 → 检查目标位置 → 生成单独的转换文件","Finder 選擇 → 辨識檔案類別 → 選擇格式 → 檢查目標位置 → 產生單獨的轉換檔案"],

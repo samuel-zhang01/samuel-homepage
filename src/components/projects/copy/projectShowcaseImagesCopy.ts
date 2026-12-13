@@ -33,9 +33,9 @@ export const projectShowcaseImagesCopy = {
     "Parliamo 为语法课件第 10 页配套的原创冠词练习，展示演示作答、参考答案和自查要点。",
     "Parliamo 為文法投影片第 10 頁搭配的原創冠詞練習，展示示範作答、參考答案和自查要點。"
   ],
-  "The live academy offers 14-, 28- and 10-study-day routes. This disposable session selects intensive A1 revision with a 60-minute budget; days can span several sittings.": [
-    "正式网站提供 14、28 和 10 个学习日的路线。这个临时演示选择 A1 密集复习，每天安排 60 分钟；一个学习日的任务可以分几次完成。",
-    "正式網站提供 14、28 和 10 個學習日的路線。這個暫存示範選擇 A1 密集複習，每天安排 60 分鐘；一個學習日的任務可以分幾次完成。"
+  "In this October 2026 screenshot, the 14-day intensive A1 route is set to 60 minutes per study day. The other two routes run for 28 and 10 study days.": [
+    "这张 2026 年 10 月的截图选择了 14 天的 A1 强化路线，每个学习日安排 60 分钟。另两条路线分别安排 28 和 10 个学习日。",
+    "這張 2026 年 10 月的截圖選了 14 天的 A1 密集路線，每個學習日安排 60 分鐘。另外兩條路線分別安排 28 和 10 個學習日。"
   ],
   "An intentionally wrong sample answer is shown with a hint and an explanation. Supported practice earns credit while the first attempt remains visible.": [
     "示例中故意选错的答案与提示、解释一同展示。有提示的练习仍可获得练习积分，同时保留首次作答记录。",

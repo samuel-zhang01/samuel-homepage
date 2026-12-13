@@ -191,13 +191,13 @@ check("Degree modules and reported results remain faithful to the supplied CV", 
   const cvText = normalise(cv);
   for (const degree of profile.profileEducation.filter(degree => degree.sourceIds.includes("cv"))) {
     assert.ok(cvText.includes(normalise(degree.title)), `${degree.id}: degree title must appear in cited CV`);
-    assert.ok(cvText.includes(normalise(degree.result)), `${degree.id}: result must appear in cited CV`);
+    if (degree.result) assert.ok(cvText.includes(normalise(degree.result)), `${degree.id}: result must appear in cited CV`);
     assert.ok(degree.modules.length, `${degree.id}: substantive subjects are required`);
     for (const subject of degree.modules) assert.ok(cvText.includes(normalise(subject)), `${degree.id}: unsupported CV module ${subject}`);
   }
   const imperial = profile.profileEducation.find(degree => degree.id === "imperial");
   const kcl = profile.profileEducation.find(degree => degree.id === "kcl");
-  assert.equal(imperial.result, "Predicted Distinction", "Do not turn a prediction into a confirmed degree result");
+  assert.equal(imperial.result, undefined, "Samuel omits the MSc result from his profile");
   assert.equal(kcl.result, "First-Class Honours");
   assert.ok(imperial.modules.includes("Machine Learning in Medical Imaging"));
   assert.ok(kcl.modules.includes("Computational Chemistry"));

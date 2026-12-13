@@ -221,9 +221,9 @@ export const environmentCopy = {
     "tensorflow · 默认索引",
     "tensorflow · 預設索引"
   ],
-  "The source does not install a separate tensorflow-metal package, so the acceleration claim needs runtime evidence.": [
-    "原始程序没有单独安装 tensorflow-metal，因此需要运行时证据才能确认加速能力。",
-    "原始程式沒有單獨安裝 tensorflow-metal，因此需要執行時證據才能確認加速能力。"
+  "The installer omits the separate tensorflow-metal package. Check which devices TensorFlow detects on the Mac.": [
+    "安装程序没有单独安装 tensorflow-metal 软件包。需要在 Mac 上检查 TensorFlow 能识别哪些设备。",
+    "安裝程式沒有另外安裝 tensorflow-metal 套件。需在 Mac 上檢查 TensorFlow 能辨識哪些裝置。"
   ],
   "The source selects its CPU package when NVIDIA is absent.": [
     "没有 NVIDIA 设备时，原始程序选择 CPU 软件包。",
@@ -297,9 +297,9 @@ export const environmentCopy = {
     "Anaconda 安装包带有版本，但 pip 软件包和 Hugging Face 引导程序没有锁定版本或哈希值。",
     "Anaconda 安裝包帶有版本，但 pip 軟體包和 Hugging Face 載入程式沒有鎖定版本或雜湊值。"
   ],
-  "Runtime not evidenced": [
-    "运行效果未经验证",
-    "執行效果未經驗證"
+  "Platform tests missing": [
+    "缺少平台测试",
+    "缺少平台測試"
   ],
   "The repository contains implementation logic, but no CI job or retained installation log that demonstrates all platform branches.": [
     "仓库包含实现逻辑，但没有覆盖所有平台分支的持续集成任务或保留的安装日志。",
@@ -689,9 +689,9 @@ export const environmentCopy = {
     "验证 → 继续",
     "驗證 → 繼續"
   ],
-  "The adaptation requires a versioned installer that can be reviewed, plus integrity evidence. It intentionally does not generate or execute a replacement command.": [
-    "扩展要求可审核的带版本安装包和完整性证据，不生成或执行替代命令。",
-    "擴展要求可稽核的帶版本安裝包和完整性證據，不生成或執行替代命令。"
+  "The planner requires a versioned installer and its checksum before this step can proceed.": [
+    "规划器需要有版本号的安装程序及其校验和，才能继续这一步。",
+    "規劃工具需要有版本號的安裝程式及其校驗和，才能繼續這一步。"
   ],
   "installer provenance → missing": [
     "安装包来源 → 缺失",

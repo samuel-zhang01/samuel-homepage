@@ -27,21 +27,21 @@ export const supportingDocuments: ProfileDocument[] = [
     projectSlug: "growmat", originIds: ["pfizer", "pfizer-placement", "kcl"], sourceIds: ["growmat-showcase"],
   },
   {
-    id: "study-rl", title: "Reinforcement Learning Study Syllabus", meta: "Learning atlas · English PDF",
+    id: "study-rl", title: "Reinforcement Learning Study Syllabus", meta: "Course syllabus · English PDF",
     src: "/projects/study-rl/syllabus.pdf",
-    description: "A structured syllabus for reinforcement-learning study, connected to the archive’s learning atlas and browser experiments.",
+    description: "The STUDY-RL syllabus sets out 24 core weeks, an applied audit and a causal biology extension. It includes prerequisites and a week-by-week reading plan.",
     projectSlug: "study-rl", originIds: ["personal-projects"], sourceIds: ["archive:study-rl"],
   },
   {
     id: "italian-practice", title: "Italian Practice Workbook", meta: "Language learning · English / Italian PDF",
     src: "/projects/parliamo/practice-workbook.pdf",
-    description: "Practice material from the Parliamo language-learning project, with exercises that complement the interactive learning studio.",
+    description: "Practise Italian grammar with short explanations, worked examples and exercises. The first lesson covers essere, avere and stare.",
     projectSlug: "parliamo-italian-learning", originIds: ["personal-projects"], sourceIds: ["archive:parliamo-italian-learning"],
   },
   {
     id: "italian-reading", title: "Bilingual Italian Reading Workbook", meta: "Language learning · English / Italian PDF",
     src: "/projects/parliamo/reading-workbook.pdf",
-    description: "Bilingual reading material from Parliamo, collected here alongside its practice workbook and interactive learning tools.",
+    description: "Read short Italian passages about everyday life, then answer comprehension questions. The opening passage follows a student on his morning commute in London.",
     projectSlug: "parliamo-italian-learning", originIds: ["personal-projects"], sourceIds: ["archive:parliamo-italian-learning"],
   },
 ];

@@ -352,7 +352,7 @@ function TransitionView() {
   const pressure = (urgency + runwayPressure) / 2;
 
   const result = useMemo((): { focus: TransitionFocus; title: string; question: string } => {
-    if (readiness < 60 && pressure >= 60) return { focus: "mismatch", title: "Evidence-pressure mismatch", question: "What decision can be delayed, reduced or staged while the weakest evidence gap is tested?" };
+    if (readiness < 60 && pressure >= 60) return { focus: "mismatch", title: "Pressure is ahead of readiness", question: "Which decision could wait while the team tests its least certain assumption?" };
     if (readiness >= 60 && pressure >= 60) return { focus: "bridge", title: "Bridge is the live question", question: "Which interface between exploration and core operations can be tested before committing to scale?" };
     if (readiness >= 60) return { focus: "exploit", title: "Handoff can be examined", question: "What would falsify the assumption that the core is ready to absorb this initiative?" };
     return { focus: "explore", title: "Exploration remains the question", question: "Which uncertainty is most valuable to reduce before designing an operational handoff?" };
@@ -373,14 +373,14 @@ function TransitionView() {
       <div className={styles.transitionWorkspace}>
         <aside className={styles.transitionControls}>
           <div className={styles.panelHeading}><span>t</span><strong>Synthetic initiative</strong><em>Project orbit</em></div>
-          <label><span>Evidence maturity <b>{evidence}</b></span><input type="range" min="0" max="100" value={evidence} onChange={(event) => setEvidence(Number(event.target.value))} /></label>
+          <label><span>How well the idea has been tested <b>{evidence}</b></span><input type="range" min="0" max="100" value={evidence} onChange={(event) => setEvidence(Number(event.target.value))} /></label>
           <label><span>Integration readiness <b>{integration}</b></span><input type="range" min="0" max="100" value={integration} onChange={(event) => setIntegration(Number(event.target.value))} /></label>
           <label><span>Core urgency <b>{urgency}</b></span><input type="range" min="0" max="100" value={urgency} onChange={(event) => setUrgency(Number(event.target.value))} /></label>
           <label><span>Protected runway <b>{runway} months</b></span><input type="range" min="3" max="36" step="3" value={runway} aria-valuetext={`${runway} months`} onChange={(event) => setRunway(Number(event.target.value))} /></label>
           <div className={styles.stressButtons}>
             <button type="button" onClick={() => setRunway((value) => Math.max(3, value - 9))}>Compress runway</button>
             <button type="button" onClick={() => setIntegration((value) => Math.max(0, value - 25))}>Delay integration</button>
-            <button type="button" onClick={() => setEvidence((value) => Math.min(100, value + 25))}>Strengthen evidence</button>
+            <button type="button" onClick={() => setEvidence((value) => Math.min(100, value + 25))}>Raise testing score</button>
             <button type="button" className={styles.resetButton} onClick={reset}>Reset scenario</button>
           </div>
         </aside>
@@ -404,7 +404,7 @@ function TransitionView() {
         <aside className={styles.transitionMath}>
           <div className={styles.panelHeading}><span>fx</span><strong>Calculation tape</strong><em>Visible assumptions</em></div>
           <div className={styles.transitionMetrics}>
-            <div><span>Readiness</span><strong>{readiness.toFixed(1)}</strong><small><MathEquation tex={String.raw`\frac{\text{evidence}+\text{integration}}{2}`} /></small></div>
+            <div><span>Readiness</span><strong>{readiness.toFixed(1)}</strong><small><MathEquation tex={String.raw`\frac{\text{testing}+\text{integration}}{2}`} /></small></div>
             <div><span>Runway pressure</span><strong>{runwayPressure.toFixed(1)}</strong><small><MathEquation tex={String.raw`\max\!\left(0,100-\frac{\text{runway}}{24}\times100\right)`} /></small></div>
             <div><span>Transition pressure</span><strong>{pressure.toFixed(1)}</strong><small><MathEquation tex={String.raw`\frac{\text{urgency}+\text{runway pressure}}{2}`} /></small></div>
           </div>

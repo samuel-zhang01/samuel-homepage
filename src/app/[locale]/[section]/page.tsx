@@ -33,15 +33,15 @@ const sectionMetadata: Record<string, { title: string; description: string }> = 
   },
   about: {
     title: "About Samuel Zhang",
-    description: "Start here: biography, current work and highlights.",
+    description: "I’m Samuel Zhang, an applied AI engineer in London. Explore my work in laboratory planning, recruitment and research.",
   },
   contact: {
     title: "Contact Samuel",
-    description: "Email, LinkedIn and GitHub without leaving the desktop.",
+    description: "Email me or find me on LinkedIn and GitHub.",
   },
   coverd: {
     title: "COVERD — Founder’s Desk",
-    description: "My startup, product thesis and responsible-AI principles.",
+    description: "COVERD reviews applications from an applicant tracking system and gives recruiters a shortlist with supporting reasons. Recruiters make the final decision.",
   },
   desk: {
     title: "Desk Accessories",
@@ -49,7 +49,7 @@ const sectionMetadata: Record<string, { title: string; description: string }> = 
   },
   documents: {
     title: "Documents",
-    description: "Current Applied AI CV and reviewed learning material in one continuous reader.",
+    description: "Read my CV, the GROWMAT showcase and my Italian and reinforcement learning notes.",
   },
   education: {
     title: "Education & Awards",
@@ -69,7 +69,7 @@ const sectionMetadata: Record<string, { title: string; description: string }> = 
   },
   lab: {
     title: "Home Lab Network",
-    description: "My self-hosted AI, storage and automation infrastructure.",
+    description: "Explore my home lab and try a six-service map based on its Docker Compose configuration.",
   },
   sidequest: {
     title: "RUN/HACK — Field Journal",

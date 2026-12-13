@@ -168,7 +168,12 @@ async function documentChecks(p, job, visit) {
   const document = window.locator('[data-embedded="false"]'); await document.waitFor();
   assert.equal(await document.getAttribute("lang"), job.option.locale);
   await document.getByRole("heading", { level: 1, name: getProjectText(job.option.locale, job.project.title), exact: true }).waitFor();
-  assert.equal(await document.getByText(getProjectText(job.option.locale, job.project.summary), { exact: true }).isVisible(), true);
+  const summary = getProjectText(job.option.locale, job.project.summary);
+  assert.equal(await document.getByText(summary, { exact: true }).isVisible(), true);
+  for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    assert.equal(await p.locator(selector).count(), 1, `One ${selector} after the desktop mounts`);
+    assert.equal(await p.locator(`head ${selector}`).getAttribute("content"), summary);
+  }
   const productBrief = ["ultra-convert", "videomate", "coverd-yasa"].includes(job.project.slug);
   const notes = document.getByRole("region", { name: labels[job.option.slug].notes, exact: true });
   if (productBrief) {

@@ -65,7 +65,7 @@ export const projectShowcaseImages: Partial<Record<string, readonly ProjectShowc
     {
         "src": "/projects/project-showcases/parliamo-programmes-20261020.webp",
         "alt": "Parliamo’s published programmes page with a 60-minute daily budget and the intensive, supported and grammar repair routes.",
-        "caption": "The live academy offers 14-, 28- and 10-study-day routes. This disposable session selects intensive A1 revision with a 60-minute budget; days can span several sittings.",
+        "caption": "In this October 2026 screenshot, the 14-day intensive A1 route is set to 60 minutes per study day. The other two routes run for 28 and 10 study days.",
         "label": "Choose a study route",
         "width": 1440,
         "height": 1050,

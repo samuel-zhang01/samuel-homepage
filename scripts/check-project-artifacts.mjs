@@ -30,22 +30,22 @@ const allowlist = new Map([
   }],
   ["Samuel-Zhang-Applied-AI-CV.pdf", {
     maximumBytes: 500_000,
-    sha256: "216b048d4bcccaa7ffc753e131998ce12203250b71b8810c637cdaade13215b8",
+    sha256: "bb5e1a8a01615ba997d19d9843869ade50c0af135252a4a78e1ef35fc862bed1",
     type: "pdf",
   }],
   ["Samuel-Zhang-Applied-AI-CV-en-US.pdf", {
     maximumBytes: 500_000,
-    sha256: "faa600bc92f8d3b035d36e8d1e00d1f6c7eb450b7a0f2077f3fb9bac9d80d973",
+    sha256: "237544cfb4f53bc2d26b1b90e22cbbcafa1302db5033c28aeaaf2b4ce6fae266",
     type: "pdf",
   }],
   ["Samuel-Zhang-Applied-AI-CV-zh-CN.pdf", {
     maximumBytes: 500_000,
-    sha256: "a4d6ac8c0877b8fdc65ddcf17ed777327d4a92aa6f2fc496dda8a2535158b35d",
+    sha256: "e221556cc200518f2cd6910bf33be8fccc968bdf7ea28f6f86ff4fb67a5566fe",
     type: "pdf",
   }],
   ["Samuel-Zhang-Applied-AI-CV-zh-TW.pdf", {
     maximumBytes: 500_000,
-    sha256: "92a17e0355a076b269b756e410893ce7c27ac4a07a2d2cb6c1d41395f9d21114",
+    sha256: "8ac5ef1fb20052b1c7aa6e18e723982d7f3dd20a4079bf3e868ac25c331ead80",
     type: "pdf",
   }],
   ["GROWMAT Showcase External Highest Quality.pdf", {

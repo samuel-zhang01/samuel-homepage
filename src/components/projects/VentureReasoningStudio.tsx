@@ -49,9 +49,9 @@ type MarketInputs = Scenario["market"];
 type FundingInputs = Scenario["funding"];
 
 const VIEWS: Array<{ id: ViewId; label: string; hint: string }> = [
-  { id: "claims", label: "Claim desk", hint: "assertion → proof" },
+  { id: "claims", label: "Claim desk", hint: "rate six claims" },
   { id: "market", label: "Market math", hint: "bottom-up arithmetic" },
-  { id: "ask", label: "Ask planner", hint: "capital → evidence gate" },
+  { id: "ask", label: "Ask planner", hint: "funding → milestone" },
   { id: "ledger", label: "Notes", hint: "original exercise and example assumptions" },
 ];
 
@@ -85,7 +85,7 @@ const CLAIMS: Array<{
     label: "Market construction",
     weight: 15,
     investorQuestion: "Can the opportunity be rebuilt from reachable customers, units and price?",
-    nextEvidence: "An account-level segment definition and price evidence that reconcile to the stated total.",
+    nextEvidence: "Which customers are in this segment, what would they pay, and do those figures add up to the total?",
   },
   {
     id: "traction",
@@ -93,7 +93,7 @@ const CLAIMS: Array<{
     label: "Traction signal",
     weight: 25,
     investorQuestion: "Does behaviour demonstrate repeated value, or only interest in a demo?",
-    nextEvidence: "Cohorted usage, paid conversion or renewal evidence with denominator and observation window.",
+    nextEvidence: "For a group of customers, count how many used, paid for or renewed the product over a stated period.",
   },
   {
     id: "delivery",
@@ -108,7 +108,7 @@ const CLAIMS: Array<{
     code: "A06",
     label: "Ask and milestone",
     weight: 15,
-    investorQuestion: "Which falsifiable evidence gate will this capital reach, and with what headroom?",
+    investorQuestion: "What milestone could this funding cover, and how much cash would be left?",
     nextEvidence: "A burn-linked milestone budget, contingency policy and explicit next financing decision.",
   },
 ];
@@ -121,7 +121,7 @@ const EVIDENCE_LEVELS: Array<{
   description: string;
 }> = [
   { id: 0, short: "CLAIM", label: "Assertion only", factor: 0, description: "A claim is written, but nothing supports it yet." },
-  { id: 1, short: "SIGNAL", label: "Directional signal", factor: 0.35, description: "Qualitative or early evidence points in a direction without a stable denominator." },
+  { id: 1, short: "SIGNAL", label: "Directional signal", factor: 0.35, description: "Early interviews or observations suggest a pattern. The size of the group is still unclear." },
   { id: 2, short: "MEASURE", label: "Measured", factor: 0.7, description: "A defined measure, sample and observation window are available for review." },
   { id: 3, short: "CHECKED", label: "Corroborated", factor: 1, description: "The measure is independently checkable or repeated outside the founding team." },
 ];
@@ -149,12 +149,12 @@ const SCENARIOS: Scenario[] = [
     accent: "#9a4d2b",
     customer: "Small multi-site manufacturers with lean maintenance teams",
     job: "Turn fragmented shift notes into a cited maintenance hand-off before the next stoppage.",
-    distinction: "A constrained evidence trail with a defined escalation route for maintenance questions.",
+    distinction: "Maintenance staff can trace an answer to its source and pass unresolved questions to a person.",
     claims: {
       problem: "Maintenance context is lost across shifts, extending the search for previous faults.",
       difference: "Every suggested diagnostic path is linked to an approved local note or marked unknown.",
       market: "The reachable segment is defined as accounts × sites × annual subscription.",
-      traction: "A fictional prototype pack records interest, but contains no paid retention evidence.",
+      traction: "The fictional prototype attracted interest. How many customers would stay and pay is still unknown.",
       delivery: "Local document access, safety escalation and operator adoption are explicit pilot gates.",
       funding: "Capital is intended to reach an operational pilot, with the budget still to be reconciled.",
     },
@@ -191,12 +191,12 @@ const SCENARIOS: Scenario[] = [
     accent: "#315f7b",
     customer: "Regional property-service teams triaging high-volume repair requests",
     job: "Convert an incomplete request into a reviewable work order without hiding uncertainty from dispatch.",
-    distinction: "The assistant abstains when location, safety or entitlement evidence is missing and routes the case to a person.",
+    distinction: "The assistant passes the case to a person when it cannot check the location, safety requirements or access rights.",
     claims: {
       problem: "Incomplete repair requests create repeated clarification work before dispatch can begin.",
       difference: "A visible completeness contract and abstention route constrain what the assistant may infer.",
       market: "The segment is limited to reachable service teams and a per-team subscription assumption.",
-      traction: "The fictional pack includes task trials, not customer revenue or renewal evidence.",
+      traction: "The fictional team ran task trials. Revenue and renewals have yet to be measured.",
       delivery: "Integration permissions and urgent-repair escalation are first-class operating dependencies.",
       funding: "The plan links a small initial ask to problem proof before committing to a larger build.",
     },
@@ -233,8 +233,8 @@ const SOURCE_LEDGER: Array<{
   {
     state: "reconstructed",
     label: "Browser model",
-    title: "Evidence ladder and weighted claim score",
-    detail: "The four evidence levels, factors and claim weights are new explanatory mechanics. They are visible assumptions, not a sourced investor rubric.",
+    title: "How claims are scored",
+    detail: "I chose four levels and a weight for each claim so you can see how changing an assumption affects the score.",
   },
   {
     state: "reconstructed",
@@ -342,17 +342,17 @@ function ClaimDesk({
 
   return (
     <ProjectCopy copy={ventureReasoningStudioCopy}><div className={styles.claimView}>
-      <section className={styles.scoreStrip} aria-label="Illustrative claim evidence summary" aria-live="polite">
-        <div><span>Weighted proof</span><strong>{score.toFixed(1)}<small>/ 100</small></strong></div>
-        <div><span>Evidenced weight</span><strong>{evidencedWeight}<small>%</small></strong></div>
+      <section className={styles.scoreStrip} aria-label="Example claim scores" aria-live="polite">
+        <div><span>Weighted claim score</span><strong>{score.toFixed(1)}<small>/ 100</small></strong></div>
+        <div><span>Weight of supported claims</span><strong>{evidencedWeight}<small>%</small></strong></div>
         <div><span>CORROBORATED</span><strong>{corroborated}<small>/ 6</small></strong></div>
         <div className={styles.weakMetric}><span>Most exposed</span><strong>{weakest.code}</strong><small>{weakest.label}</small></div>
       </section>
 
       <div className={styles.claimWorkspace}>
         <section className={styles.claimRegister}>
-          <PanelHeading code="01" title="Claim / evidence register" note="Visitor-controlled" />
-          <div className={styles.claimHeader} aria-hidden="true"><span>Claim</span><span>Evidence state</span><span>Contribution</span></div>
+          <PanelHeading code="01" title="Review the six claims" note="Visitor-controlled" />
+          <div className={styles.claimHeader} aria-hidden="true"><span>Claim</span><span>Level of support</span><span>Contribution</span></div>
           <div className={styles.claimRows}>
             {contributions.map((claim) => (
               <article key={claim.id} className={selectedClaimId === claim.id ? styles.claimSelected : ""}>
@@ -366,7 +366,7 @@ function ClaimDesk({
                   <strong>{claim.label}</strong>
                   <small>{scenario.claims[claim.id]}</small>
                 </button>
-                <div className={styles.levelPicker} role="group" aria-label={`${claim.label} evidence level`}>
+                <div className={styles.levelPicker} role="group" aria-label={`${claim.label} support level`}>
                   {EVIDENCE_LEVELS.map((level) => (
                     <button
                       type="button"
@@ -387,7 +387,7 @@ function ClaimDesk({
             ))}
           </div>
           <div className={styles.equationBar}>
-            <MathEquation tex={String.raw`\text{weighted proof}=\sum_i w_i f_i`} label="Weighted proof sums each claim weight times its evidence factor" />
+            <MathEquation tex={String.raw`\text{claim score}=\sum_i w_i f_i`} label="Add each claim’s weight multiplied by the factor for its selected level." />
             <MacButton onClick={onReset}>Reset fictional pack</MacButton>
           </div>
         </section>
@@ -401,16 +401,16 @@ function ClaimDesk({
           </div>
           <dl className={styles.claimMath}>
             <div><dt>Materiality weight</dt><dd>{selected.weight}%</dd></div>
-            <div><dt>Evidence factor</dt><dd>{selected.level.factor.toFixed(2)}</dd></div>
+            <div><dt>Level multiplier</dt><dd>{selected.level.factor.toFixed(2)}</dd></div>
             <div><dt>Contribution</dt><dd><MathEquation tex={String.raw`${selected.weight}\times ${selected.level.factor.toFixed(2)}=${selected.contribution.toFixed(1)}`} display={false} /></dd></div>
           </dl>
           <section className={styles.challengeBox}>
             <span>Investor question</span><p>{selected.investorQuestion}</p>
           </section>
           <section className={styles.nextEvidence}>
-            <span>Next evidence to check</span><p>{selected.nextEvidence}</p>
+            <span>What to check next</span><p>{selected.nextEvidence}</p>
           </section>
-          <p className={styles.modelCaveat}>The exhibit shows every assumed weight and factor. It measures evidence coverage, not investment quality.</p>
+          <p className={styles.modelCaveat}>The score changes with the support level you choose for each claim. The weights are assumptions for this exercise.</p>
         </aside>
       </div>
     </div></ProjectCopy>
@@ -475,7 +475,7 @@ function MarketLab({ inputs, onChange }: { inputs: MarketInputs; onChange: (inpu
           </div>
           <figcaption>
             {pipelineLoad > 1
-              ? `The required qualified pipeline exceeds the ${integer(inputs.accounts)}-account segment. Reduce penetration, improve conversion or broaden the evidenced segment.`
+              ? `This target needs more prospects than the ${integer(inputs.accounts)} accounts in the segment. Try a lower target or a higher conversion rate.`
               : `${integer(qualifiedPipeline)} qualified opportunities consume ${(pipelineLoad * 100).toFixed(0)}% of the declared reachable segment.`}
           </figcaption>
         </figure>
@@ -605,7 +605,7 @@ function AskPlanner({
             <span className={styles.gateMarker} style={{ left: `${(milestone.months / timelineMax) * 100}%` }}><b>{milestone.code}</b><small>{milestone.months}m</small></span>
             <span className={styles.runwayMarker} style={{ left: `${Math.min(99, (runway / timelineMax) * 100)}%` }}><b>cash</b><small>{runway.toFixed(1)}m</small></span>
           </div>
-          <figcaption>{clearsGate ? "The cash arithmetic reaches the selected gate; the gate’s real-world evidence is still unvalidated." : `The plan is short by ${compactCurrency(Math.abs(headroom))}; change the ask, burn, reserve or evidence gate.`}</figcaption>
+          <figcaption>{clearsGate ? "The budget covers the milestone under these assumptions. The team would still have to deliver it." : `The plan is short by ${compactCurrency(Math.abs(headroom))}. Change the funding, monthly spending, reserve or milestone.`}</figcaption>
         </figure>
       </section>
 
@@ -652,7 +652,7 @@ function AskPlanner({
         <aside className={styles.reviewQueue}>
           <PanelHeading code="VC?" title="Review queue" note="Questions, not verdicts" />
           <ol>
-            <li><span>01</span><p><strong>Evidence exposure</strong>The fictional claim pack scores {proofScore.toFixed(1)}/100; inspect <b>{weakestClaim}</b> before adding pitch polish.</p></li>
+            <li><span>01</span><p><strong>Weakest claim</strong>The fictional claim pack scores {proofScore.toFixed(1)}/100; inspect <b>{weakestClaim}</b> before adding pitch polish.</p></li>
             <li><span>02</span><p><strong>Milestone contract</strong>{milestone.proof}</p></li>
             <li><span>03</span><p><strong>Capital discipline</strong>{clearsGate ? `${compactCurrency(headroom)} remains after the stated gate and reserve policy.` : `${compactCurrency(Math.abs(headroom))} remains unreconciled under the current assumptions.`}</p></li>
           </ol>
@@ -666,7 +666,7 @@ function SourceLedger() {
   return (
     <ProjectCopy copy={ventureReasoningStudioCopy}><div className={styles.ledgerView}>
       <section className={styles.ledgerPanel}>
-        <PanelHeading code="Method" title="From a draft to an evidence-led decision" note="Framework and assumptions" />
+        <PanelHeading code="Method" title="How the pitch exercise works" note="Framework and assumptions" />
         <div className={styles.ledgerRows}>
           {SOURCE_LEDGER.map((item) => (
             <article key={item.title} data-state={item.state}>
@@ -677,7 +677,7 @@ function SourceLedger() {
         </div>
       </section>
       <section className={styles.boundaryGrid}>
-        <section><h3>Interpretation</h3><p>The ventures, evidence levels and financial inputs are fictional. These calculations expose assumptions and inconsistencies; they do not measure investment quality or predict business performance.</p></section>
+        <section><h3>Interpretation</h3><p>The ventures and budgets are fictional. Use the calculations to see whether the assumptions in a pitch fit together.</p></section>
       </section>
     </div></ProjectCopy>
   );

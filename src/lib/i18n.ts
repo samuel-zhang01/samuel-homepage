@@ -11,22 +11,22 @@ export const localeCvAssets: Record<Locale, { title: string; meta: string; src: 
   "en-GB": {
     title: "Samuel Zhang — Applied AI CV",
     meta: "AI roles · 2 pages · English (UK)",
-    src: "/Samuel-Zhang-Applied-AI-CV.pdf?v=216b048d",
+    src: "/Samuel-Zhang-Applied-AI-CV.pdf?v=bb5e1a8a",
   },
   "en-US": {
     title: "Samuel Zhang — Applied AI Resume",
     meta: "AI roles · 2 pages · English (US)",
-    src: "/Samuel-Zhang-Applied-AI-CV-en-US.pdf?v=faa600bc",
+    src: "/Samuel-Zhang-Applied-AI-CV-en-US.pdf?v=237544cf",
   },
   "zh-CN": {
     title: "Samuel Zhang — 应用人工智能简历",
     meta: "人工智能岗位 · 2 页 · 简体中文",
-    src: "/Samuel-Zhang-Applied-AI-CV-zh-CN.pdf?v=a4d6ac8c",
+    src: "/Samuel-Zhang-Applied-AI-CV-zh-CN.pdf?v=e221556c",
   },
   "zh-TW": {
     title: "Samuel Zhang — 應用人工智慧履歷",
     meta: "人工智慧職位 · 2 頁 · 繁體中文",
-    src: "/Samuel-Zhang-Applied-AI-CV-zh-TW.pdf?v=92a17e03",
+    src: "/Samuel-Zhang-Applied-AI-CV-zh-TW.pdf?v=8ac5ef1f",
   },
 };
 
@@ -597,7 +597,6 @@ const zhCN: Record<string, string> = {
   "Sep 2025—Sep 2026": "2025 年 9 月—2026 年 9 月",
   "Sep 2021—May 2025": "2021 年 9 月—2025 年 5 月",
   "MSc AI Applications & Innovation": "人工智能应用与创新理学硕士",
-  "Imperial College London · Predicted Distinction": "帝国理工学院 · 预计优秀等级",
   "Deep Learning · AI Safety · Innovation Management · ML in Medical Imaging · ML in Climate Change": "深度学习 · 人工智能安全 · 创新管理 · 医学影像机器学习 · 气候变化机器学习",
   "BSc Chemistry with Biomedicine": "化学与生物医学理学学士",
   "King's College London · First-Class Honours": "伦敦国王学院 · 一等荣誉学位",
@@ -673,7 +672,6 @@ const zhCN: Record<string, string> = {
   "Jun—Jul 2022": "2022 年 6—7 月",
   "Singapore Civil Defence Force — Commander’s Personal Assistant / Sergeant": "新加坡民防部队 — 指挥官私人助理 / 中士",
   "Jul 2019—Jul 2021 · Singapore": "2019 年 7 月—2021 年 7 月 · 新加坡",
-  "— MSc AI Applications & Innovation, Predicted Distinction, Sep 2025—Sep 2026": "— 人工智能应用与创新理学硕士，预计优秀等级，2025 年 9 月—2026 年 9 月",
   "— BSc Chemistry with Biomedicine, First-Class Honours, Sep 2021—May 2025": "— 化学与生物医学理学学士，一等荣誉学位，2021 年 9 月—2025 年 5 月",
   "multi-agent systems, RAG and retrieval, LLM and embedding evaluation, document intelligence, learning-to-rank, modelling and experiment design": "多智能体系统、检索增强生成与信息检索、大语言模型与嵌入评估、文档智能、学习排序、建模与实验设计",
   "Python, Julia, SQL, TypeScript/React, PostgreSQL, Docker and CI/CD": "Python、Julia、SQL、TypeScript/React、PostgreSQL、Docker 与持续集成/交付",

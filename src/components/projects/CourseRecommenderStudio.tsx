@@ -505,7 +505,7 @@ function ExplainView({
         <div className={styles.panelHeading}><div><span>ADAPTED MODEL · FULL TRACE</span><h3 id="score-formula-title">{course.title}</h3></div><span className={styles.formulaScore}>{adapted.score.toFixed(1)}</span></div>
         <div className={styles.equation}>
           <span>FINAL SCORE</span>
-          <MathEquation tex={String.raw`\mathrm{score}=100\,\frac{\sum_{j\in\mathrm{active}}w_j v_j}{\sum_{j\in\mathrm{active}}w_j}`} label="Weighted evidence score: sum of active weight times evidence value, divided by active weights, times 100" />
+          <MathEquation tex={String.raw`\mathrm{score}=100\,\frac{\sum_{j\in\mathrm{active}}w_j v_j}{\sum_{j\in\mathrm{active}}w_j}`} label="Course match score. Multiply each active preference score by its weight, sum the results, divide by the sum of the active weights and multiply by 100." />
           <p>{adapted.components.reduce((sum, component) => sum + component.points, 0).toFixed(2)} points · {adapted.activeWeight} active weight units · deterministic tie-break: rating, then ID</p>
         </div>
         <div className={styles.componentList}>
@@ -517,7 +517,7 @@ function ExplainView({
             </article>
           ))}
         </div>
-        <div className={styles.boundaryNote}><strong>Model boundary</strong><p>The duration component is only a documented course-length proxy because the source catalog has no weekly workload. Mock rating and enrollment counts are not verified quality or popularity evidence.</p></div>
+        <div className={styles.boundaryNote}><strong>Model boundary</strong><p>The course list gives the number of weeks but no weekly study hours. Ratings and enrolment counts are made up for the example.</p></div>
       </section>
 
       <aside className={`${styles.panel} ${styles.comparisonPanel}`} aria-labelledby="model-comparison-title">

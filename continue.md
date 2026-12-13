@@ -1,5 +1,13 @@
 # Continue here
 
+The 13 December copy review is on the local branch
+`review/portfolio-copy-20261213`, based on `256f3ac`. It covers all 43 projects,
+the public demos and profile graph in four locales. GROWMAT’s adoption is
+confirmed. The Imperial MSc classification is omitted from the education
+entry and downloadable CVs. The complete prebuild and compiled browser
+checks passed. The public domains are on the 12 December release.
+[Review scope and verification](docs/VERIFICATION.md#project-copy-and-translations--13-december-2026)
+
 The 12 December navy-controls design shipped at 14:00 UTC as `ad88523` on
 `me.samuelzhang.co.uk`, `samuelzhang.dev` and `www.samuelzhang.dev`. It keeps
 the navy selection, raised Skills controls, original cabinet and instrument

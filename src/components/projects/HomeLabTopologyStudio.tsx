@@ -115,7 +115,7 @@ const NODES: TopologyNode[] = [
     y: 50,
     tone: "#3b4d77",
     summary: "The single named network declared at the top level of the Compose snapshot.",
-    evidence: "Five of the six Compose services explicitly join this network. Membership records declared connectivity. Runtime dependencies and reachability need separate evidence.",
+    evidence: "Five of the six services join this network in the Compose file. To check whether they can reach one another, they would need to be running.",
     metrics: [["Declared networks", "1"], ["Explicit members", "5"], ["Service dependencies", "0"], ["Identifier", "synthetic"]],
   },
   {
@@ -330,7 +330,7 @@ function DependencyTable({ highlightedEdges }: { highlightedEdges: Set<string> }
     <ProjectCopy copy={homeLabCopy}><div className={styles.tableViewport} role="region" aria-label="Topology relationship table" tabIndex={0}>
       <table className={styles.relationshipTable}>
         <caption>Service, network and operation relationships</caption>
-        <thead><tr><th>From</th><th>Relationship</th><th>To</th><th>Evidence</th></tr></thead>
+        <thead><tr><th>From</th><th>Relationship</th><th>To</th><th>Configuration or script</th></tr></thead>
         <tbody>
           {EDGES.map((edge) => (
             <tr key={edge.id} className={highlightedEdges.has(edge.id) ? styles.rowHighlighted : undefined}>
@@ -392,7 +392,7 @@ function TopologyView() {
       <div className={styles.representationBar}>
         <div role="group" aria-label="Topology representation">
           <button type="button" aria-pressed={representation === "map"} onClick={() => setRepresentation("map")}>2D map</button>
-          <button type="button" aria-pressed={representation === "table"} onClick={() => setRepresentation("table")}>Evidence table</button>
+          <button type="button" aria-pressed={representation === "table"} onClick={() => setRepresentation("table")}>Relationship table</button>
         </div>
         <p aria-live="polite"><span>{!traceActive ? "PATH CLEAR" : path === null ? "NO PATH" : "DECLARED PATH"}</span>{pathText}</p>
       </div>
@@ -467,7 +467,7 @@ function FailureLab() {
           <ol className={styles.drillSteps}>
             <li className={step >= 1 ? styles.stepActive : undefined}><span>1</span><div><strong>Inject marker</strong><small>Isolate one synthetic service state.</small></div></li>
             <li className={step >= 2 ? styles.stepActive : undefined}><span>2</span><div><strong>Review paths</strong><small>Surface declared consumers and operations.</small></div></li>
-            <li className={step >= 3 ? styles.stepActive : undefined}><span>3</span><div><strong>Recovery drill</strong><small>Record evidence gaps; reset scenario.</small></div></li>
+            <li className={step >= 3 ? styles.stepActive : undefined}><span>3</span><div><strong>Recovery drill</strong><small>Review the recovery steps, then reset the scenario.</small></div></li>
           </ol>
           <div className={styles.drillButtons}>
             <button type="button" disabled={step !== 0} onClick={() => setStep(1)}>Inject fault</button>
@@ -509,7 +509,7 @@ function FailureLab() {
               <p><code>depends_on</code> captures startup ordering here; without health checks it does not prove readiness, runtime propagation or recovery.</p>
             </section>
             <section className={styles.recoveryCaveat}>
-              <span>RECOVERY EVIDENCE</span>
+              <span>RESTORE TEST</span>
               <p>{recoveryNote}</p>
             </section>
           </div>
