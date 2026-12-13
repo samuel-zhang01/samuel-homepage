@@ -86,7 +86,7 @@ export const projectMenuCopy = {
     "coverd.ai",
     "coverd.ai"
   ],
-  "COVERD reviews applications from an applicant tracking system and gives recruiters a shortlist with supporting reasons. Recruiters make the final decision.": ["COVERD 审查申请人追踪系统中的申请，并向招聘人员提供附有理由的候选名单。最终决定由招聘人员作出。", "COVERD 審查應徵者追蹤系統中的申請，並向招募人員提供附有理由的候選名單。最終決定由招募人員作出。"],
+  "COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision.": ["COVERD 正在与招聘人员试点。它审阅候选人管理系统中的申请，说明每位候选人的入围理由。最终决定由招聘人员作出。", "COVERD 正與招募人員試行。它審閱應徵者追蹤系統中的申請，說明每位候選人的入圍理由。最終決定由招募人員作出。"],
   "GROWMAT": [
     "GROWMAT",
     "GROWMAT"

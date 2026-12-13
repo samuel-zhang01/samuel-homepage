@@ -153,7 +153,7 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
   },
   "molecular-recognition": {
     problem: "Macrocyclic molecules can adopt many conformations whose spectral lines overlap, making a single peak insufficient to identify a structure.",
-    contribution: "I analysed rotational spectra of Exaltenone and Muscone at King’s College London, comparing predicted molecular shapes with measured lines. I built this browser explanation to show why several matching lines are needed before I can assign a shape to a spectrum.",
+    contribution: "I contributed data to the molecular-recognition study at King’s College London and am listed as a co-author. I built this interactive example to show how several matching spectral lines can help identify a molecular shape.",
     pipeline: "conformer search → predicted spectroscopic parameters → CP-FTMW measurements → multiple line matches → candidate structure",
     walkthrough: "Compare a candidate with a decoy, offset the synthetic spectrum and inspect several matched lines. Then rotate the conformer view and test how matching order changes coverage.",
   },

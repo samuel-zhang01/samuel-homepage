@@ -30,8 +30,7 @@
 .note { border: 1px solid var(--s7-shadow); padding-left: 14px; font-size: var(--s7-ui); color: var(--s7-ink); line-height: 1.65; }
 .forecasts { padding: 23px 28px; }
 .modelChoices { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 18px; }
-.forecastFigure { padding: 23px; margin: 0; background: var(--s7-paper); border: 1px solid var(--s7-shadow); }
-.forecastFigure img { display: block; width: min(100%, 790px); height: 410px; object-fit: contain; margin: auto; }
+.forecastFigure { padding: 23px; max-width: 960px; margin: 0 auto; background: var(--s7-paper); border: 1px solid var(--s7-shadow); }
 .forecastFigure figcaption { max-width: 800px; margin: 16px auto 0; color: var(--s7-ink); font-size: var(--s7-text); }
 .modelCards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 27px; }
 .modelCards span { color: var(--s7-ink); font: var(--s7-small)/1.4 var(--s7-font-text); }
@@ -51,7 +50,6 @@
   .explanation, .modelCards { grid-template-columns: 1fr; gap: 22px; padding: 20px 15px; }
   .forecasts { padding: 16px 12px; }
   .forecastFigure { padding: 10px; }
-  .forecastFigure img { width: max(700px, var(--forecast-source-width)); min-width: 700px; max-width: none; height: auto; }
 }
 
 /* Use the same raised controls and readable type as the desktop. */
@@ -140,10 +138,6 @@
   .attributionLedger { grid-template-columns: minmax(0, 1fr); padding: 16px 13px; }
 }
 
-.forecastViewport { min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: var(--s7-edge) var(--s7-chrome); scrollbar-width: auto; }
-.forecastViewport:focus-visible { outline: 2px dotted var(--s7-ink); outline-offset: 2px; }
-.forecastViewport::-webkit-scrollbar { height: 16px; background: var(--s7-chrome); }
-.forecastViewport::-webkit-scrollbar-thumb { border: 1px solid var(--s7-edge); background: var(--s7-raised); box-shadow: var(--s7-relief-raised); }
 
 .experimentShortcut { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 26px; background: var(--s7-chrome); border-bottom: 1px solid var(--s7-shadow); }
 .experimentShortcut p { flex: 1 1 220px; margin: 0; font-size: var(--s7-ui); line-height: 1.45; }
@@ -163,3 +157,9 @@
   .rawHeatmap { margin-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .robotBlend .blendLayer { transition: none; } }
+
+/* Stack microscope comparisons when two panels would turn the input into thumbnails. */
+@container scientific-playback (max-width: 365px) {
+  .robotPair, .taskComparison .robotPanels { grid-template-columns: minmax(0, 1fr); }
+  .robotPair figure, .taskComparison .robotPanels figure { max-width: 230px; }
+}

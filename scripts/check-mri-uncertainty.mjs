@@ -87,6 +87,7 @@ runInNewContext(component.outputText, {
     // viewer has its own rendered-locale and real-browser checks; it is unrelated
     // to the uncertainty arithmetic exercised here.
     if (name === "./MriRecordedComparison") return { MriRecordedComparison: () => null };
+    if (name === "./ProjectImageViewport") return { ProjectImageViewport: () => null };
     if (name === "./SourceExperiments" || name === "./DemoChrome") return {};
     if (name.endsWith(".module.css")) return { __esModule: true, default: new Proxy({}, { get: (_, key) => key }) };
     return require(name);

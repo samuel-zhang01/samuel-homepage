@@ -337,28 +337,31 @@ test("animation preload fetches only the selected channel", () => {
 });
 
 test("forecast choices use their matching saved scientific figures", () => {
-  const app = harness("CfdFlowPlayer"); let tree = app.render(); click(tree, "FNO & U-Net forecasts"); tree = app.render();
+  const app = harness("CfdFlowPlayer", compiled, "en-GB", true); let tree = app.render(); click(tree, "FNO & U-Net forecasts"); tree = app.render();
   for (const [label, file] of [["Fourier operator", "fno-baseline-prediction.webp"], ["Residual FNO", "fno-residual-prediction.webp"], ["Position-encoded FNO", "fno-multiscale-prediction.webp"], ["U-Net", "unet-prediction.webp"]]) {
     click(tree, label); tree = app.render();
     assert.equal(images(tree)[0].props.src, `/projects/neural-cfd/media/${file}`);
   }
 });
 
-test("forecast pan instructions render in all four locales", () => {
+test("forecast image inspection is available in all four locales", () => {
   const { projectText: captionText } = loadCopyModule("src/lib/projectCopy.ts");
   for (const [locale, expectedCaption] of [
-    ["en-GB", "Swipe sideways; use arrow keys when focused."],
-    ["en-US", "Swipe sideways; use arrow keys when focused."],
-    ["zh-CN", "横向滑动；聚焦后可使用方向键。"],
-    ["zh-TW", "橫向滑動；聚焦後可使用方向鍵。"],
+    ["en-GB", "Inspect at full size"],
+    ["en-US", "Inspect at full size"],
+    ["zh-CN", "查看原图细节"],
+    ["zh-TW", "檢視原圖細節"],
   ]) {
     const app = harness("CfdFlowPlayer", compiled, locale, true);
     let tree = app.render();
     click(tree, captionText(locale, scientificCopy, "FNO & U-Net forecasts"));
     tree = app.render();
-    const caption = descendants(tree).find(node => node.type === "p" && node.props.className === "hint");
-    assert.ok(caption, `${locale}: the actual pan instruction component renders`);
-    assert.equal(caption.props.children, expectedCaption);
+    const fit = descendants(tree).find(node => node.props.className === "imageStage");
+    assert.equal(fit.props["data-inspect"], false);
+    click(tree, expectedCaption);
+    const inspect = descendants(app.render()).find(node => node.props.className === "imageStage");
+    assert.equal(inspect.props["data-inspect"], true);
+    assert.equal(inspect.props.tabIndex, 0);
     app.dispose();
   }
 });
@@ -486,7 +489,7 @@ function assertLocalised(tree, forbidden, context) {
 
 test("Mandarin playback states translate channels, captions and accessible image descriptions", () => {
   for (const locale of ["zh-CN", "zh-TW"]) {
-    const flow = harness("CfdFlowPlayer", compiled, locale); let tree = flow.render();
+    const flow = harness("CfdFlowPlayer", compiled, locale, true); let tree = flow.render();
     for (const sequence of ["GNN prediction", "Simulation sequence"]) {
       click(tree, translate(locale, sequence)); tree = flow.render();
       for (const channel of ["Vertical velocity · v", "Horizontal velocity · u", "Pressure · p", "All three fields"]) {

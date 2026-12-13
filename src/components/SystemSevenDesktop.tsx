@@ -544,7 +544,7 @@ const INITIAL_WINDOWS: WindowState[] = [
 const DESKTOP_ICONS: DesktopIcon[] = [
   { id: "about", label: "Start Here", description: "I’m Samuel Zhang, an applied AI engineer in London. Explore my work in laboratory planning, recruitment and research." },
   { id: "projects", label: "Projects", description: "Selected products, research and technical builds." },
-  { id: "coverd", label: "COVERD", description: "COVERD reviews applications from an applicant tracking system and gives recruiters a shortlist with supporting reasons. Recruiters make the final decision." },
+  { id: "coverd", label: "COVERD", description: "COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision." },
   { id: "experience", label: "Experience", description: "Professional history from emergency operations to applied AI." },
   { id: "documents", label: "Documents", description: "Read my CV, the GROWMAT showcase and my Italian and reinforcement learning notes." },
   { id: "games", label: "Desk Arcade", description: "Seven playful, local games with old-Mac mischief and small pieces of my work." },
@@ -794,7 +794,7 @@ function AboutApp({ openApp, locale, openSelectedProjects }: { openApp: (id: App
         <fieldset className="about-panel about-evidence">
           <legend>Selected work</legend>
           <dl>
-            <div><dt><a href={`/${localeSlug(locale)}/projects?project=coverd-ai`}>COVERD</a></dt><dd>Reviews job applications and gives recruiters a shortlist with supporting reasons. Recruiters make the final decision.</dd></div>
+            <div><dt><a href={`/${localeSlug(locale)}/projects?project=coverd-ai`}>COVERD</a></dt><dd>In pilot with recruiters. COVERD reviews job applications and explains why candidates made the shortlist. Recruiters make the final decision.</dd></div>
             <div><dt><a href={`/${localeSlug(locale)}/projects?project=growmat`}>GROWMAT</a></dt><dd>The lab team switched from a spreadsheet to GROWMAT for day-to-day planning. They use it to compare incoming work with available capacity.</dd></div>
             <div><dt><a href={`/${localeSlug(locale)}/projects?project=trustworthy-mri-reconstruction`}>Scientific AI</a></dt><dd>MRI reconstruction, fluid-flow surrogates and microrobot vision, with experiments you can inspect.</dd></div>
             <div><dt><a href={`/${localeSlug(locale)}/experience#kcl-teaching`}>People</a></dt><dd>20+ teaching sessions for 80+ students and a careers panel for more than 100.</dd></div>
@@ -845,7 +845,7 @@ function CoverdApp({ locale }: { locale: Locale }) {
         <div className="founder-note">
           <span>CURRENT PRODUCT / AUG 2026</span>
           <p>
-            COVERD reviews applications from an applicant tracking system and gives recruiters a shortlist with supporting reasons. Recruiters make the final decision.
+            COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision.
           </p>
         </div>
       </header>

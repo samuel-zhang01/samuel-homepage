@@ -41,7 +41,7 @@ const sectionMetadata: Record<string, { title: string; description: string }> = 
   },
   coverd: {
     title: "COVERD — Founder’s Desk",
-    description: "COVERD reviews applications from an applicant tracking system and gives recruiters a shortlist with supporting reasons. Recruiters make the final decision.",
+    description: "COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision.",
   },
   desk: {
     title: "Desk Accessories",

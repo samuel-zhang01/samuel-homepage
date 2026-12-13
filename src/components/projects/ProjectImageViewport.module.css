@@ -1,0 +1,46 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-block: 8px;
+}
+
+.actions :is(a, button) {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.imageStage {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  background: var(--s7-paper);
+  border: 1px solid var(--s7-edge);
+}
+
+.imageStage img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 900px);
+  max-height: min(55svh, 520px);
+}
+
+.imageStage[data-inspect="true"] {
+  max-height: min(62svh, 620px);
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--s7-edge) var(--s7-chrome);
+}
+
+.imageStage[data-inspect="true"] img {
+  max-width: none;
+  max-height: none;
+}
+
+.imageStage:focus-visible {
+  outline: 2px dotted var(--s7-ink);
+  outline-offset: 2px;
+}

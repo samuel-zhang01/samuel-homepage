@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { Project } from "@/data/projects";
 import type { Locale } from "@/lib/i18n";
@@ -13,6 +12,7 @@ import { projectShowcaseImagesCopy } from "./copy/projectShowcaseImagesCopy";
 import { projectConceptScienceCopy } from "./copy/projectConceptScienceCopy";
 import { projectConceptProductsCopy } from "./copy/projectConceptProductsCopy";
 import { projectVisualShowcaseCopy as copy } from "./copy/projectVisualShowcaseCopy";
+import { ProjectImageViewport } from "./ProjectImageViewport";
 import { ProjectConceptScience } from "./ProjectConceptScience";
 import { ProjectConceptProducts } from "./ProjectConceptProducts";
 import { ProjectCopy } from "./ProjectTranslationBoundary";
@@ -30,7 +30,6 @@ export default function ProjectVisualShowcase({ project, locale, active = true }
   const imageText = (source: string) => source in projectShowcaseImagesCopy ? projectText(locale, projectShowcaseImagesCopy, source) : getProjectText(locale, source);
   const [view, setView] = useState<"images" | "concept">(images.length ? "images" : "concept");
   const [imageIndex, setImageIndex] = useState(0);
-  const [inspect, setInspect] = useState(false);
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [inView, setInView] = useState(false);
@@ -68,17 +67,21 @@ export default function ProjectVisualShowcase({ project, locale, active = true }
       {(["images", "concept"] as const).map((kind, index) => <button key={kind} ref={element => { tabs.current[index] = element; }} className="s7-button" role="tab" id={`${id}-${kind}-tab`} aria-controls={`${id}-${kind}`} aria-selected={view === kind} tabIndex={view === kind ? 0 : -1} onClick={() => show(kind)} onKeyDown={event => tabKey(event, index)}>{t(kind === "images" ? "Images & results" : "Core idea")}</button>)}
     </div>}
     {view === "images" && image && <div role={concept ? "tabpanel" : undefined} id={`${id}-images`} aria-labelledby={concept ? `${id}-images-tab` : undefined}>
-      {images.length > 1 && <div className={styles.imageChoices} role="group" aria-label={t("Choose an image")}>{images.map((item, index) => <button type="button" key={item.src} className="s7-button" aria-pressed={imageIndex === index} onClick={() => { setImageIndex(index); setInspect(false); }}>{item.label ? imageText(item.label) : projectText(locale, copy, "Image {number}", { number: index + 1 })}</button>)}</div>}
+      {images.length > 1 && <div className={styles.imageChoices} role="group" aria-label={t("Choose an image")}>{images.map((item, index) => <button type="button" key={item.src} className="s7-button" aria-pressed={imageIndex === index} onClick={() => setImageIndex(index)}>{item.label ? imageText(item.label) : projectText(locale, copy, "Image {number}", { number: index + 1 })}</button>)}</div>}
       <figure className={styles.figure}>
-        <div className={styles.imageStage} data-inspect={inspect} tabIndex={inspect ? 0 : undefined} role={inspect ? "region" : undefined} aria-label={inspect ? t("Scroll to inspect the original image.") : undefined}>
-          <Image unoptimized src={image.src} alt={imageText(image.alt)} width={image.width ?? 543} height={image.height ?? 172} className={styles.image} sizes="(max-width: 720px) 90vw, 900px" />
-        </div>
+        <ProjectImageViewport
+          key={image.src}
+          src={image.src}
+          alt={imageText(image.alt)}
+          width={image.width ?? 543}
+          height={image.height ?? 172}
+          locale={locale}
+          actions={<>
+            <a className="s7-button" href={image.src} target="_blank" rel="noopener noreferrer">{t("Open full image")} ↗</a>
+            {"source" in image && image.source && <a className="s7-button" href={image.source as string} target="_blank" rel="noopener noreferrer">{t("Read the original")} ↗</a>}
+          </>}
+        />
         <figcaption>{imageText(image.caption)}</figcaption>
-        <div className={styles.imageActions}>
-          <button type="button" className="s7-button" aria-pressed={inspect} onClick={() => setInspect(previous => !previous)}>{t(inspect ? "Fit image" : "Inspect at full size")}</button>
-          <a className="s7-button" href={image.src} target="_blank" rel="noopener noreferrer">{t("Open full image")} ↗</a>
-          {"source" in image && image.source && <a className="s7-button" href={image.source as string} target="_blank" rel="noopener noreferrer">{t("Read the original")} ↗</a>}
-        </div>
       </figure>
     </div>}
     {view === "concept" && concept && <div role={images.length ? "tabpanel" : undefined} id={`${id}-concept`} aria-labelledby={images.length ? `${id}-concept-tab` : undefined} className={styles.concept}>

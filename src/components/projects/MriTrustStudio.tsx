@@ -1,6 +1,6 @@
 "use client";
 import { PlotPanHint } from "./PlotPanHint";
-import Image from "next/image";
+import { ProjectImageViewport } from "./ProjectImageViewport";
 import { MriErrorExperiment } from "./SourceExperiments";
 import { MriRecordedComparison } from "./MriRecordedComparison";
 
@@ -1271,9 +1271,12 @@ function RecordedImagesView() {
     <MriRecordedComparison />
     <details className={styles.recordedFigure}><summary>Original full comparison figure</summary>
     <figure>
-      <div className={styles.recordedScroll} role="region" tabIndex={0} aria-label="Recorded MRI reconstruction comparison">
-        <Image unoptimized src="/projects/mri/media/recorded-reconstruction.webp" width={2200} height={948} alt="Saved cardiac MRI comparison: reference, zero-filled and reconstructed images at two acceleration factors, with error maps below." />
-      </div>
+      <ProjectImageViewport
+        src="/projects/mri/media/recorded-reconstruction.webp"
+        width={2200}
+        height={948}
+        alt="Saved cardiac MRI comparison: reference, zero-filled and reconstructed images at two acceleration factors, with error maps below."
+      />
       <figcaption>These are saved images from the IX-Medical-Imaging repository. The PSNR values belong to the pictured examples, not the 236-slice averages in the reconstruction controls. Original figure labels are in English.</figcaption>
     </figure></details>
     <div className={styles.recordedActions}>

@@ -2386,8 +2386,6 @@
 }
 
 .recordedFigure { margin: 0; padding: 8px; border: 1px solid var(--s7-edge); background: var(--s7-chrome); box-shadow: var(--s7-relief-inset); }
-.recordedScroll { overflow-x: auto; background: var(--s7-paper); }
-.recordedScroll:focus-visible { outline: 2px solid var(--s7-selection); outline-offset: 2px; }
-.recordedScroll img { display: block; width: 100%; min-width: 1000px; height: auto; }
+.recordedFigure figure { margin: 8px 0 0; }
 .recordedFigure figcaption { margin-top: 8px; padding: 8px; font-size: var(--s7-small); line-height: 1.5; color: var(--s7-ink); background: var(--s7-paper); }
 .recordedActions { display: flex; gap: 8px; flex-wrap: wrap; }

@@ -1,5 +1,12 @@
 # Continue here
 
+The figure follow-up on `review/portfolio-copy-20261213` fits saved frames to
+the current window and offers full-size inspection. The CFD, MRI and
+microscopy layouts were checked on phones and in resized desktop windows.
+COVERD is identified as a pilot and the molecular-recognition project records
+Samuel’s data contribution and co-authorship.
+[Figure and copy verification](docs/VERIFICATION.md#project-figure-sizing-and-owner-confirmations--13-december-2026)
+
 The 13 December copy review is on the local branch
 `review/portfolio-copy-20261213`, based on `256f3ac`. It covers all 43 projects,
 the public demos and profile graph in four locales. GROWMAT’s adoption is

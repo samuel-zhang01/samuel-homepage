@@ -762,7 +762,7 @@ export function MolecularRecognitionStudio() {
       appName="Molecular recognition lab"
       title="Macrocycle Assignment Workbench"
       status="Synthetic assignment experiment"
-      purpose="In my spectroscopy work at King’s, I analysed the shapes flexible fragrance molecules can adopt by comparing predicted and measured microwave spectra."
+      purpose="I contributed data to our study of flexible fragrance molecules at King’s. The team compared predicted and measured microwave spectra."
       tryThis="Choose E-02 and Run comparison. Then return to E-01 and compare how many lines match this invented spectrum."
       watchFor="A plausible shape needs several matching lines with small frequency differences. One nearby peak is not enough to identify it."
       statusTone="safe"
@@ -779,7 +779,7 @@ export function MolecularRecognitionStudio() {
           <span>Molecular shape → rotational signature</span>
           <h2 id="recognition-studio-title">Compare theoretical predictions with the observed spectrum.</h2>
           <p>
-            I analysed flexible fragrance molecules using microwave spectroscopy at King’s. Explore how I compared possible shapes with an invented spectrum.
+            I contributed data to the molecular-recognition study. Use a synthetic spectrum here to try comparing possible shapes.
           </p>
         </div>
         <div className={styles.heroInstrument} aria-hidden="true">
@@ -1171,9 +1171,9 @@ export function MolecularRecognitionStudio() {
 
             <div className={styles.evidenceGrid}>
               <section className={styles.publicRecord} aria-labelledby="public-record-title">
-                <div className={styles.cardCap}><span>Conference presentation</span><strong>ISMS · 2025</strong></div>
+                <div className={styles.cardCap}><span>Conference abstract</span><strong>ISMS · 2025</strong></div>
                 <h4 id="public-record-title">Macrocyclic musk conformational landscape</h4>
-                <p>In my spectroscopy work at King’s, I compared molecular shapes and their rotational signatures. The presentation describes:</p>
+                <p>I contributed data, and the ISMS programme lists me as a co-author. The conference abstract describes the team’s work.</p>
                 <ul>
                   <li>Muscone ({molecules.muscone.formula}) and Exaltenone ({molecules.exaltenone.formula}) as 15-membered macrocyclic ketones.</li>
                   <li>CP-FTMW spectroscopy across 2–8 GHz, supported by conformational searches and theoretical predictions.</li>

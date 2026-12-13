@@ -1,5 +1,36 @@
 # Verification and maintenance
 
+## Project figure sizing and owner confirmations — 13 December 2026
+
+Project galleries, CFD forecasts and the MRI source comparison share a figure
+viewer. It fits the original proportions inside the window and opens a
+keyboard-scrollable view at original size. On the 320px check, the CFD
+forecast now fits at 242px instead of opening at 700px. The MRI comparison
+shows the whole sheet in 224px. Its full-size view displays the original
+2,200px image. On narrow windows, stacked microscope comparisons give each
+image more space. The first image measured 220px at a 320px viewport, up from
+119px. The interactive spectroscopy chart still pans at its readable width.
+
+Samuel confirmed that COVERD is in pilot, and that he contributed data to the
+molecular-recognition study as a co-author. The portfolio reflects both in
+its four locales. Marsh’s operational use remains private.
+
+The complete prebuild, lint and compiled output check passed. The final build
+passed 27 focused browser journeys across Chromium and WebKit, 18 geometry
+samples across three widths, and two live keyboard window resizes of the
+CFD and MRI figures. The maintained archive-window resize checks passed 56
+journeys across both engines. An earlier WebKit check tried to decode an image
+as its source attached. The final check waits for the current image to load.
+Figure inspection shows the original pixel dimensions and permits local
+keyboard panning. All checks ran on previews.
+
+The 88-file local archive includes the project fact checklist, comparative
+screenshots and failed and final runs. Its members passed a SHA-256 read-back.
+The archive is
+`~/.local/share/samuel-homepage/review-archive/portfolio-figure-sizing-20261213.tar.gz`
+with SHA-256
+`b3685230123183489efa3e8fea2cfecff1f1e44e4085be7d214b57b94726c5c4`.
+
 ## Project copy and translations — 13 December 2026
 
 Three reviewers traced 43 catalogue entries, 29 project experiences, 10 career

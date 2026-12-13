@@ -4,8 +4,8 @@ import { scientificCopy } from "./copy/scientificCopy";
 
 import Image from "next/image";
 import ClassicSelect from "@/components/ClassicSelect";
-import { useEffect, useState, type CSSProperties } from "react";
-import { PlotPanHint } from "./PlotPanHint";
+import { useEffect, useState } from "react";
+import { ProjectImageViewport } from "./ProjectImageViewport";
 import styles from "./ScientificPlayback.module.css";
 import { useProjectLocale } from "./ProjectTranslationBoundary";
 import { useProjectDemoActive } from "./ProjectDemoActivityContext";
@@ -100,7 +100,21 @@ export function CfdFlowPlayer() {
       {failed && <p className={styles.note} role="status">A frame could not load. Reload the project to try again.</p>}
       <div className={styles.explanation}><div><h3>{sequence === "gnn-rollout" ? "Each prediction becomes the next input." : "A wake moves across the mesh."}</h3><p>{sequence === "gnn-rollout" ? "The graph network updates velocity and pressure at mesh nodes, then feeds its predicted field into the next step. The triangular mesh stays fixed as the state evolves." : "These saved simulation snapshots show vertical velocity, horizontal velocity and pressure over the same cylinder domain. Vertical velocity reveals the alternating wake above and below the centre line."}</p></div><p className={styles.note}>Recorded GNN results: 20 autoregressive predictions and 30 simulation frames. The sequences start from different states. Colours rescale per field and frame, so colour alone cannot compare magnitudes across time; playback speed is a display setting.</p></div>
       <details className={styles.sourceDetails}><summary>How to interpret the animation</summary><p>The slider moves through recorded fields on the original triangular mesh. Use the frame comparison to inspect the wake’s position and shape; the model is not being run again in the browser.</p><p>The architecture view explains message passing, and the results view gives the recorded relative L2 with its evaluation conditions. The rollout experiment shows how repeated prediction can amplify error.</p></details>
-    </> : <div className={styles.forecasts}><nav className={styles.modelChoices} aria-label="Forecast model">{forecastModels.map((item, index) => <button key={item.id} aria-pressed={forecast === index} onClick={() => setForecast(index)}>{item.label}</button>)}</nav><figure className={styles.forecastFigure}><PlotPanHint /><div className={styles.forecastViewport} role="region" aria-label={model.label} tabIndex={0}><Image unoptimized src={`/projects/neural-cfd/media/${model.image}`} alt={`${model.label} saved horizontal velocity prediction around a cylinder`} width={model.width} height={model.height} style={{ "--forecast-source-width": `${model.width}px` } as CSSProperties} /></div><figcaption>{model.note}</figcaption></figure><p className={styles.note}>These FNO and U-Net forecasts are recorded still figures. The motion tab plays GNN results. Use the architecture and results tabs to connect each picture with its model and evaluation conditions.</p><div className={styles.modelCards}><article><span>Fourier</span><h3>Fields in frequency space</h3><p>Spectral blocks learn interactions between Fourier modes. A pointwise path and residual connections carry local information between blocks.</p></article><article><span>Graph</span><h3>Messages on a mesh</h3><p>Node states combine with edge geometry. Message aggregation updates each node before the next velocity and pressure prediction.</p></article><article><span>U-Net</span><h3>Detail across scales</h3><p>Downsampling collects wider spatial context. The decoder combines it with earlier feature maps through skip connections.</p></article></div></div>}
+    </> : <div className={styles.forecasts}>
+      <nav className={styles.modelChoices} aria-label="Forecast model">
+        {forecastModels.map((item, index) => <button key={item.id} aria-pressed={forecast === index} onClick={() => setForecast(index)}>{item.label}</button>)}
+      </nav>
+      <figure className={styles.forecastFigure}>
+        <ProjectImageViewport
+          key={model.id}
+          src={`/projects/neural-cfd/media/${model.image}`}
+          alt={t(`${model.label} saved horizontal velocity prediction around a cylinder`, `${model.label}：保存的圆柱绕流水平速度预测图`, `${model.label}：儲存的圓柱繞流水平速度預測圖`)}
+          width={model.width}
+          height={model.height}
+        />
+        <figcaption>{model.note}</figcaption>
+      </figure>
+      <p className={styles.note}>These FNO and U-Net forecasts are recorded still figures. The motion tab plays GNN results. Use the architecture and results tabs to connect each picture with its model and evaluation conditions.</p><div className={styles.modelCards}><article><span>Fourier</span><h3>Fields in frequency space</h3><p>Spectral blocks learn interactions between Fourier modes. A pointwise path and residual connections carry local information between blocks.</p></article><article><span>Graph</span><h3>Messages on a mesh</h3><p>Node states combine with edge geometry. Message aggregation updates each node before the next velocity and pressure prediction.</p></article><article><span>U-Net</span><h3>Detail across scales</h3><p>Downsampling collects wider spatial context. The decoder combines it with earlier feature maps through skip connections.</p></article></div></div>}
   </section></ProjectCopy>;
 }
 

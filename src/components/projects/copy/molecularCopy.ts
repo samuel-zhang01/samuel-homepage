@@ -649,10 +649,7 @@ export const molecularCopy = {
     "分子识别研究流程",
     "分子識別研究流程"
   ],
-  "Conference presentation": [
-    "会议报告",
-    "會議報告"
-  ],
+  "Conference abstract": ["会议摘要", "會議摘要"],
   "ISMS · 2025": [
     "ISMS · 2025 年",
     "ISMS · 2025 年"
@@ -819,9 +816,9 @@ export const molecularCopy = {
     "試調頻率偏移、匹配容差及候選選擇。光譜與幾何結構均為合成資料，用於解釋方法。"
   ]
 ,
-  "I analysed flexible fragrance molecules using microwave spectroscopy at King’s. Explore how I compared possible shapes with an invented spectrum.": ["我在国王学院使用微波光谱分析柔性香料分子。通过虚构光谱，探索我怎样比较可能的分子形状。", "我在國王學院使用微波光譜分析柔性香料分子。透過虛構光譜，探索我如何比較可能的分子形狀。"],
-  "In my spectroscopy work at King’s, I analysed the shapes flexible fragrance molecules can adopt by comparing predicted and measured microwave spectra.": ["在国王学院的光谱研究中，我通过比较预测与实测微波光谱，分析柔性香料分子可以采取的形状。", "在國王學院的光譜研究中，我透過比較預測與實測微波光譜，分析柔性香料分子可以採取的形狀。"],
+  "I contributed data to the molecular-recognition study. Use a synthetic spectrum here to try comparing possible shapes.": ["我为这项分子识别研究提供了数据。你可以用这里的合成光谱，试着比较可能的分子形状。", "我為這項分子辨識研究提供了資料。你可以用這裡的合成光譜，試著比較可能的分子形狀。"],
+  "I contributed data to our study of flexible fragrance molecules at King’s. The team compared predicted and measured microwave spectra.": ["我为国王学院的柔性香料分子研究提供了数据。团队比较了预测与实测微波光谱。", "我為國王學院的柔性香料分子研究提供了資料。團隊比較了預測與實測微波光譜。"],
   "Choose E-02 and Run comparison. Then return to E-01 and compare how many lines match this invented spectrum.": ["选择 E-02 并点击 Run comparison，再返回 E-01，比较它们与虚构光谱匹配的谱线数量。", "選擇 E-02 並點選 Run comparison，再返回 E-01，比較它們與虛構光譜符合的譜線數量。"],
   "A plausible shape needs several matching lines with small frequency differences. One nearby peak is not enough to identify it.": ["可信的分子形状需要多条匹配谱线且频率差较小。仅有一个相近峰不能完成识别。", "可信的分子形狀需要多條符合的譜線且頻率差較小。只有一個相近的峰還無法完成辨識。"],
-  "In my spectroscopy work at King’s, I compared molecular shapes and their rotational signatures. The presentation describes:": ["在国王学院的光谱研究中，我比较了分子形状及其转动光谱特征。演示文稿介绍了：", "在國王學院的光譜研究中，我比較了分子形狀及其轉動光譜特徵。簡報介紹了："]
+  "I contributed data, and the ISMS programme lists me as a co-author. The conference abstract describes the team’s work.": ["我为研究提供了数据，ISMS 会议议程将我列为共同作者。会议摘要介绍了团队的工作。", "我為研究提供了資料，ISMS 會議議程將我列為共同作者。會議摘要介紹了團隊的工作。"],
 } satisfies ProjectCopyTable;

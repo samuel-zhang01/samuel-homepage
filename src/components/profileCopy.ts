@@ -8,7 +8,7 @@ export const profileCopy = {
   "Projects on a related topic": ["相关主题的项目", "相關主題的專案"],
   "Course syllabus · English PDF": ["课程大纲 · 英文 PDF", "課程大綱 · 英文 PDF"],
   "After working with four design partners, I shifted from tools for jobseekers to tools for recruiters. By April 2026, I had tested three voice-interview designs across 20 candidate interviews. Recruiters can use a voice interview when an application leaves a question open.": ["与四个设计合作方一起梳理需求后，我把工具的重心从求职者转向招聘人员。截至 2026 年 4 月，我已通过 20 场候选人面试测试了三种语音面试方案。申请材料有未说明之处时，招聘人员可以用语音面试追问。", "與四個設計合作方一起釐清需求後，我把工具的重心從求職者轉向招募人員。截至 2026 年 4 月，我已透過 20 場應徵者面試測試了三種語音面試方案。申請資料有未說明之處時，招募人員可以用語音面試追問。"],
-  "I built COVERD to help recruiters review job applications. It connects to their applicant tracking system and explains why each candidate made the shortlist. Recruiters make the final decision.": ["我开发了 COVERD，帮助招聘人员审阅求职申请。它接入招聘团队的候选人管理系统，逐一说明入围理由。最终由招聘人员决定。", "我開發了 COVERD，協助招募人員審閱求職申請。它連接招募團隊的應徵者管理系統，逐一說明入圍理由。最終由招募人員決定。"],
+  "I built COVERD to help recruiters review job applications. We’re piloting it with recruiters. It connects to their applicant tracking system and explains why each candidate made the shortlist. Recruiters make the final decision.": ["我创建了 COVERD 来帮助招聘人员审阅求职申请。目前我们正在与招聘人员试点。它接入候选人管理系统，并说明每位候选人的入围理由。最终决定由招聘人员作出。", "我創立了 COVERD，幫助招募人員審閱求職申請。目前我們正與招募人員試行。它串接應徵者追蹤系統，並說明每位候選人的入圍理由。最終決定由招募人員作出。"],
   "My Four Models of Corporate Innovation": ["我的企业创新四模型图", "我的企業創新四模型圖"],
   "Innovation reflection · English diagram": ["创新管理反思 · 英文图表", "創新管理反思 · 英文圖表"],
   "My original diagram compares who owns a new idea with who controls its resources. It accompanies my Imperial innovation-management reflection.": ["我的原始图表比较了新想法的责任归属与资源控制。这是我在帝国理工的创新管理反思的配图。", "我的原始圖表比較了新想法的責任歸屬與資源控制。這是我在帝國理工的創新管理反思的配圖。"],

@@ -80,7 +80,7 @@ export const profileExperiences: ProfileExperience[] = [
     role: "Founder & Product Lead · Part-time",
     company: "COVERD",
     location: "London",
-    copy: "I built COVERD to help recruiters review job applications. It connects to their applicant tracking system and explains why each candidate made the shortlist. Recruiters make the final decision.",
+    copy: "I built COVERD to help recruiters review job applications. We’re piloting it with recruiters. It connects to their applicant tracking system and explains why each candidate made the shortlist. Recruiters make the final decision.",
     detail: "After working with four design partners, I shifted from tools for jobseekers to tools for recruiters. By April 2026, I had tested three voice-interview designs across 20 candidate interviews. Recruiters can use a voice interview when an application leaves a question open.",
     tag: "FOUNDER",
   },
@@ -132,7 +132,7 @@ export const profileExperiences: ProfileExperience[] = [
     role: "Undergraduate Research Fellow",
     company: "King’s College London",
     location: "London",
-    copy: "Built MATLAB, Python and Excel tooling for rotational-spectroscopy analysis; named co-author on the 2025 International Symposium on Molecular Spectroscopy conference record.",
+    copy: "Built MATLAB, Python and Excel tools for rotational spectroscopy and contributed data to the molecular-recognition study. The 2025 International Symposium on Molecular Spectroscopy programme lists me as a co-author.",
     tag: "RESEARCH",
   },
   {

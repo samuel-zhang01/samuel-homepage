@@ -435,7 +435,7 @@ export const projectNarrativeCopy = {
     "负责任的招聘智能",
     "負責任的招募智能"
   ],
-  "COVERD reviews applications from an applicant tracking system and gives recruiters a shortlist with supporting reasons. Recruiters make the final decision.": ["COVERD 审查申请人追踪系统中的申请，并向招聘人员提供附有理由的候选名单。最终决定由招聘人员作出。", "COVERD 審查應徵者追蹤系統中的申請，並向招募人員提供附有理由的候選名單。最終決定由招募人員作出。"],
+  "COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision.": ["COVERD 正在与招聘人员试点。它审阅候选人管理系统中的申请，说明每位候选人的入围理由。最终决定由招聘人员作出。", "COVERD 正與招募人員試行。它審閱應徵者追蹤系統中的申請，說明每位候選人的入圍理由。最終決定由招募人員作出。"],
   "I founded COVERD to help recruiters review applications consistently while retaining the reasons behind each assessment. The product sits over an existing ATS and combines specialist review of skills, experience, domain knowledge, trajectory, communication and culture. Optional automated voice interviews add context, and the system returns a shortlist with supporting reasons for recruiter review.": [
     "我创立 COVERD，帮助招聘人员一致地审阅申请，并保留每项判断的依据。产品连接现有 ATS，综合评估技能、经验、行业知识、职业发展、沟通和文化适配。可选的自动语音面试补充背景信息，系统再提供附有理由的候选名单，供招聘人员审阅。",
     "我創立 COVERD，幫助招募人員一致地審閱申請，並保留每項判斷的依據。產品連接現有 ATS，綜合評估技能、經驗、行業知識、職業發展、溝通和文化適配。可選的自動語音面試補充背景資訊，系統再提供附有理由的候選名單，供招募人員審閱。"
@@ -1633,10 +1633,7 @@ export const projectNarrativeCopy = {
     "谱线指认",
     "譜線指認"
   ],
-  "Co-authored research presented at ISMS 2025": [
-    "共同作者研究发表于 ISMS 2025 会议",
-    "共同作者研究發表於 ISMS 2025 會議"
-  ],
+  "Contributed data and listed as a co-author at ISMS 2025": ["提供研究数据，列为 ISMS 2025 会议共同作者", "提供研究資料，列為 ISMS 2025 會議共同作者"],
   "Conformer search and 2–8 GHz rotational spectroscopy": [
     "构象搜索与 2–8 GHz 转动光谱",
     "構象搜尋與 2–8 GHz 轉動光譜"
@@ -2464,10 +2461,7 @@ export const projectNarrativeCopy = {
     "2022 年 6—7 月",
     "2022 年 6—7 月"
   ],
-  "I built MATLAB, Python and Excel tools for rotational spectroscopy. The related molecular-recognition work names me as a co-author in the 2025 ISMS conference record.": [
-    "我为转动光谱构建 MATLAB、Python 和 Excel 工具。相关分子识别研究在 2025 年 ISMS 会议记录中列我为共同作者。",
-    "我為轉動光譜建置 MATLAB、Python 和 Excel 工具。相關分子識別研究在 2025 年 ISMS 會議記錄中列我為共同作者。"
-  ],
+  "I built MATLAB, Python and Excel tools for rotational spectroscopy. I contributed data to the related molecular-recognition study and am listed as a co-author in the 2025 ISMS programme.": ["我用 MATLAB、Python 和 Excel 开发转动光谱工具，并为相关的分子识别研究提供了数据。2025 年 ISMS 会议议程将我列为共同作者。", "我用 MATLAB、Python 和 Excel 開發轉動光譜工具，並為相關的分子辨識研究提供了資料。2025 年 ISMS 會議議程將我列為共同作者。"],
   "King’s · BSc Chemistry with Biomedicine": [
     "伦敦国王学院 · 化学与生物医学学士",
     "倫敦國王學院 · 化學與生物醫學學士"
@@ -2571,7 +2565,7 @@ export const projectNarrativeCopy = {
   "I used Julia and Clapeyron to calculate fluid properties and phase equilibrium from a molecular model called PC-SAFT. The question is simple: how do the size of molecules and their attraction to each other change a liquid or gas? Here you can change those assumptions and see the pressure curve respond. The example fluids illustrate the equations; the original Julia work also explores mixtures and critical points.": ["我用 Julia 和 Clapeyron，根据 PC-SAFT 分子模型计算流体性质和相平衡。问题很直观：分子的尺寸和彼此的吸引力如何改变液体或气体？在这里可以改变这些假设，观察压力曲线的变化。示例流体用于解释公式；原始 Julia 工作还研究了混合物和临界点。","我用 Julia 和 Clapeyron，根據 PC-SAFT 分子模型計算流體性質和相平衡。問題很直觀：分子的尺寸和彼此的吸引力如何改變液體或氣體？在這裡可以改變這些假設，觀察壓力曲線的變化。範例流體用於解釋公式；原始 Julia 工作還研究了混合物和臨界點。"],
   "Calculate how temperature and solvent interactions change the amount of a solid that dissolves.": ["计算温度和溶剂相互作用如何改变固体的溶解量。","計算溫度和溶劑交互作用如何改變固體的溶解量。"],
   "I built Julia calculations for solid–liquid equilibrium: how much of a solid can dissolve in a solvent at a given temperature. The workflow combines melting properties with liquid interactions, then converts the answer into units a laboratory can use. In this demo, warm an example mixture and watch both the dissolved fraction and mg per gram of solvent change. You can also fit a few example measurements and check whether the model predicts the remaining ones.": ["我用 Julia 计算固液平衡：在指定温度下，固体能在溶剂中溶解多少。流程把熔融性质和液体相互作用结合，再把结果换算成实验室常用单位。在演示中给示例混合物升温，观察溶解比例和每克溶剂中的毫克数如何变化。还可以拟合部分示例测量，检查模型能否预测其余测量。","我用 Julia 計算固液平衡：在指定溫度下，固體能在溶劑中溶解多少。流程把熔融性質和液體交互作用結合，再把結果換算成實驗室常用單位。在示範中給範例混合物升溫，觀察溶解比例和每克溶劑中的毫克數如何變化。還可以擬合部分範例量測，檢查模型能否預測其餘量測。"],
-  "I analysed rotational spectra of Exaltenone and Muscone at King’s College London, comparing predicted molecular shapes with measured lines. I built this browser explanation to show why several matching lines are needed before I can assign a shape to a spectrum.": ["我在伦敦国王学院分析了 Exaltenone 和 Muscone 的转动光谱，将预测的分子构象与测量谱线比较。我制作这个浏览器演示，解释为什么需要匹配多条谱线才能确定分子构象。","我在倫敦國王學院分析了 Exaltenone 和 Muscone 的轉動光譜，將預測的分子構象與量測譜線比較。我製作這個瀏覽器示範，解釋為什麼需要匹配多條譜線才能確定分子構象。"],
+  "I contributed data to the molecular-recognition study at King’s College London and am listed as a co-author. I built this interactive example to show how several matching spectral lines can help identify a molecular shape.": ["我为伦敦国王学院的分子识别研究提供了数据，并列为共同作者。我做了这个交互示例，说明怎样通过匹配多条谱线来判断分子的形状。", "我為倫敦國王學院的分子辨識研究提供了資料，並列為共同作者。我做了這個互動範例，說明如何比對多條譜線來判斷分子的形狀。"],
   "I run a containerised home lab for my applications, databases, automation and backups. I built it to keep services under my control and to understand what happens when one dependency fails. This demo shows a small example of that setup: stop its database, follow the services that lose their connection, then explore how backup size and retention affect storage. The example explains the design without exposing my live machines or configuration.": ["我运行一个容器化家庭实验室，管理自己的应用、数据库、自动化和备份。我搭建它是为了自主控制服务，并理解某个依赖故障后会发生什么。演示展示了一小部分示例架构：停止数据库，查看哪些服务失去连接，再探索备份大小和保留时间如何影响存储需求。示例能解释设计，同时不暴露我的真实设备或配置。","我執行一個容器化家庭實驗室，管理自己的應用程式、資料庫、自動化和備份。我搭建它是為了自主控制服務，並理解某個相依項目故障後會發生什麼。示範展示了一小部分範例架構：停止資料庫，查看哪些服務失去連線，再探索備份大小和保留時間如何影響儲存需求。範例能解釋設計，同時不暴露我的真實設備或設定。"],
   "I built my home lab to host applications and automate recurring work. This small browser model lets you follow a request from scheduler to API to database and see why a failure in one service affects another.": ["我搭建家庭实验室来托管应用并自动完成重复任务。这个小型浏览器模型可以追踪请求从调度器经过 API 到数据库的过程，理解一个服务的故障为什么会影响另一个。","我搭建家庭實驗室來託管應用程式並自動完成重複任務。這個小型瀏覽器模型可以追蹤請求從排程器經過 API 到資料庫的過程，理解一個服務的故障為什麼會影響另一個。"],
   "I trained three neural networks to predict how fluid moves around a cylinder, then compared their flow predictions.": ["我训练了三种神经网络，预测流体如何绕过圆柱，并比较它们的流场预测。","我訓練了三種神經網路，預測流體如何繞過圓柱，並比較它們的流場預測。"],
@@ -2617,7 +2611,7 @@ export const projectNarrativeCopy = {
   "I built a model that fills in a heart MRI when only part of its measurements are available. I kept the reconstruction tied to the measurements actually taken, then tested image quality, uncertainty and how well the heart could still be outlined. The saved images in the demo show what that looked like.": ["我构建了一个模型，在只获得部分测量数据时补全心脏 MRI。我让重建结果遵循实际采集的测量，再测试图像质量、不确定性，以及心脏轮廓是否仍能准确识别。演示中的已保存图像展示了这些结果。","我建立了一個模型，在只取得部分量測資料時補全心臟 MRI。我讓重建結果遵循實際採集的量測，再測試影像品質、不確定性，以及心臟輪廓是否仍能準確辨識。示範中的已儲存影像展示了這些結果。"],
   "Play the saved wake and compare its first and final frames. Then step through the separate error-growth exercise to see why repeatedly feeding back a prediction can amplify mistakes.": ["播放保存的尾流，比较第一帧与最后一帧。再逐步运行独立的误差增长练习，看看反复反馈预测为何会放大错误。", "播放儲存的尾流，比較第一幀與最後一幀。再逐步執行獨立的誤差成長練習，看看反覆回饋預測為何會放大錯誤。"],
   "I used Julia to study how molecular size and attraction change a fluid’s pressure. This browser exposes that part of the model with two example fluids: change their interaction and watch the pressure respond.": ["我用 Julia 研究分子大小和吸引力如何改变流体压力。浏览器用两种示例流体展示模型的这一部分：改变它们的相互作用，观察压力如何响应。","我用 Julia 研究分子大小和吸引力如何改變流體壓力。瀏覽器用兩種範例流體展示模型的這一部分：改變它們的交互作用，觀察壓力如何回應。"],
-  "I analysed molecular shapes by combining conformational searches, theoretical spectra and 2–8 GHz microwave measurements. The study considered more than 20 Exaltenone and more than 30 Muscone conformations. In this browser I use example spectra and structures to explain how matching spectral lines helps distinguish candidate shapes.": ["我结合构象搜索、理论光谱和 2–8 GHz 微波测量来分析分子形状。研究考察了超过 20 种 Exaltenone 构象和超过 30 种 Muscone 构象。在浏览器中，我用示例光谱和结构解释如何通过匹配谱线区分候选形状。","我結合構象搜尋、理論光譜和 2–8 GHz 微波量測來分析分子形狀。研究考察了超過 20 種 Exaltenone 構象和超過 30 種 Muscone 構象。在瀏覽器中，我用範例光譜和結構解釋如何透過匹配譜線區分候選形狀。"],
+  "I contributed data to the molecular-recognition study and am listed as a co-author. The team combined conformer searches, theoretical spectra and 2–8 GHz microwave measurements. It considered more than 20 Exaltenone and more than 30 Muscone conformations. Use the example spectra here to see how matching spectral lines helps distinguish candidate structures.": ["我为这项分子识别研究提供了数据，并列为共同作者。团队结合构象搜索、理论光谱和 2–8 GHz 微波测量，研究了 20 多种 Exaltenone 构象和 30 多种 Muscone 构象。你可以用这里的示例光谱，看看如何通过匹配谱线区分候选结构。", "我為這項分子辨識研究提供了資料，並列為共同作者。團隊結合構形搜尋、理論光譜和 2–8 GHz 微波量測，研究了 20 多種 Exaltenone 構形和 30 多種 Muscone 構形。你可以用這裡的範例光譜，看看如何透過比對譜線區分候選結構。"],
   "My MATLAB app for inspecting spectral peaks and making clear figures from laboratory measurements.": ["我用 MATLAB 开发的应用，用于查看光谱峰并将实验室测量绘制成清晰的图表。","我用 MATLAB 開發的應用，用於檢視光譜峰並將實驗室量測繪製成清楚的圖表。"],
   "I build local apps, learning tools and infrastructure for tasks I want to make easier in my own work.": ["我开发本地应用、学习工具和基础设施，让自己工作中的任务更容易完成。","我開發本機應用、學習工具和基礎設施，讓自己工作中的任務更容易完成。"],
   "I wrote a 26-week reinforcement-learning course with detailed HTML lessons, visual experiments and runnable Jupyter notebooks. The teaching portal is the starting point; GitHub provides the exercises, Python projects and tests. The course materials are in English. The course also connects policy evaluation to causal questions across biological environments. My recorded small-model fine-tuning experiment answered 19 of 32 held-out synthetic prompts correctly, compared with 0 before training; that measures exact answers on this exercise.": ["我编写了 26 周的强化学习课程，包含详细的 HTML 讲解、可视化实验和可运行的 Jupyter 笔记本。课程门户是学习入口，GitHub 提供练习、Python 项目和测试。课程材料使用英语。课程还把策略评估与跨生物环境的因果问题联系起来。已记录的小模型微调实验在 32 道未参与训练的合成题目中答对 19 道，训练前为 0 道；这衡量的是本练习中的精确答案。", "我編寫了 26 週的強化學習課程，包含詳細的 HTML 講解、視覺化實驗和可執行的 Jupyter 筆記本。課程入口網站是學習起點，GitHub 提供練習、Python 專案和測試。課程教材使用英語。課程還把策略評估與跨生物環境的因果問題連繫起來。已記錄的小模型微調實驗在 32 道未參與訓練的合成題目中答對 19 道，訓練前為 0 道；這衡量的是本練習中的精確答案。"],
