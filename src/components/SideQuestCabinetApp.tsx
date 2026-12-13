@@ -171,7 +171,7 @@ function RulesPanel({ locale }: { locale: Locale }) {
       <div className={styles.scoreControls}>
         <div className={styles.cardLabel}><span>OFFICIAL WORKED EXAMPLE</span><strong>NOT SIDEQUEST&apos;S SCORE</strong></div>
         <label htmlFor="build-score"><span><strong>BUILD score</strong><b>{buildScore} / 35</b></span><input id="build-score" type="range" min="0" max="35" step="1" value={buildScore} onChange={(event) => setBuildScore(Number(event.target.value))} /></label>
-        <label htmlFor="team-km"><span><strong>Verified team distance</strong><b>{teamDistance} km</b></span><input id="team-km" type="range" min="0" max="80" step="1" value={teamDistance} onChange={(event) => setTeamDistance(Number(event.target.value))} /></label>
+        <label htmlFor="team-km"><span><strong>Example team distance</strong><b>{teamDistance} km</b></span><input id="team-km" type="range" min="0" max="80" step="1" value={teamDistance} onChange={(event) => setTeamDistance(Number(event.target.value))} /></label>
         <div className={styles.scoreFormula} aria-live="polite"><span><small>BUILD</small><strong>{buildScore}</strong></span><b><MathEquation tex="+" display={false} /></b><span><small><MathEquation tex={String.raw`\frac{${teamDistance}\,\mathrm{km}}{2}`} display={false} /></small><strong>{(teamDistance / 2).toFixed(1)}</strong></span><b><MathEquation tex="=" display={false} /></b><span className={styles.totalScore}><small>FINAL</small><strong>{finalScore.toFixed(1)}</strong></span></div>
         <p>The event pack illustrates the formula with BUILD 30 + 50 km ÷ 2 = 55. SideQuest&apos;s exact judge score is not documented. If the reported 44 km matched the verified score distance, it would have contributed 22 points.</p>
       </div>
@@ -406,7 +406,7 @@ function BuildPanel({ locale, active }: { locale: Locale; active: boolean }) {
         <section><span>At the hackathon</span><p>The hackathon guest flow was not production authentication, pledge commitments did not charge money, and the live relay was designed for limited event concurrency.</p></section>
       </div>
     </section>
-    <div className={styles.buildLinks}><a className="s7-button" href="https://genesis.hiddenlayers.co.uk" target="_blank" rel="noreferrer">Original event deployment ↗</a><a className="s7-button" href="https://github.com/samuel-zhang01/sidequest" target="_blank" rel="noreferrer">SideQuest source ↗</a></div>
+    <div className={styles.buildLinks}><a className="s7-button" href="https://github.com/samuel-zhang01/sidequest/tree/9e2105d187bf2f6c7d9e8f8ee381ccb70434e3d2" target="_blank" rel="noreferrer">Hackathon build ↗</a><a className="s7-button" href="https://github.com/samuel-zhang01/sidequest" target="_blank" rel="noreferrer">SideQuest source ↗</a></div>
   </>)}</>;
 }
 

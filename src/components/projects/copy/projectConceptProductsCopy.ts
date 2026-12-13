@@ -1,6 +1,25 @@
 import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 export const projectConceptProductsCopy = {
+  "Public data → exposure risk → isolation estimate": ["公开数据 → 暴露风险 → 隔离人数估算", "公開資料 → 暴露風險 → 隔離人數估算"],
+  "Estimate exposure risk": ["评估暴露风险", "評估暴露風險"],
+  "Estimate staff isolation needs": ["估计需要隔离的人员人数", "估計需要隔離的人員人數"],
+  "Safer office planning": ["规划更安全的办公环境", "規劃更安全的辦公環境"],
+  "Personnel planning illustration": ["人员安排示意", "人員安排示意"],
+  "Container GPU check and GROMACS preprocessing": ["容器 GPU 检查与 GROMACS 预处理", "容器 GPU 檢查與 GROMACS 前處理"],
+  "NVIDIA sample checks GPU access": ["用 NVIDIA 示例检查 GPU 访问", "用 NVIDIA 範例檢查 GPU 存取"],
+  "A containerised NVIDIA sample checks GPU access.": ["NVIDIA 的容器示例用于检查 GPU 访问。", "NVIDIA 的容器範例用來檢查 GPU 存取。"],
+  "A successful scheduled dump creates a recovery point for the database.": ["计划任务成功导出数据库后，才会生成恢复点。", "排程工作成功匯出資料庫後，才會產生復原點。"],
+  "From public data to staff isolation planning": ["从公开数据到人员隔离规划", "從公開資料到人員隔離規劃"],
+  "Public data": ["公开数据", "公開資料"],
+  "The tool drew on public epidemiological data.": ["工具以公开的流行病学数据为基础。", "工具以公開的流行病學資料為基礎。"],
+  "Exposure risk": ["暴露风险", "暴露風險"],
+  "The Personnel Department used the tool to assess exposure risk.": ["人事部门用工具评估暴露风险。", "人事部門用工具評估暴露風險。"],
+  "Isolation estimate": ["隔离人数估算", "隔離人數估算"],
+  "The tool helped estimate how many staff might need to isolate.": ["工具帮助估计可能需要隔离的工作人员人数。", "工具協助估計可能需要隔離的工作人員人數。"],
+  "Office planning": ["办公安排", "辦公安排"],
+  "The team used these estimates to plan for a safer office.": ["团队用这些估算结果来安排更安全的办公环境。", "團隊用這些估算結果來安排更安全的辦公環境。"],
+  "An illustration of how the tool helped with personnel planning.": ["这张示意图说明工具如何协助人员安排。", "這張示意圖說明工具如何協助人員安排。"],
   "Understand a pattern, use it, recall it": ["理解句型，运用，再回忆", "理解句型，運用，再回想"],
   "Read a worked example, then identify the subject and the auxiliary verb.": ["先读例题，再找出主语和助动词。", "先讀例題，再找出主詞和助動詞。"],
   "Check": ["检查", "檢查"],
@@ -548,10 +567,7 @@ export const projectConceptProductsCopy = {
     "视图把每日工作量与产生工作量的具体工作联系起来。",
     "視圖把每日工作量與產生工作量的具體工作連結起來。"
   ],
-  "Fictional jobs; the real seven-component platform refreshes every two hours.": [
-    "虚构工作；真实七组件平台每两小时刷新一次。",
-    "虛構工作；真實七元件平台每兩小時更新一次。"
-  ],
+  "These jobs are fictional. The GROWMAT showcase describes a two-hour refresh schedule.": ["这些是虚构的任务。GROWMAT 的公开展示资料记载了每两小时更新一次的安排。", "這些是虛構的工作。GROWMAT 的公開展示資料記載了每兩小時更新一次的排程。"],
   "Understand a balance change before calling it spending": [
     "先理解余额变化，再判断是否是支出",
     "先理解餘額變化，再判斷是否是支出"

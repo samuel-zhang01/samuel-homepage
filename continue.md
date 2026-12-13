@@ -1,5 +1,14 @@
 # Continue here
 
+The expanded 13 December project audit is on `review/portfolio-copy-20261213`.
+It follows all 43 projects from their overview and graph to the actual demo
+or linked project. Samuel confirmed that YASA is standalone, that SCDF
+Personnel used the COVID tool for staff exposure and isolation planning,
+and that he led the Safe Learning to Defer architecture. The research copy
+describes end-to-end work and specific experimental choices. The branch is
+ready for review. The public release record remains below.
+[Expanded audit scope](docs/VERIFICATION.md#expanded-project-audit--13-december-2026)
+
 The figure follow-up on `review/portfolio-copy-20261213` fits saved frames to
 the current window and offers full-size inspection. The CFD, MRI and
 microscopy layouts were checked on phones and in resized desktop windows.

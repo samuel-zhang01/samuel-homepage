@@ -76,7 +76,8 @@ export const knowledgeMethods: Method[] = [
   { id: "local-first", label: "Local data & persistence", topic: "products", description: "Keep a useful record across interactions, reconcile overlapping inputs and make the resulting state inspectable." },
   { id: "scheduling", label: "Scheduling & allocation", topic: "products", description: "Allocate people, time or capacity under explicit constraints, then examine conflicts and overrides." },
   { id: "learning-tools", label: "Learning tools", topic: "products", description: "Turn a curriculum or technical idea into something a learner can practise, inspect and revisit." },
-  { id: "recovery", label: "Infrastructure & recovery", topic: "infrastructure", description: "Trace service dependencies, accelerator environments, backups and recovery steps through concrete failure cases." },
+  { id: "accelerator-setup", label: "GPU & accelerator setup", topic: "infrastructure", description: "Set up drivers, containers and scientific packages, then check whether the software can see the expected device." },
+  { id: "recovery", label: "Infrastructure & recovery", topic: "infrastructure", description: "Trace service dependencies and examine how failures affect backups, storage and recovery." },
   { id: "innovation", label: "Innovation & venture design", topic: "human-systems", description: "For a new product, who would use it, who controls the budget and what would it take to introduce it?" },
   { id: "governance", label: "Ethics & governance", topic: "human-systems", description: "Examine affected people, responsibilities, uncertainty and oversight when a technical system is introduced." },
 ];
@@ -116,12 +117,12 @@ export const projectConcepts: Record<string, string[]> = {
   "drug-solubility": ["chemistry", "thermodynamics"],
   "molecular-recognition": ["chemistry", "spectroscopy"],
   "cprot-spectroscopy-plotter": ["chemistry", "spectroscopy", "products"],
-  "deep-learning-environment-resolver": ["infrastructure", "recovery"],
-  "gromacs-hpc": ["infrastructure", "recovery"],
+  "deep-learning-environment-resolver": ["infrastructure", "accelerator-setup"],
+  "gromacs-hpc": ["infrastructure", "accelerator-setup"],
   "home-automation-stack": ["infrastructure", "recovery", "local-first"],
   "stock-market-engine": ["data-science", "evaluation"],
-  "covid-decision-support": ["decisions", "human-systems", "human-review"],
-  "coding-series": ["chemistry", "quantum", "regularisation"],
+  "covid-decision-support": ["decisions", "human-systems"],
+  "coding-series": ["chemistry", "quantum"],
 };
 
 const areaFallback: Record<ProjectArea, string> = { Products: "products", "Applied AI": "decisions", "Machine Learning": "data-science", Research: "scientific-ml", Systems: "infrastructure", Education: "products" };

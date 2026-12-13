@@ -210,8 +210,8 @@ function renderScene(slug: string, step: number, locale: Locale): ReactNode {
   </>;
 
   if (slug === "gromacs-hpc") return <>
-    {heading("Environment layers / preparation output")}
-    <ol className={styles.layers}>{["Windows workstation","WSL 2 Linux","GPU-capable container","Prepared molecular topology"].map((label,index)=><li key={label} data-active={index<=step+1}><span>{String(index+1).padStart(2,"0")}</span><b>{t(label)}</b></li>)}</ol>
+    {heading("Container GPU check and GROMACS preprocessing")}
+    <ol className={styles.layers}>{["Windows workstation","WSL 2 Linux","NVIDIA sample checks GPU access","Prepared molecular topology"].map((label,index)=><li key={label} data-active={index<=step+1}><span>{String(index+1).padStart(2,"0")}</span><b>{t(label)}</b></li>)}</ol>
     {paper(<code>gmx pdb2gmx</code>)}{status(step===3 ? "Topology prepared; dynamics not run" : "Preparation route")}
   </>;
 
@@ -231,9 +231,9 @@ function renderScene(slug: string, step: number, locale: Locale): ReactNode {
   }
 
   if (slug === "covid-decision-support") return <>
-    {heading("Public information → planning context")}
-    <ol className={styles.brief}>{["Public epidemiological information","Changes and planning questions","A concise planning brief","Human operational review"].map((label,index)=><li key={label} data-active={index<=step}><span>{index+1}</span><strong>{t(label)}</strong>{index<step ? <b>✓</b> : null}</li>)}</ol>
-    {status("Public contribution only")}
+    {heading("Public data → exposure risk → isolation estimate")}
+    <ol className={styles.brief}>{["Public epidemiological information","Estimate exposure risk","Estimate staff isolation needs","Safer office planning"].map((label,index)=><li key={label} data-active={index<=step}><span>{index+1}</span><strong>{t(label)}</strong>{index<step ? <b>✓</b> : null}</li>)}</ol>
+    {status("Personnel planning illustration")}
   </>;
 
   if (slug === "coding-series") return <>

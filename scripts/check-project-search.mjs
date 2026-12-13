@@ -66,7 +66,9 @@ check("Deep demo copy covers inactive views and alternative control states", () 
 check("Editorial case briefs are searchable", () => {
   assert.ok(records.find(({ project }) => project.slug === "ocean-depths-finance").provenance.some((path) => path.endsWith("/FinanceImportExperiment.tsx")));
   assert.ok(document("en-GB", "growmat").includes("Pfizer"));
-  assert.ok(document("en-GB", "sequential-decisions-lab").includes("twelve paired synthetic runs"));
+  const bandits = document("en-GB", "sequential-decisions-lab");
+  assert.ok(bandits.includes("twelve paired comparisons"));
+  assert.ok(bandits.includes("binary rewards"));
 });
 check("Chinese and English aliases coexist without adding unrelated dictionaries", () => {
   assert.ok(document("zh-CN", "desk-note-pad").includes("插入日期"));

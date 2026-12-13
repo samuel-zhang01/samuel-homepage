@@ -559,7 +559,7 @@ export function InsuranceMatchingDemo() {
   const heldCount = displayedCandidates.length - rankedCount;
   const topWhatIfCandidate = ranked.find((candidate) => candidate.rank === 1);
   const resultStatus = workbenchMode === "evidence"
-    ? `${rankedCount} markets ready to review; ${heldCount} gated. Broker order preserved.`
+    ? `${rankedCount} insurers ready for review. ${heldCount} on hold. Original panel order kept.`
     : `${rankedCount} markets ranked; ${heldCount} gated. Top what-if result: ${topWhatIfCandidate?.name ?? "none"}.`;
 
   const activePreset = WEIGHT_PRESETS.find((preset) =>
@@ -592,7 +592,7 @@ export function InsuranceMatchingDemo() {
     <ProjectCopy copy={insuranceMatchingDemoCopy}><DemoWindow
       appName="Lead Match Workbench"
       title="Compare insurers for a lead role"
-      status={workbenchMode === "evidence" ? "Current design · broker order" : "Retired composite · what-if"}
+      status={workbenchMode === "evidence" ? "Separate checks · original panel order" : "Retired composite · what-if"}
       purpose="I built a comparison workflow for brokers choosing an insurer to lead an insurance placement. It puts trading history, past lead roles and policy wording side by side."
       tryThis="Inspect Market 06 and complete its example checks. Watch the missing fields fill in while the authority gate remains active; then pin it for broker review."
       watchFor="Missing information stays visible rather than becoming a low score. The broker can compare suitable candidates before making the final choice."
@@ -619,13 +619,13 @@ export function InsuranceMatchingDemo() {
         <summary>Compare matching approaches</summary>
       <section className={styles.modeChooser} aria-labelledby="workbench-mode-title">
         <div>
-          <span>Historical comparison</span>
+          <span>Two ways to compare</span>
           <strong id="workbench-mode-title">Choose what the workbench demonstrates</strong>
-          <p>The current design keeps Trading, historical lead share and Wording separate. The weighted composite remains only as a sensitivity experiment; its visible weights show why premature aggregation is risky.</p>
+          <p>In Broker comparison, the three checks sit side by side in the starting panel order. In Composite sandbox, try changing the weights and see which insurers move up or down.</p>
         </div>
         <div className={styles.modeButtons}>
           <button type="button" className={workbenchMode === "evidence" ? styles.modeActive : ""} aria-pressed={workbenchMode === "evidence"} onClick={() => setWorkbenchMode("evidence")}>
-            <span>CURRENT</span><strong>Broker comparison</strong><small>Preserve broker order</small>
+            <span>SEPARATE CHECKS</span><strong>Broker comparison</strong><small>Keep the starting order</small>
           </button>
           <button type="button" className={workbenchMode === "retired-composite" ? styles.modeRetiredActive : ""} aria-pressed={workbenchMode === "retired-composite"} onClick={() => setWorkbenchMode("retired-composite")}>
             <span>⚠ RETIRED</span><strong>Composite sandbox</strong><small>Explore sensitivity only</small>
@@ -752,7 +752,7 @@ export function InsuranceMatchingDemo() {
               <span>03</span>
               <div>
                 <p>{workbenchMode === "evidence" ? "Broker-controlled panel" : "Retired recommendation set"}</p>
-                <h3 id="ranking-title">{workbenchMode === "evidence" ? "Three checks · broker order" : "What-if ranked candidate panel"}</h3>
+                <h3 id="ranking-title">{workbenchMode === "evidence" ? "Three checks · original panel order" : "What-if ranked candidate panel"}</h3>
               </div>
             </div>
             <div className={styles.rankSummary}>
@@ -972,8 +972,7 @@ export function InsuranceMatchingDemo() {
           })}
         </div>
         <p className={styles.compareCaption}>
-          Same weights and guardrails; only the synthetic risk context changes. Rank movement exposes whether a
-          market is generally strong or specifically aligned to the opportunity.
+          Both columns use the same weights and checks for readiness. The comparison column uses its starting records. The current column includes any example checks you completed.
         </p>
       </section>}
 
@@ -991,15 +990,15 @@ export function InsuranceMatchingDemo() {
               <li>The lead-share estimate takes account of which records are available and how recent they are.</li>
               <li>Wording remains visible inside Quality; it is not counted again as a fourth vote.</li>
               <li>Cold-start fallbacks, market identity checks, null handling and broker review boundaries.</li>
-              <li>The current audited implementation retires the cross-pillar composite until a shared objective is validated.</li>
+              <li>I kept the three checks separate in the thesis comparison. The browser lets you explore what happens when they are combined.</li>
             </ul>
           </section>
           <section>
             <h4 className={styles.illustrativeLabel}>Illustrative in this public demo</h4>
             <ul>
-              <li>Every risk, market identity, explanation, signal value and confidence level.</li>
+              <li>The risks, insurers and input scores are fictional. The confidence badge combines the example’s reliability setting with the share of weights covered by the available checks.</li>
               <li>The retired-sandbox adjustable weights, panel min–max transform and displayed composite equation.</li>
-              <li>Every rank re-ordering and Top-3 outcome; these are sensitivity probes, not the current application&apos;s policy.</li>
+              <li>The order of insurers in the sandbox changes with the weights and checks you choose. The ranking describes this example.</li>
               <li>The authority check, minimum number of checks, review notes and rankings all use fictional examples.</li>
 
             </ul>

@@ -24,7 +24,7 @@ export const projectNarrativeCopy = {
   "CV Studio": ["CV Studio · 简历工作台", "CV Studio · 履歷工作台"],
   "FROM JOB DESCRIPTION TO APPLICATION": ["从岗位描述到求职申请", "從職位描述到求職申請"],
   "Analyse a CV against a role, prepare application PDFs and track the next step in a private visitor workspace.": ["在独立访客工作区中对照岗位分析简历、生成申请 PDF，并跟进下一步。", "在獨立訪客工作區中對照職位分析履歷、產生申請 PDF，並追蹤下一步。"],
-  "I integrated browser-local keyword analysis with Jacques-Oeuf’s document generation and application tracking in one React and FastAPI workspace. Visitors can import TXT, Markdown, PDF or DOCX, review keyword coverage, carry the same draft into eight CV styles and track applications through dated stages. Public CVs format the visitor’s own text. Reviewed keywords need no AI call; optional AI extraction and cover letters use the visitor’s own Anthropic key for that request. Separate browser-bound workspaces keep profiles, PDFs and tracker records apart.": ["我将浏览器本地关键词分析与 Jacques-Oeuf 的文档生成及申请跟踪整合到一个 React 和 FastAPI 工作区。访客可以导入 TXT、Markdown、PDF 或 DOCX，检查关键词覆盖情况，把同一份草稿带入八种简历样式，并按日期记录申请阶段。公开网站使用访客自己的文字排版简历。已审阅的关键词无需调用 AI；可选的 AI 提取与求职信生成功能，仅在当次请求中使用访客自己的 Anthropic 密钥。各浏览器独立的工作区将个人资料、PDF 和申请记录分开保存。", "我將瀏覽器本機關鍵詞分析與 Jacques-Oeuf 的文檔產生及申請追蹤整合到一個 React 和 FastAPI 工作區。訪客可以匯入 TXT、Markdown、PDF 或 DOCX，檢查關鍵詞涵蓋情況，將同一份草稿帶入八種履歷樣式，並按日期記錄申請階段。公開網站使用訪客自己的文字排版履歷。已審閱的關鍵詞無需呼叫 AI；可選的 AI 擷取與求職信產生功能，僅在當次請求中使用訪客自己的 Anthropic 金鑰。各瀏覽器獨立的工作區將個人資料、PDF 和申請紀錄分開儲存。"],
+  "I combined a browser-based CV keyword check with Jacques-Oeuf’s document builder and application tracker. You can import TXT, Markdown, PDF or DOCX, review keywords, carry your draft into one of eight CV styles and track applications by date. Keyword review runs in your browser. The document builder and tracker use a separate server workspace for each browser, and optional AI features send requests using your own Anthropic key.": ["我把浏览器里的简历关键词检查与 Jacques-Oeuf 的文档生成和求职进度管理结合起来。你可以导入 TXT、Markdown、PDF 或 DOCX，查看关键词，选用八种简历样式之一处理草稿，并按日期记录求职进度。关键词检查在浏览器里运行。文档生成和进度管理会在服务器上为每个浏览器使用独立的工作区。可选的 AI 功能使用你自己的 Anthropic 密钥发送请求。", "我把瀏覽器裡的履歷關鍵字檢查與 Jacques-Oeuf 的文件產生和求職進度管理結合起來。你可以匯入 TXT、Markdown、PDF 或 DOCX，查看關鍵字，選用八種履歷樣式之一處理草稿，並依日期記錄求職進度。關鍵字檢查在瀏覽器裡執行。文件產生和進度管理會在伺服器上為每個瀏覽器使用獨立的工作區。選用的 AI 功能使用你自己的 Anthropic 金鑰傳送請求。"],
   "Local analysis with TXT, Markdown, PDF and DOCX imports": ["支持 TXT、Markdown、PDF 和 DOCX 导入的本地分析", "支援 TXT、Markdown、PDF 和 DOCX 匯入的本機分析"],
   "Reviewed keywords carried into eight CV styles": ["将已审阅关键词带入八种简历样式", "將已審閱關鍵詞帶入八種履歷樣式"],
   "Application dates, notes, timelines and CSV export": ["申请日期、备注、时间线与 CSV 导出", "申請日期、備註、時間軸與 CSV 匯出"],
@@ -41,7 +41,7 @@ export const projectNarrativeCopy = {
   "Companion notes for 1,752 pages and slides": ["1,752 页教材和幻灯片的配套笔记", "1,752 頁教材與投影片的配套筆記"],
   "3,109 vocabulary entries across 78 word banks": ["78 个词库，共 3,109 个词条", "78 個詞庫，共 3,109 個詞條"],
   "At mid-A1, a grammar slide often needs a simpler explanation, a worked example and several chances to use the pattern. Learners also need a realistic route through their materials when daily study time changes.": ["在 A1 中段，语法幻灯片往往需要配上更简单的解释、例题，以及多次运用句型的机会。每天能投入的时间变化时，学习者也需要切实可行的教材学习路线。", "在 A1 中段，文法投影片往往需要配上更簡單的解釋、例題，以及多次運用句型的機會。每天能投入的時間改變時，學習者也需要切實可行的教材學習路線。"],
-  "I built source-linked grammar lessons with six exercise formats, three paced study programmes and a personal word bank. The practice engine keeps first answers, hints and later corrections distinct, saves unfinished work, and schedules recall. Page companions connect original tasks to the class materials. Stable lesson IDs and validated backups carry existing progress into the expanded course.": ["我构建了对应资料的语法课程，包含六种练习形式、三条不同节奏的学习路线和个人词库。练习引擎区分首次作答、提示和后续订正，保存未完成内容并安排回忆练习。页面学习卡把原创任务连接到课堂资料。固定的课程编号和经过校验的备份，让已有进度延续到扩展后的课程。", "我建置了對應資料的文法課程，包含六種練習形式、三條不同步調的學習路線和個人詞庫。練習引擎區分首次作答、提示和後續訂正，儲存未完成內容並安排回想練習。頁面學習卡把原創任務連到課堂資料。固定的課程編號和經過驗證的備份，讓既有進度延續到擴展後的課程。"],
+  "I built grammar lessons tied to my class materials, seven study routes and a personal word bank. The portal saves unfinished exercises, keeps your first answer alongside any prompted corrections, and schedules review. Older saved progress still works in the expanded course.": ["我做了与课堂教材对应的语法课、七条学习路线和个人词库。网站会保存做了一半的练习，保留首次作答和提示后修改的答案，并安排复习。扩充课程后，原来保存的学习进度仍可使用。", "我做了與課堂教材對應的文法課、七條學習路線和個人單字庫。網站會儲存尚未完成的練習，保留第一次作答和提示後的訂正，並安排複習。擴充課程後，先前儲存的學習進度仍可使用。"],
   "reviewed page or slide → bilingual explanation and original practice → first-attempt or supported answer → personal use and delayed recall": ["已审阅的教材页或幻灯片 → 双语解释与原创练习 → 首次或提示辅助作答 → 个人运用与延后回忆", "已審閱的教材頁或投影片 → 雙語解釋與原創練習 → 首次或提示輔助作答 → 個人運用與延後回想"],
   "Open Today for a short Italian lesson, or try Word Quest under Practice. Type a word from its English clue, check your first answer and see when it comes up for review.": [
     "打开 Today 上一节意大利语短课，或在 Practice 中尝试 Word Quest。根据英语提示输入单词，查看第一次作答和下次复习日期。",
@@ -87,7 +87,7 @@ export const projectNarrativeCopy = {
   "Build puzzle-style rules: match → convert → rename": ["积木式规则：匹配 → 转换 → 重命名", "積木式規則：匹配 → 轉換 → 重新命名"],
   "Watch folders for new arrivals; keep originals and avoid overwrites": ["监控新文件；保留原始文件并避免覆盖", "監看新檔案；保留原始檔案並避免覆寫"],
   "Rules and Finder actions use example files. The image tab really converts PNG, JPEG and WebP in your browser; your image stays on this device. Install the Mac app for other formats and folder automation.": ["规则与 Finder 操作用示例文件。图片标签可在浏览器中真正转换 PNG、JPEG 和 WebP；图片始终保留在此设备。其他格式和文件夹自动处理需要安装 Mac 应用。", "規則與 Finder 操作使用範例檔案。圖片分頁可在瀏覽器中實際轉換 PNG、JPEG 與 WebP；圖片始終留在此裝置。其他格式與資料夾自動處理需安裝 Mac 應用程式。"],
-  "I built VideoMate to recover readable video and organise a checked collection. It can repair a broken container without re-encoding, preserve recoverable frames in FFV1/PCM, or make a portable MP4. For migrations I can copy supporting files, exclude unwanted ones and send uncertain videos to review. A new copy joins the collection only after it passes verification; the original stays untouched.": ["我制作 VideoMate，用于恢复可读取的视频并整理经过检查的集合。它可以不重新编码就修复损坏的容器，以 FFV1/PCM 保留可恢复画面，或生成通用 MP4。迁移时，我可以复制配套文件、排除不需要的文件，并将不确定的视频交由复核。新副本通过验证后才加入集合；原始文件保持不变。", "我製作 VideoMate，用於復原可讀取的影片並整理經過檢查的集合。它可以不重新編碼就修復損壞的容器，以 FFV1/PCM 保留可復原畫面，或製作通用 MP4。遷移時，我可以複製配套檔案、排除不需要的檔案，並將不確定的影片交由複核。新副本通過驗證後才加入集合；原始檔案保持不變。"],
+  "I built VideoMate to recover readable video and organise a checked collection. It can repair some broken containers without re-encoding, preserve recoverable frames in FFV1 with PCM audio, or make an MP4. VideoMate verifies the new video before adding it to the collection and leaves the source file in place. The GitHub project provides the development preview and setup instructions.": ["我开发 VideoMate 来恢复还能读取的视频，并整理经过检查的收藏。它可以在不重新编码的情况下修复部分损坏的封装，用 FFV1 和 PCM 音频保存可恢复的画面，或生成 MP4。VideoMate 会先检查新视频再把它加入收藏，原文件保留在原处。GitHub 提供开发预览版和安装说明。", "我開發 VideoMate 來救回還能讀取的影片，並整理檢查過的收藏。它可以在不重新編碼的情況下修復部分損壞的封裝，以 FFV1 和 PCM 音訊保存可救回的畫面，或產生 MP4。VideoMate 會先檢查新影片，再將它加入收藏，原始檔案保留在原處。GitHub 提供開發預覽版和安裝說明。"],
   "Inspect the whole video; verify each new copy before publishing": ["检查完整视频；发布前验证每个新副本", "檢查完整影片；發佈前驗證每個新副本"],
   "Repair a broken index or recover readable frames": ["修复损坏索引或恢复可读取画面", "修復損壞索引或復原可讀取畫面"],
   "Move a collection with copy, exclude and review decisions": ["通过复制、排除和复核整理新集合", "透過複製、排除與複核整理新集合"],
@@ -485,7 +485,7 @@ export const projectNarrativeCopy = {
     "企业内部产品",
     "企業內部產品"
   ],
-  "GROWMAT helps lab planners see which jobs put their team over capacity. Its workload forecast refreshes every two hours.": ["GROWMAT 帮助实验室的排程人员找出哪些任务会超出团队的处理能力。工作量预测每两小时更新一次。", "GROWMAT 協助實驗室的排程人員找出哪些工作會超出團隊的負荷。工作量預測每兩小時更新一次。"],
+  "GROWMAT helps lab planners see which jobs put their team over capacity. Its workload forecasts are scheduled to refresh every two hours.": ["GROWMAT 帮助实验室的排程人员找出哪些任务会超出团队的处理能力。工作量预测设为每两小时更新一次。", "GROWMAT 協助實驗室的排程人員找出哪些工作會超出團隊的產能。工作量預測設定為每兩小時更新一次。"],
   "I built GROWMAT, and the team switched from its shared spreadsheet to the app for day-to-day planning. Planners edit the schedule in Next.js. A Julia service reads the data from PostgreSQL and calculates projected workloads and due dates. In Spotfire, planners can see overdue work and check whether the team has room for upcoming jobs.": ["我开发了 GROWMAT。团队随后把日常排程从共用表格转到了 GROWMAT，排程人员在 Next.js 应用中修改计划。Julia 服务从 PostgreSQL 读取数据，预测工作量和到期日期。排程人员可以在 Spotfire 中查看逾期任务，判断团队能否接下后续工作。", "我開發了 GROWMAT。團隊後來從共用試算表改用 GROWMAT 做日常排程，排程人員在 Next.js 應用程式裡調整計畫。Julia 服務從 PostgreSQL 讀取資料，推算工作量和到期日。排程人員可以在 Spotfire 查看逾期工作，判斷團隊能否接下後續任務。"],
   "Next.js": [
     "Next.js",
@@ -527,10 +527,7 @@ export const projectNarrativeCopy = {
     "每两小时刷新计算与可视化",
     "每兩小時刷新計算與可視化"
   ],
-  "Daily backup with 180-day retention": [
-    "每日备份，保留 180 天",
-    "每日備份，保留 180 天"
-  ],
+  "Daily backup schedule with 180-day retention": ["每日备份计划，保留 180 天", "每日備份排程，保留 180 天"],
   "The original product showcase is available here. Live business data, credentials and source code remain private.": [
     "这里提供原始产品展示。实时业务数据、凭据和源代码均保持私密。",
     "這裡提供原始產品展示。實時業務資料、憑據和原始碼均保持私密。"
@@ -677,9 +674,9 @@ export const projectNarrativeCopy = {
     "完整应用以 AGPL-3.0 许可证开源，GitHub 提供安装与自托管指南。演示使用虚构交易和账户名称，不发布个人账单或银行标识。",
     "完整應用程式以 AGPL-3.0 授權條款開源，GitHub 提供安裝與自行架設指南。示範使用虛構交易和帳戶名稱，不發佈個人帳單或銀行識別資訊。"
   ],
-  "COVERD-YASA Scheduling": [
-    "COVERD-YASA 排期",
-    "COVERD-YASA 排期"
+  "YASA Scheduling": [
+    "YASA 预约排程",
+    "YASA 預約排程"
   ],
   "YASA": [
     "YASA",
@@ -689,8 +686,8 @@ export const projectNarrativeCopy = {
     "团队排期与预约",
     "團隊排期與預約"
   ],
-  "Find a time with one host or a whole team. YASA checks their calendars and shows available times in the guest’s time zone.": ["约一位主持人或整个团队时，YASA 会查看他们的日历，并按访客所在的时区显示可约时段。", "與一位主持人或整個團隊預約時，YASA 會查看他們的行事曆，並依訪客所在的時區顯示可預約時段。"],
-  "I built YASA for individual and team bookings. A team can share meetings by weight, offer the first available host, or meet collectively. YASA checks working hours, calendar conflicts and buffers before offering a time, then checks again when the guest confirms. Guests can add the invitation to their calendars and use their booking link to reschedule or cancel.": ["我开发 YASA 来安排个人和团队会议。团队可以按权重轮流接待访客，安排最先有空的人，或要求全员出席。YASA 会核对工作时间、已有日程和会议间隔，再列出可约时段；访客确认时还会再查一次。访客可以将邀请添加到日历，也可以通过预约链接改期或取消。", "我開發 YASA 來安排個人和團隊會議。團隊可以依權重輪流接待訪客，安排最先有空的人，或要求全員出席。YASA 會核對工作時間、既有行程和會議間隔，再列出可預約時段；訪客確認時會再查一次。訪客可以把邀請加入行事曆，也可以透過預約連結改期或取消。"],
+  "Find a time with one host or a whole team. YASA checks their calendars and shows available times in the guest’s time zone.": ["想与某个人或整个团队会面？YASA 会查看对方的日历，并按访客的时区显示可预约的时间。", "想和某個人或整個團隊開會？YASA 會查看對方的行事曆，並依訪客的時區顯示可預約時段。"],
+  "I built YASA as a standalone booking tool for individuals and teams. A team can share meetings by weight, offer the first available host, or book everyone who needs to attend. YASA checks working hours, calendar conflicts and buffers before offering a time, then checks again when the guest confirms. Guests can add the invitation to their calendars and use their booking link to reschedule or cancel.": ["我开发了独立的预约工具 YASA，供个人和团队使用。团队可以按权重分配会议，请最先有空的人接待访客，或为所有必须参加的人预约同一时段。YASA 会核对工作时间、已有日程和会议间隔，再列出可约时段；访客确认时还会再查一次。访客可以将邀请添加到日历，也可以通过预约链接改期或取消。", "我開發了獨立的預約工具 YASA，供個人和團隊使用。團隊可以依權重分配會議、請最先有空的人接待訪客，或為所有必須參加的人預約同一時段。YASA 會核對工作時間、既有行程和會議間隔，再列出可預約時段；訪客確認時會再查一次。訪客可以把邀請加入行事曆，也可以透過預約連結改期或取消。"],
   "Microsoft Graph": [
     "Microsoft Graph",
     "Microsoft Graph"
@@ -906,10 +903,7 @@ export const projectNarrativeCopy = {
     "浏览器策略实验室，展示 epsilon-greedy、UCB1 和 Beta-Bernoulli Thompson Sampling 如何从不确定奖励中学习。",
     "瀏覽器策略實驗室，展示 epsilon-greedy、UCB1 和 Beta-Bernoulli Thompson Sampling 如何從不確定獎勵中學習。"
   ],
-  "This companion to STUDY-RL turns exploration and exploitation into a step-by-step experiment. Visitors replay seeded Bernoulli or Gaussian reward environments, inspect policy choices and updated estimates, and compare epsilon-greedy, UCB1 and Thompson Sampling across twelve paired synthetic runs. Separate regret traces distinguish the expected cost of an action from the noise in the realised rewards. The calculation keeps action-path pseudo-regret separate from realised counterfactual regret, with forced initial observations and incremental value updates available step by step.": [
-    "这项 STUDY-RL 配套工具把探索与利用变为逐步实验。访客可以重放带种子的 Bernoulli 或 Gaussian 奖励环境，检查策略选择与估计更新，并在十二组配对合成实验中比较 epsilon-greedy、UCB1 和 Thompson Sampling。分开的遗憾曲线区分动作的期望代价与实际奖励的随机波动。计算将动作路径伪遗憾与已实现的反事实遗憾分开，并逐步展示强制初始观测和增量价值更新。",
-    "這項 STUDY-RL 配套工具把探索與利用變為逐步實驗。訪客可以重放帶種子的 Bernoulli 或 Gaussian 獎勵環境，檢查策略選擇與估計更新，並在十二組配對合成實驗中比較 epsilon-greedy、UCB1 和 Thompson Sampling。分開的遺憾曲線區分動作的期望代價與實際獎勵的隨機波動。計算將動作路徑偽遺憾與已實現的反事實遺憾分開，並逐步展示強制初始觀測和增量價值更新。"
-  ],
+  "This STUDY-RL companion lets you see which option a policy chooses and how its estimates change. Run twelve paired comparisons of epsilon-greedy, UCB1 and Thompson Sampling with binary rewards. In the Gaussian scenario, replay epsilon-greedy or the Gaussian UCB rule. Separate charts show the expected reward gap for the chosen actions and the gap in the sampled outcomes.": ["这个 STUDY-RL 配套实验可以查看策略选了哪个选项，以及估计值如何改变。用二元奖励做十二组配对实验，比较 ε 贪心、UCB1 和汤普森采样。在高斯场景中，可以重放 ε 贪心或高斯 UCB 策略。图表分别展示所选动作的预期奖励差距和样本中的实际差距。", "這個 STUDY-RL 配套實驗可以查看策略選了哪個選項，以及估計值如何改變。用二元獎勵做十二組配對實驗，比較 ε 貪婪、UCB1 和湯普森取樣。在高斯情境中，可以重播 ε 貪婪或高斯 UCB 策略。圖表分別呈現所選動作的預期獎勵差距和樣本中的實際差距。"],
   "Reinforcement learning": [
     "强化学习",
     "強化學習"
@@ -934,10 +928,7 @@ export const projectNarrativeCopy = {
     "比较期望奖励差距与实际奖励差距",
     "比較期望獎勵差距與實際獎勵差距"
   ],
-  "Twelve paired policy-comparison runs": [
-    "十二组配对策略比较",
-    "十二組配對策略比較"
-  ],
+  "Twelve paired comparisons with binary rewards": ["使用二元奖励的十二组配对比较", "使用二元獎勵的十二組配對比較"],
   "Inspect estimates and updates after each action": [
     "检查每次动作后的估计与更新",
     "檢查每次動作後的估計與更新"
@@ -954,9 +945,9 @@ export const projectNarrativeCopy = {
     "计算机视觉模型研究",
     "計算機視覺模型研究"
   ],
-  "I built a custom CNN and adapted ResNet18, ResNet34, MobileNetV3 and ViT to predict 40 pitch–roll classes or a continuous depth value from 224×224 images. The developed residual CNN has 4,154,856 pose-classification parameters. The interactive architecture view follows features through each model and changes the output head between tasks. Saved microscopy, pose predictions and Grad-CAM maps help explain the results. The original image-level split can mix related frames between training and testing; a fictional sequence exercise shows why unseen recordings provide a stronger evaluation. The model atlas distinguishes partially pretrained and newly initialised layers, and compares declared tensor shapes and parameter counts with older saved checkpoints.": [
-    "我构建了自定义 CNN，并将 ResNet18、ResNet34、MobileNetV3 和 ViT 改造为从 224×224 图像预测 40 种俯仰—横滚类别或连续深度值。开发后的残差 CNN 姿态分类模型包含 4,154,856 个参数。交互架构视图沿各模型追踪特征，并可切换两种任务的输出头。保存的显微图像、姿态预测和 Grad-CAM 图帮助解释结果。原有按图像切分可能把相关帧分散到训练集和测试集；虚构序列实验说明为何完整未见过的录像能提供更有力的评估。模型图谱区分部分预训练层与新初始化层，并将定义中的张量形状和参数量与较早保存的检查点比较。",
-    "我建置了自訂 CNN，並將 ResNet18、ResNet34、MobileNetV3 和 ViT 改造為從 224×224 圖像預測 40 種俯仰—橫滾類別或連續深度值。開發後的殘差 CNN 姿態分類模型包含 4,154,856 個參數。互動架構視圖沿各模型追蹤特徵，並可切換兩種任務的輸出頭。保存的顯微圖像、姿態預測和 Grad-CAM 圖幫助解釋結果。原有按圖像切分可能把相關影格分散到訓練集和測試集；虛構序列實驗說明為何完整未見過的錄影能提供更有力的評估。模型圖譜區分部分預訓練層與新初始化層，並將定義中的張量形狀和參數量與較早保存的檢查點比較。"
+  "I built a custom CNN and adapted ResNet18, ResNet34, MobileNetV3 and ViT to predict 40 pitch–roll classes or a continuous depth value from 224×224 images. The developed residual CNN has 4,154,856 pose-classification parameters. The interactive architecture view follows features through each model and changes the output head between tasks. Saved microscopy, pose predictions and Grad-CAM maps help explain the results. In a separate run I retrained ResNet34 on the combined training and validation sets. The final results table lists a test depth RMSE of 0.0204 and MAE of 0.0141 on the normalised depth scale. The original image-level split can mix related frames between training and testing; a fictional sequence exercise shows why unseen recordings provide a stronger evaluation. The model atlas distinguishes partially pretrained and newly initialised layers, and compares declared tensor shapes and parameter counts with older saved checkpoints.": [
+    "我构建了自定义 CNN，并将 ResNet18、ResNet34、MobileNetV3 和 ViT 改造为从 224×224 图像预测 40 种俯仰—横滚类别或连续深度值。开发后的残差 CNN 姿态分类模型包含 4,154,856 个参数。交互架构视图沿各模型追踪特征，并可切换两种任务的输出头。保存的显微图像、姿态预测和 Grad-CAM 图帮助解释结果。我在另一轮实验中合并训练集与验证集，重新训练 ResNet34。最终结果表显示，在归一化深度尺度上，测试集的深度 RMSE 为 0.0204，MAE 为 0.0141。原有按图像切分可能把相关帧分散到训练集和测试集；虚构序列实验说明为何完整未见过的录像能提供更有力的评估。模型图谱区分部分预训练层与新初始化层，并将定义中的张量形状和参数量与较早保存的检查点比较。",
+    "我建置了自訂 CNN，並將 ResNet18、ResNet34、MobileNetV3 和 ViT 改造為從 224×224 圖像預測 40 種俯仰—橫滾類別或連續深度值。開發後的殘差 CNN 姿態分類模型包含 4,154,856 個參數。互動架構視圖沿各模型追蹤特徵，並可切換兩種任務的輸出頭。儲存的顯微影像、姿態預測和 Grad-CAM 圖有助於解讀結果。我在另一輪實驗中合併訓練集與驗證集，重新訓練 ResNet34。最終結果表顯示，在正規化深度尺度上，測試集的深度 RMSE 為 0.0204，MAE 為 0.0141。原有按圖像切分可能把相關影格分散到訓練集和測試集；虛構序列實驗說明為何完整未見過的錄影能提供更有力的評估。模型圖譜區分部分預訓練層與新初始化層，並將定義中的張量形狀和參數量與較早保存的檢查點比較。"
   ],
   "ResNet": [
     "ResNet",
@@ -1322,11 +1313,8 @@ export const projectNarrativeCopy = {
     "考虑风险的选择性预测",
     "考慮風險的選擇性預測"
   ],
-  "Combining fraud predictions with human review by balancing automated coverage, uncertainty and costly errors.": [
-    "平衡自动处理覆盖率、不确定性和高成本误判，将欺诈预测与人工审阅结合起来。",
-    "平衡自動處理覆蓋率、不確定性和高成本誤判，將欺詐預測與人工審閱結合起來。"
-  ],
-  "I developed a study combining isotonic-calibrated XGBoost, sequential Bayesian uncertainty and a confidence-or-entropy deferral rule. A CVaR-aware threshold score considers the worst retained losses as well as average performance. The reported operating point gives 89.5% system accuracy at 64% coverage. Fictional claims in the browser let visitors inspect the arithmetic and the small tail sample; they do not provide independent validation.": ["我开展了一项研究，结合等渗校准的 XGBoost、序贯贝叶斯不确定性和基于置信度或熵的转交规则。CVaR 阈值评分同时考虑平均表现和保留预测中最严重的损失。报告的运行点为 64% 覆盖率下的 89.5% 系统准确率。浏览器中的虚构案例用于检查计算和较小的尾部样本，不提供独立验证。", "我開展了一項研究，結合等滲校準的 XGBoost、序貫貝葉斯不確定性與基於信心或熵的轉交規則。CVaR 閾值評分同時考慮平均表現和保留預測中最嚴重的損失。報告的執行點為 64% 涵蓋率下的 89.5% 系統準確率。瀏覽器中的虛構案例用於檢查計算與較小的尾部樣本，不提供獨立驗證。"],
+  "A fraud-screening study that uses a simulated reviewer to explore when to hand over uncertain claims.": ["一项保险欺诈筛查研究，利用模拟审核员探索何时应将不确定的理赔交给人工复核。", "一項保險詐欺篩查研究，利用模擬審查員探討何時應將不確定的理賠案件交給人工複核。"],
+  "I co-authored this study with Miltiades Georgantzis and Sulieman Ibsais. We combined calibrated XGBoost, sequential Bayesian uncertainty and a rule that hands over claims when confidence is low or uncertainty is high. With simulated reviewer decisions, the combined system reached 89.5% accuracy and handled 64% of the claims automatically. The browser uses fictional claims to show how the rule and its worst-case loss calculation work.": ["我与 Miltiades Georgantzis 和 Sulieman Ibsais 共同完成了这项研究。我们结合校准后的 XGBoost、序贯贝叶斯不确定性估计，以及在置信度低或不确定性高时转交复核的规则。使用模拟审核员的决策时，系统整体准确率为 89.5%，自动处理了 64% 的理赔。浏览器使用虚构理赔案例，演示转交规则以及如何计算尾部的高损失。", "我與 Miltiades Georgantzis 和 Sulieman Ibsais 共同完成了這項研究。我們結合校準後的 XGBoost、序貫貝氏不確定性估計，以及在信心度低或不確定性高時轉交複核的規則。使用模擬審查員的決策時，系統整體準確率為 89.5%，自動處理了 64% 的理賠案件。瀏覽器使用虛構理賠案例，示範轉交規則與如何計算尾端的高損失。"],
   "XGBoost": [
     "XGBoost",
     "XGBoost"
@@ -1347,10 +1335,7 @@ export const projectNarrativeCopy = {
     "CVaR",
     "CVaR"
   ],
-  "89.5% reported system accuracy at 64% coverage": [
-    "报告系统准确率 89.5%，覆盖率 64%",
-    "報告系統準確率 89.5%，覆蓋率 64%"
-  ],
+  "89.5% accuracy with simulated review and 64% automation": ["模拟审核下，准确率为 89.5%，自动处理比例为 64%", "模擬審查下，準確率為 89.5%，自動處理比例為 64%"],
   "Adjustable confidence and uncertainty deferral": [
     "可调整置信度与不确定性转交阈值",
     "可調整信心度與不確定性轉交閾值"
@@ -1714,14 +1699,8 @@ export const projectNarrativeCopy = {
     "深度学习环境",
     "深度學習環境"
   ],
-  "REPRODUCIBLE ML INFRASTRUCTURE": [
-    "可重复的机器学习基础设施",
-    "可重複的機器學習基礎設施"
-  ],
-  "Automating scientific Python and deep-learning setup across operating systems, processor architectures and CPU/GPU configurations.": [
-    "跨操作系统、处理器架构及 CPU/GPU 配置，自动搭建科学 Python 与深度学习环境。",
-    "跨操作系統、處理器架構及 CPU/GPU 配置，自動搭建科學 Python 與深度學習環境。"
-  ],
+  "SCIENTIFIC PYTHON AND GPU SETUP": ["科学计算 Python 与 GPU 环境配置", "科學運算 Python 與 GPU 環境設定"],
+  "A recorded scientific Python installer and a browser planner for comparing CPU and GPU setup paths.": ["一份留档的科学计算 Python 安装脚本，以及可比较 CPU 和 GPU 配置路线的浏览器规划工具。", "一份留存的科學運算 Python 安裝指令碼，以及可比較 CPU 和 GPU 設定方式的瀏覽器規劃工具。"],
   "I built a Bash installer that detects the host and accelerator, creates a Python 3.13 Conda environment and installs a scientific package set with PyTorch, TensorFlow and the Hugging Face CLI. Platform-specific routes and fallbacks are followed by import and device checks. The browser planner lets visitors choose example hosts, simulate installation failures and compare more cautious architecture and verification checks. It runs no installer and does not guarantee current compatibility for every historical package route. The installer package list contains 19 core-package targets, four framework targets and one CLI target. Failure injection shows how fallback branches and Bash set -e affect completion, while the comparison view adds package-list and runtime-device checks.": [
     "我编写 Bash 安装器，检测主机与加速器，创建 Python 3.13 Conda 环境，并安装 PyTorch、TensorFlow、Hugging Face CLI 和科学软件包。按平台选择的安装路线与回退步骤之后，会检查导入和设备。浏览器规划器让访客选择示例主机、模拟安装失败，并比较更谨慎的架构与验证检查。它不运行安装程序，也不保证所有历史软件包路线今天仍然兼容。历史目标清单包含 19 个核心软件包目标、四个框架目标和一个 CLI 目标。故障注入展示回退分支与 Bash set -e 如何影响完成情况，对比视图还增加清单核对与运行时设备检查。",
     "我編寫 Bash 安裝器，檢測主機與加速器，建立 Python 3.13 Conda 環境，並安裝 PyTorch、TensorFlow、Hugging Face CLI 和科學套件。按平台選擇的安裝路線與替代路徑步驟之後，會檢查匯入和設備。瀏覽器規劃器讓訪客選擇示例主機、模擬安裝失敗，並比較更謹慎的架構與驗證檢查。它不執行安裝程式，也不保證所有歷史套件路線今天仍然兼容。歷史目標清單包含 19 個核心套件目標、四個框架目標和一個 CLI 目標。故障注入展示備援分支與 Bash set -e 如何影響完成情況，對比視圖還增加清單核對與執行時裝置檢查。"
@@ -1778,14 +1757,8 @@ export const projectNarrativeCopy = {
     "GPU 容器环境笔记",
     "GPU 容器環境筆記"
   ],
-  "Preparing a Windows workstation for GPU-capable scientific containers and an initial GROMACS topology calculation.": [
-    "为 Windows 工作站配置 GPU 科学计算容器，并完成初始 GROMACS 拓扑准备。",
-    "為 Windows 工作站配置 GPU 科學計算容器，並完成初始 GROMACS 拓撲準備。"
-  ],
-  "I configured WSL 2, CUDA, NVIDIA Container Toolkit and Docker, then completed a containerised GROMACS topology-preparation step on a small tutorial structure. The work documents how the environment layers fit together and the preparation stage reached. It does not include a completed molecular-dynamics run or a simulation-performance result. The completed preprocessing command is gmx pdb2gmx. The retained record lacks a pinned container image, run protocol and trajectory or energy outputs, so it documents setup progress rather than a reproducible end-to-end simulation.": [
-    "我配置 WSL 2、CUDA、NVIDIA Container Toolkit 和 Docker，随后在容器中对小型教学结构完成 GROMACS 拓扑准备。工作记录了各环境层如何协作及已完成的准备阶段，不包括完整分子动力学运行或模拟性能结果。已完成的预处理命令是 gmx pdb2gmx。保留记录中缺少固定版本的容器镜像、运行方案以及轨迹或能量输出，因此它记录的是环境准备进展，而非可复现的端到端模拟。",
-    "我配置 WSL 2、CUDA、NVIDIA Container Toolkit 和 Docker，隨後在容器中對小型教學結構完成 GROMACS 拓撲準備。工作記錄了各環境層如何協作及已完成的準備階段，不包括完整分子動力學執行或模擬性能結果。已完成的前處理命令是 gmx pdb2gmx。保留記錄中缺少固定版本的容器映像、執行方案以及軌跡或能量輸出，因此它記錄的是環境準備進展，而非可重現的端到端模擬。"
-  ],
+  "Setting up GPU access in WSL 2 containers and preparing a tutorial molecular topology with GROMACS.": ["在 WSL 2 容器中配置 GPU 访问，并用 GROMACS 为教学示例准备分子拓扑。", "在 WSL 2 容器中設定 GPU 存取，並用 GROMACS 為教學範例準備分子拓樸。"],
+  "I configured WSL 2, CUDA, NVIDIA Container Toolkit and Docker and checked GPU access with NVIDIA’s containerised CUDA sample. Separately, I ran gmx pdb2gmx in a GROMACS container to prepare the KALP-15 tutorial structure. The repository includes the processed structure, topology and position restraints. The record ends at preprocessing.": ["我配置了 WSL 2、CUDA、NVIDIA Container Toolkit 和 Docker，并用 NVIDIA 的 CUDA 容器示例检查 GPU 访问。随后我在 GROMACS 容器中运行 gmx pdb2gmx，处理 KALP-15 教学结构。仓库保留了处理后的结构、拓扑和位置约束。记录到预处理为止。", "我設定了 WSL 2、CUDA、NVIDIA Container Toolkit 和 Docker，並用 NVIDIA 的 CUDA 容器範例檢查 GPU 存取。接著我在 GROMACS 容器中執行 gmx pdb2gmx，處理 KALP-15 教學結構。儲存庫保留了處理後的結構、拓樸與位置限制。紀錄到前處理為止。"],
   "GROMACS": [
     "GROMACS",
     "GROMACS"
@@ -1830,10 +1803,7 @@ export const projectNarrativeCopy = {
     "自托管服务与恢复",
     "自代管服務與恢復"
   ],
-  "Building and maintaining a containerised home lab with connected services, scheduled database backups and recovery tooling.": [
-    "构建并维护容器化家庭实验室，连接各项服务，定时备份数据库并配备恢复工具。",
-    "建置並維護容器化家庭實驗室，連接各項服務，定時備份資料庫並配備恢復工具。"
-  ],
+  "A home lab with self-hosted services and a six-service case study on dependencies, backup configuration and recovery planning.": ["自托管服务组成的家庭实验室，以及一个涵盖依赖关系、备份配置和恢复规划的六服务案例。", "自架服務組成的家庭實驗室，以及一個涵蓋相依關係、備份設定和復原規劃的六服務案例。"],
   "Shell": [
     "Shell",
     "Shell"
@@ -1850,10 +1820,7 @@ export const projectNarrativeCopy = {
     "依赖追踪与故障模拟",
     "依賴追蹤與故障模擬"
   ],
-  "Scheduled database backups and restore tooling": [
-    "定时数据库备份及恢复工具",
-    "定時資料庫備份及恢復工具"
-  ],
+  "Examining a database backup schedule and a restore script": ["查看数据库备份计划和恢复脚本", "查看資料庫備份排程與復原指令碼"],
   "Backup-capacity and retention experiments": [
     "备份容量与保留期实验",
     "備份容量與保留期實驗"
@@ -1918,14 +1885,8 @@ export const projectNarrativeCopy = {
     "受限的应急行动工作",
     "受限的應急行動工作"
   ],
-  "Decision support and workflow automation developed for pandemic-era emergency operations.": [
-    "为疫情时期的应急行动开发决策支持和流程自动化。",
-    "為疫情時期的應急行動開發決策支援和流程自動化。"
-  ],
-  "During national service, I built decision support from public epidemiological information and automated parts of emergency-operations workflows. The work connected changing data with planning and activation needs under time pressure. Only the public contribution and outcome-level context are shared.": [
-    "在国民服役期间，我利用公开流行病学信息构建决策支持，并自动化部分应急行动流程。在时间压力下，这项工作把变化中的数据与规划和启动需求联系起来。这里只分享公开贡献和成果层面的背景。",
-    "在國民服役期間，我利用公開流行病學資訊建置決策支援，並自動化部分應急行動流程。在時間壓力下，這項工作把變化中的資料與規劃和啟動需求聯繫起來。這裡只分享公開貢獻和成果層面的背景。"
-  ],
+  "A COVID-19 decision-support tool I built to help the SCDF Personnel Department assess exposure risk and plan staff isolation.": ["我为新加坡民防部队人事部门开发的 COVID-19 决策支持工具，用于评估暴露风险和规划人员隔离。", "我為新加坡民防部隊人事部門開發的 COVID-19 決策支援工具，用於評估暴露風險和規劃人員隔離。"],
+  "During national service, I built this tool end to end using public epidemiological data. The SCDF Personnel Department used it to assess exposure risk and estimate how many staff might need to isolate. The aim was to make the office safer.": ["在国民服役期间，我使用公开的流行病学数据完成了这套工具的整个开发过程。新加坡民防部队人事部门用它评估暴露风险，并估计可能需要隔离的工作人员人数，目的是让办公场所更安全。", "在國民服役期間，我使用公開的流行病學資料完成了這套工具的整個開發過程。新加坡民防部隊人事部門用它評估暴露風險，並估計可能需要隔離的工作人員人數，目的是讓辦公場所更安全。"],
   "Decision support": [
     "决策支持",
     "決策支援"
@@ -1945,14 +1906,6 @@ export const projectNarrativeCopy = {
   "Public-data analysis for emergency operations": [
     "服务应急行动的公开数据分析",
     "服務應急行動的公開資料分析"
-  ],
-  "Planning and activation workflow automation": [
-    "规划与启动流程自动化",
-    "規劃與啟動流程自動化"
-  ],
-  "High-pressure operational use": [
-    "高压运营场景中的应用",
-    "高壓運營場景中的應用"
   ],
   "Operational and personnel details are not published.": [
     "不公开行动和人员细节。",
@@ -2329,10 +2282,7 @@ export const projectNarrativeCopy = {
     "申請資料和面試紀錄分散在不同地方時，招募人員得逐一找出候選人入圍的理由。"
   ],
   "I founded COVERD and led work on application review and company-aware voice interviews within recruiters’ existing applicant tracking systems.": ["我创立 COVERD，并带领团队在招聘人员现有的申请人追踪系统中开发申请审查和结合公司背景的语音面试。", "我創立 COVERD，並帶領團隊在招募人員現有的應徵者追蹤系統中開發申請審查及結合公司背景的語音面試。"],
-  "application → specialist review → voice follow-up → shortlist with reasons → recruiter decision": [
-    "申请材料 → 专项审阅 → 语音追问 → 列出入围人选及理由 → 招聘人员决定",
-    "申請資料 → 分項審閱 → 語音追問 → 列出入圍人選及理由 → 招募人員決定"
-  ],
+  "application → specialist review → optional voice follow-up → shortlist with reasons → recruiter decision": ["申请材料 → 分项审查 → 可选的语音追问 → 附理由的入围名单 → 招聘人员决定", "應徵資料 → 分項審查 → 選用的語音追問 → 附理由的入圍名單 → 招募人員決定"],
   "In the worked example, edit the application and see which statements appear under each of the six review questions. Add a follow-up answer and download the review notes.": [
     "在示例中编辑申请材料，查看六个审阅问题分别对应哪些原话。补充一个追问的回答，再下载审阅记录。",
     "在範例中編輯申請資料，查看六個審閱問題各自對應哪些原話。補上一個追問的回答，再下載審閱紀錄。"
@@ -2341,10 +2291,7 @@ export const projectNarrativeCopy = {
     "在 Windows 工作站上运行 GPU 辅助分子模拟，需要 Linux、驱动与容器层共同工作。",
     "在 Windows 工作站上執行 GPU 輔助分子模擬，需要 Linux、驅動與容器層共同工作。"
   ],
-  "I configured WSL 2, CUDA and Docker and completed a containerised GROMACS topology-preparation step. This work covers environment setup and preprocessing, not a full molecular-dynamics run.": [
-    "我配置 WSL 2、CUDA 和 Docker，完成容器内的 GROMACS 拓扑准备。这项工作涵盖环境配置和预处理，并非完整分子动力学运行。",
-    "我配置 WSL 2、CUDA 和 Docker，完成容器內的 GROMACS 拓撲準備。這項工作涵蓋環境配置和預處理，並非完整分子動力學執行。"
-  ],
+  "I checked that an NVIDIA sample could use the GPU from a container, then used GROMACS to prepare the KALP-15 tutorial topology in a separate container.": ["我用 NVIDIA 示例验证了容器可以使用 GPU，随后在另一个容器中用 GROMACS 准备 KALP-15 教学拓扑。", "我用 NVIDIA 範例確認了容器可以使用 GPU，接著在另一個容器中用 GROMACS 準備 KALP-15 教學拓樸。"],
   "WSL 2 and GPU configuration → container execution → GROMACS topology preparation": [
     "WSL 2 与 GPU 配置 → 容器运行 → GROMACS 拓扑准备",
     "WSL 2 與 GPU 配置 → 容器執行 → GROMACS 拓撲準備"
@@ -2357,18 +2304,9 @@ export const projectNarrativeCopy = {
     "快速变化的公开流行病学信息需要用于支持行动决策。",
     "快速變化的公開流行病學資訊需要用於支持行動決策。"
   ],
-  "I built public-data decision support and workflow automation during COVID-19 emergency operations in national service.": [
-    "我在国民服役期间，为 COVID-19 应急行动构建公开数据决策支持和流程自动化。",
-    "我在國民服役期間，為 COVID-19 應急行動建置公開資料決策支援和流程自動化。"
-  ],
-  "public epidemiological data → analysis and workflow support → human operational review": [
-    "公开流行病学数据 → 分析与流程支持 → 人工行动审阅",
-    "公開流行病學資料 → 分析與流程支援 → 人工行動審閱"
-  ],
-  "Read the public account of the analysis and operational contribution.": [
-    "阅读关于分析工作和行动贡献的公开说明。",
-    "閱讀關於分析工作和行動貢獻的公開說明。"
-  ],
+  "I built and maintained the tool from end to end during national service. The SCDF Personnel Department used it to gauge COVID-19 exposure risk and estimate how many staff might need to isolate.": ["在国民服役期间，我负责这套工具的整个开发和维护过程。新加坡民防部队人事部门用它判断 COVID-19 暴露风险，并估计可能需要隔离的工作人员人数。", "在國民服役期間，我負責這套工具的整個開發與維護過程。新加坡民防部隊人事部門用它評估 COVID-19 暴露風險，並估計可能需要隔離的工作人員人數。"],
+  "public epidemiological data → risk assessment → staffing estimate for isolation planning": ["公开的流行病学数据 → 风险评估 → 隔离规划的人数估算", "公開的流行病學資料 → 風險評估 → 隔離規劃的人數估算"],
+  "Read about the public data and my contribution.": ["了解采用的公开数据以及我负责的工作。", "瞭解採用的公開資料以及我負責的工作。"],
   "Marsh · Applied AI research": [
     "Marsh · 应用 AI 研究",
     "Marsh · 應用 AI 研究"
@@ -2482,10 +2420,7 @@ export const projectNarrativeCopy = {
     "2019 年 7 月—2021 年 7 月",
     "2019 年 7 月—2021 年 7 月"
   ],
-  "I built public-data decision support and workflow automation during pandemic-era emergency operations, alongside time-critical support for senior leaders.": [
-    "我在疫情期间的应急行动中构建公开数据决策支持和流程自动化，并为高层领导提供时效紧迫的支持。",
-    "我在疫情期間的應急行動中建置公開資料決策支援和流程自動化，並為高層領導提供時效緊迫的支援。"
-  ],
+  "I developed the COVID-19 tool end to end. The SCDF Personnel Department used it to assess exposure risk and estimate how many staff might need to isolate.": ["我负责 COVID-19 工具的整个开发过程。新加坡民防部队人事部门用它评估暴露风险，并估计可能需要隔离的工作人员人数。", "我負責 COVID-19 工具的整個開發過程。新加坡民防部隊人事部門用它評估暴露風險，並估計可能需要隔離的工作人員人數。"],
   "Independent · Technical projects": [
     "独立实践 · 技术项目",
     "獨立實踐 · 技術專案"
@@ -2557,8 +2492,8 @@ export const projectNarrativeCopy = {
   "Give an idea a dedicated budget, then give it a named owner. Watch the selected model change from Opportunist to Enabler to Producer. These are different ways to support an idea, not a league table of good and bad companies.": ["先给想法配置专用预算，再指定负责人。观察选中的模式从机会型变成赋能型，再变成生产型。它们是支持想法的不同方式，并不是企业好坏的排名。","先給想法配置專用預算，再指定負責人。觀察選中的模式從機會型變成賦能型，再變成生產型。它們是支持想法的不同方式，並不是企業好壞的排名。"],
   "Venture Planning": ["创业规划","創業規劃"],
   "Work out whether a business idea can reach its next milestone before its money runs out.": ["算一算商业想法能否在资金用完前达到下一个里程碑。","算一算商業想法能否在資金用完前達到下一個里程碑。"],
-  "I wrote and critiqued venture proposals to understand how customer demand, a route to market and a funding request fit together. This companion makes the arithmetic tangible: choose an example business, change its customer conversion and spending, and see how many months it has to reach a milestone. The example businesses are invented so you can explore the reasoning without needing a finance background.": ["我撰写并评议创业提案，研究客户需求、市场进入方式和融资需求如何配合。这个演示把计算变得直观：选择示例企业，改变客户转化率和开支，看看还有多少个月可以实现目标。示例企业是虚构的，便于没有财务背景的人探索这些思路。","我撰寫並評議創業提案，研究客戶需求、市場進入方式和融資需求如何配合。這個示範把計算變得直觀：選擇範例企業，改變客戶轉換率和開支，看看還有多少個月可以實現目標。範例企業是虛構的，便於沒有財務背景的人探索這些思路。"],
-  "I wrote and critiqued venture proposals, then built this calculator to test their assumptions. It connects the customers a business can realistically reach with its sales, monthly spending and funding needs.": ["我撰写并评议创业提案，随后制作了这个计算器来检验其中的假设。它把企业实际能接触到的客户与销售额、月开支和融资需求联系起来。","我撰寫並評議創業提案，隨後製作了這個計算器來檢驗其中的假設。它把企業實際能接觸到的客戶與銷售額、月開支和融資需求聯繫起來。"],
+  "For an Imperial assignment, I prompted a language model to explain what made a proposed venture different and wrote my own critique for an investor audience. In this companion, choose a fictional business and change customer conversion and spending to see how long its cash lasts.": ["在帝国理工学院的一项作业中，我提示语言模型说明一个创业构想的独特之处，并亲自撰写了面向投资者的评析。在这个配套演示中，你可以选择一个虚构企业，调整客户转化率和支出，看看手头的资金能维持多久。", "在帝國理工學院的一項作業中，我提示語言模型說明一個創業構想的獨特之處，並親自撰寫了面向投資人的評析。在這個配套示範中，你可以選擇一家虛構企業，調整客戶轉換率和支出，看看手頭的資金能維持多久。"],
+  "I prompted a language model to draft a venture explanation, then wrote my own critique of its pitch. I built this calculator to explore how assumptions about reachable customers affect sales, monthly spending and funding needs.": ["我提示语言模型起草创业构想的说明，再亲自评析这段推介。我制作了这个计算器，用来探究潜在客户的假设如何影响销售额、月支出和融资需求。", "我提示語言模型草擬創業構想的說明，再親自評析這段推介。我製作了這個計算器，用來探究潛在客戶的假設如何影響銷售額、每月支出和募資需求。"],
   "potential customers → expected sales → monthly costs → available funding → months to the next milestone": ["潜在客户 → 预期销售额 → 月成本 → 可用资金 → 达成下一目标所需月份","潛在客戶 → 預期銷售額 → 月成本 → 可用資金 → 達成下一目標所需月份"],
   "I built a small MATLAB App Designer utility because preparing spectroscopy figures meant repeating the same plotting steps. It lets me set labels and colours, move to an exact frequency window and export a high-resolution figure. The browser reproduces those controls with a generated spectrum. Try panning across it to understand how I inspect a dense measurement without redrawing the whole plot.": ["我制作了一个 MATLAB App Designer 小工具，因为整理光谱图时总要重复相同的操作。它可以设置标签和颜色、定位精确的频率窗口，并导出高分辨率图表。浏览器用生成的光谱复现了这些控制。试着平移，了解我如何在不用重画整张图的情况下检查密集测量。","我製作了一個 MATLAB App Designer 小工具，因為整理光譜圖時總要重複相同的操作。它可以設定標籤和顏色、定位精確的頻率視窗，並匯出高解析度圖表。瀏覽器用生成的光譜重現了這些控制。試著平移，瞭解我如何在不用重畫整張圖的情況下檢查密集量測。"],
   "Explore how molecular size and attraction change a fluid’s pressure and phase behaviour.": ["探索分子尺寸和吸引力如何改变流体的压力和相态。","探索分子尺寸和吸引力如何改變流體的壓力和相態。"],
@@ -2566,19 +2501,19 @@ export const projectNarrativeCopy = {
   "Calculate how temperature and solvent interactions change the amount of a solid that dissolves.": ["计算温度和溶剂相互作用如何改变固体的溶解量。","計算溫度和溶劑交互作用如何改變固體的溶解量。"],
   "I built Julia calculations for solid–liquid equilibrium: how much of a solid can dissolve in a solvent at a given temperature. The workflow combines melting properties with liquid interactions, then converts the answer into units a laboratory can use. In this demo, warm an example mixture and watch both the dissolved fraction and mg per gram of solvent change. You can also fit a few example measurements and check whether the model predicts the remaining ones.": ["我用 Julia 计算固液平衡：在指定温度下，固体能在溶剂中溶解多少。流程把熔融性质和液体相互作用结合，再把结果换算成实验室常用单位。在演示中给示例混合物升温，观察溶解比例和每克溶剂中的毫克数如何变化。还可以拟合部分示例测量，检查模型能否预测其余测量。","我用 Julia 計算固液平衡：在指定溫度下，固體能在溶劑中溶解多少。流程把熔融性質和液體交互作用結合，再把結果換算成實驗室常用單位。在示範中給範例混合物升溫，觀察溶解比例和每克溶劑中的毫克數如何變化。還可以擬合部分範例量測，檢查模型能否預測其餘量測。"],
   "I contributed data to the molecular-recognition study at King’s College London and am listed as a co-author. I built this interactive example to show how several matching spectral lines can help identify a molecular shape.": ["我为伦敦国王学院的分子识别研究提供了数据，并列为共同作者。我做了这个交互示例，说明怎样通过匹配多条谱线来判断分子的形状。", "我為倫敦國王學院的分子辨識研究提供了資料，並列為共同作者。我做了這個互動範例，說明如何比對多條譜線來判斷分子的形狀。"],
-  "I run a containerised home lab for my applications, databases, automation and backups. I built it to keep services under my control and to understand what happens when one dependency fails. This demo shows a small example of that setup: stop its database, follow the services that lose their connection, then explore how backup size and retention affect storage. The example explains the design without exposing my live machines or configuration.": ["我运行一个容器化家庭实验室，管理自己的应用、数据库、自动化和备份。我搭建它是为了自主控制服务，并理解某个依赖故障后会发生什么。演示展示了一小部分示例架构：停止数据库，查看哪些服务失去连接，再探索备份大小和保留时间如何影响存储需求。示例能解释设计，同时不暴露我的真实设备或配置。","我執行一個容器化家庭實驗室，管理自己的應用程式、資料庫、自動化和備份。我搭建它是為了自主控制服務，並理解某個相依項目故障後會發生什麼。示範展示了一小部分範例架構：停止資料庫，查看哪些服務失去連線，再探索備份大小和保留時間如何影響儲存需求。範例能解釋設計，同時不暴露我的真實設備或設定。"],
+  "I run a containerised home lab for my applications, databases and automation. The case study follows six services in a saved Docker Compose configuration. In the demo, simulate a database outage to see which services depend on it, then change backup size and retention to see how much storage the example would need.": ["我使用容器化家庭实验室运行应用、数据库和自动化任务。案例介绍一份留档的 Docker Compose 配置中的六个服务。你可以模拟数据库中断，查看依赖它的服务，再调整备份大小和保留周期，了解示例需要多少存储空间。", "我使用容器化的家庭實驗室執行應用程式、資料庫與自動化工作。案例介紹一份留存的 Docker Compose 設定中的六個服務。你可以模擬資料庫中斷，查看哪些服務依賴它，再調整備份大小和保留期間，瞭解範例需要多少儲存空間。"],
   "I built my home lab to host applications and automate recurring work. This small browser model lets you follow a request from scheduler to API to database and see why a failure in one service affects another.": ["我搭建家庭实验室来托管应用并自动完成重复任务。这个小型浏览器模型可以追踪请求从调度器经过 API 到数据库的过程，理解一个服务的故障为什么会影响另一个。","我搭建家庭實驗室來託管應用程式並自動完成重複任務。這個小型瀏覽器模型可以追蹤請求從排程器經過 API 到資料庫的過程，理解一個服務的故障為什麼會影響另一個。"],
   "I trained three neural networks to predict how fluid moves around a cylinder, then compared their flow predictions.": ["我训练了三种神经网络，预测流体如何绕过圆柱，并比较它们的流场预测。","我訓練了三種神經網路，預測流體如何繞過圓柱，並比較它們的流場預測。"],
-  "I trained three models to predict the next flow field around a cylinder. They learn the same physical problem in different ways: one works with waves, one with a mesh, and one with a grid of pixels. Here you can play their saved predictions and see how the wake behind the cylinder changes.": ["我训练了三种模型，预测圆柱周围下一时刻的流场。它们用不同方式学习同一个物理问题：一种处理波，一种处理网格节点，另一种处理像素网格。在这里可以播放保存的预测，观察圆柱后方的尾流如何变化。","我訓練了三種模型，預測圓柱周圍下一時刻的流場。它們用不同方式學習同一個物理問題：一種處理波，一種處理網格節點，另一種處理像素網格。在這裡可以播放儲存的預測，觀察圓柱後方的尾流如何變化。"],
+  "I prepared the cylinder-flow data, trained the Fourier operator, MeshGraphNet and U-Net, and evaluated their forecasts. I tried different Fourier architectures, including a deeper residual model, and read each result in the context of its own test conditions. Here you can play the saved MeshGraphNet sequence or open still forecasts from the other two models.": ["我准备了圆柱绕流数据，训练了傅里叶算子、MeshGraphNet 和 U-Net，并评估了它们的预测。我试过不同的傅里叶算子架构，包括层数更多的残差模型，并结合各自的测试条件解读结果。在这里可以播放保存的 MeshGraphNet 序列，或查看另外两种模型的静态预测图。", "我準備了圓柱繞流資料，訓練了傅里葉算子、MeshGraphNet 和 U-Net，並評估了它們的預測。我試過不同的傅里葉算子架構，包括層數較多的殘差模型，並依各自的測試條件解讀結果。在這裡可以播放儲存的 MeshGraphNet 序列，或檢視另外兩種模型的靜態預測圖。"],
   "Calculating a detailed fluid simulation takes time. I wanted to see how well a trained model could predict the next state, and where its predictions would start to fail.": ["详细计算流体模拟需要时间。我想了解训练后的模型能多准确地预测下一状态，以及预测会从哪里开始失效。","詳細計算流體模擬需要時間。我想瞭解訓練後的模型能多準確地預測下一狀態，以及預測會從哪裡開始失效。"],
   "I reconstructed heart MRI from fewer measurements and checked whether the important structures survived.": ["我用更少的测量重建心脏 MRI，并检查重要结构是否保留下来。","我用更少的量測重建心臟 MRI，並檢查重要結構是否保留下來。"],
   "Taking fewer MRI measurements could shorten a scan, but it leaves gaps in the image. I wanted to recover the heart’s structure while identifying places where the model might be wrong.": ["减少 MRI 测量可能缩短扫描时间，但图像会出现缺失。我想恢复心脏结构，同时找出模型可能出错的位置。","減少 MRI 量測可能縮短掃描時間，但影像會出現缺失。我想復原心臟結構，同時找出模型可能出錯的位置。"],
   "Drag the divider across the saved heart image. Switch from fourfold to eightfold undersampling and compare the reconstruction with its incomplete input and remaining errors.": ["拖动已保存心脏图像上的分隔线。从四倍切换到八倍欠采样，比较重建图、不完整输入和剩余误差。", "拖動已儲存心臟影像上的分隔線。從四倍切換到八倍欠取樣，比較重建圖、不完整輸入與剩餘誤差。"],
   "I used microscope images to estimate a tiny robot’s tilt and depth, so its position can be tracked.": ["我用显微镜图像估计微型机器人的倾斜角度和深度，以便追踪位置。","我用顯微鏡影像估計微型機器人的傾斜角度和深度，以便追蹤位置。"],
-  "I trained image models to read a microrobot’s orientation and depth from a grayscale microscope image. My coursework compared a network I designed with four adapted image models across 2,000 images and 40 orientations. Here you can inspect actual microscope images, see where the models focused, and compare their recorded errors.": ["我训练图像模型，从灰度显微镜图像中读取微型机器人的朝向和深度。课程项目用 2,000 张图像和 40 种朝向，比较我设计的网络与四种改造后的图像模型。在这里可以查看真实显微镜图像、模型关注的位置，并比较记录的误差。","我訓練影像模型，從灰階顯微鏡影像中讀取微型機器人的朝向和深度。課程專案用 2,000 張影像和 40 種朝向，比較我設計的網路與四種改造後的影像模型。在這裡可以查看真實顯微鏡影像、模型關注的位置，並比較記錄的誤差。"],
+  "I prepared the microscope images, trained the pose and depth models, and evaluated their predictions. I designed a CNN and compared it with four adapted image models using about 2,000 images across 40 orientations. I used a grid search and early training runs to check which learning rates gave stable convergence. Here you can inspect saved microscope images and compare the models’ recorded results.": ["我负责准备显微图像、训练姿态和深度模型，并评估预测结果。我设计了一个卷积神经网络，用约 2,000 张涵盖 40 种姿态的图像，将它与四种改造后的图像模型进行比较。我用网格搜索和初期训练结果检查哪些学习率能稳定收敛。在这里可以查看保存的显微图像，并比较各模型的测试结果。", "我負責準備顯微影像、訓練姿態及深度模型，並評估預測結果。我設計了一個卷積神經網路，以約 2,000 張涵蓋 40 種姿態的影像，將它與四種改良的影像模型進行比較。我用網格搜尋和初期訓練結果檢查哪些學習率能穩定收斂。在這裡可以檢視儲存的顯微影像，並比較各模型的測試結果。"],
   "A tiny robot is hard to guide if I cannot tell how it is tilted or how far it sits below the microscope. I wanted an image model to estimate both from the same type of picture.": ["如果无法判断微型机器人的倾斜角度和它在显微镜下的深度，就很难引导它。我想用图像模型从同一类图像中估计两者。","如果無法判斷微型機器人的傾斜角度和它在顯微鏡下的深度，就很難引導它。我想用影像模型從同一類影像中估計兩者。"],
   "Compare pose and depth responses for the same microscope image. Blend the overlay, then compare a compact model with the larger reference to see the size and error trade-off.": ["比较同一显微镜图像的姿态和深度响应。调整叠加比例，再比较紧凑模型与大型参考模型的大小和误差取舍。", "比較同一顯微鏡影像的姿態與深度反應。調整疊加比例，再比較精簡模型與大型參考模型的大小和誤差取捨。"],
-  "I built a fraud-classification study that lets a model pass difficult cases to a human reviewer. I compared always deciding automatically with handing over the least reliable predictions. The useful question is how much review is needed to reduce costly mistakes, rather than simply making the accuracy number bigger.": ["我制作了一个欺诈分类研究，让模型把困难案例交给人工审核。我比较了全部自动决定和移交最不可靠预测两种方式。真正有用的问题是需要多少人工审核才能减少代价高昂的错误，而不是只追求更高的准确率。","我製作了一個詐欺分類研究，讓模型把困難案例交給人工審核。我比較了全部自動決定和移交最不可靠預測兩種方式。真正有用的問題是需要多少人工審核才能減少代價高昂的錯誤，而不是只追求更高的準確率。"],
+  "I led and implemented the underlying architecture for our fraud-screening study. We compared having a model decide every claim with handing some claims to a simulated reviewer. The exercise helps show how reviewing more claims changes the number of automatic decisions and the risk of costly mistakes.": ["我主导并实现了保险欺诈筛查研究的底层架构。我们比较了让模型处理所有理赔，与将部分理赔转交给模拟审核员的做法。这个练习可以看出，增加审核量会怎样改变自动处理的数量和发生高成本错误的风险。", "我主導並實作了保險詐欺篩查研究的底層架構。我們比較了由模型處理所有理賠案件，以及將部分案件轉交模擬審查員的做法。這個練習可以看出，增加審查量會怎樣改變自動處理的數量和發生高成本錯誤的風險。"],
   "Send uncertain cases to review, then reduce reviewer capacity. Watch the pending queue grow and compare automatic coverage, missed fraud and tail loss.": ["将不确定案例送交复核，再降低复核容量。观察待处理队列增长，比较自动覆盖率、漏检欺诈和尾部损失。", "將不確定案例送交複核，再降低複核容量。觀察待處理佇列成長，比較自動涵蓋率、漏檢欺詐與尾部損失。"],
   "For my MSc thesis, I studied how an insurance broker could narrow a large set of possible insurers to a useful shortlist. I built models that learn from past placements, a view of historical lead shares, and tools for comparing policy wording. I tested what changes when the model can only use information available before a placement. The prototype keeps these views separate so the broker can understand their different purposes; its historical ranking results describe past lead selections, not a guarantee of future suitability.": ["在硕士论文中，我研究保险经纪人如何从大量可能的承保机构中筛出有用的候选清单。我制作了学习历史承保记录的模型、历史主承保份额视图，以及比较保单条款的工具。我测试了模型只能使用承保前已知信息时的变化。原型把这些视图分别呈现，让经纪人理解不同用途；历史排序结果描述过去的主承保选择，并不保证未来适用性。","在碩士論文中，我研究保險經紀人如何從大量可能的承保機構中篩出有用的候選清單。我製作了學習歷史承保記錄的模型、歷史主承保份額檢視，以及比較保單條款的工具。我測試了模型只能使用承保前已知資訊時的變化。原型把這些檢視分別呈現，讓經紀人理解不同用途；歷史排序結果描述過去的主承保選擇，並不保證未來適用性。"],
   "I studied insurer selection for my MSc thesis and built a broker-facing prototype. It brings together a ranking learned from past placements, each insurer’s lead history, and relevant policy wording. I keep the three views separate so a broker can understand why an insurer appears and decide what to investigate next.": ["我在硕士论文中研究承保机构选择，并制作了面向经纪人的原型。它结合从历史承保中学习的排序、各机构的主承保记录，以及相关保单条款。我把三个视图分别呈现，便于经纪人理解机构出现的原因，并决定下一步调查什么。","我在碩士論文中研究承保機構選擇，並製作了面向經紀人的原型。它結合從歷史承保中學習的排序、各機構的主承保記錄，以及相關保單條款。我把三個檢視分別呈現，便於經紀人理解機構出現的原因，並決定下一步調查什麼。"],
@@ -2608,13 +2543,13 @@ export const projectNarrativeCopy = {
   "Swift": ["Swift","Swift"],
   "AppKit": ["AppKit","AppKit"],
   "Read my microrobot vision report": ["阅读我的微型机器人视觉报告","閱讀我的微型機器人視覺報告"],
-  "I built a model that fills in a heart MRI when only part of its measurements are available. I kept the reconstruction tied to the measurements actually taken, then tested image quality, uncertainty and how well the heart could still be outlined. The saved images in the demo show what that looked like.": ["我构建了一个模型，在只获得部分测量数据时补全心脏 MRI。我让重建结果遵循实际采集的测量，再测试图像质量、不确定性，以及心脏轮廓是否仍能准确识别。演示中的已保存图像展示了这些结果。","我建立了一個模型，在只取得部分量測資料時補全心臟 MRI。我讓重建結果遵循實際採集的量測，再測試影像品質、不確定性，以及心臟輪廓是否仍能準確辨識。示範中的已儲存影像展示了這些結果。"],
+  "I prepared cardiac images from the MM-WHS research dataset, simulated using fewer measurements, and trained a model to reconstruct the images. I used a ten-trial Bayesian search to choose training settings, then tested image quality, uncertainty and how well the reconstructions supported segmentation of heart structures. The saved images show individual examples.": ["我使用 MM-WHS 研究数据集准备心脏图像，模拟只保留部分测量值的情况，并训练模型重建图像。我通过十轮贝叶斯搜索选择训练设置，再评估图像质量、不确定性，以及重建图像在多大程度上保留了可供分割的心脏结构。这里展示的是保存的个别样例。", "我使用 MM-WHS 研究資料集準備心臟影像，模擬只保留部分量測值的情況，並訓練模型重建影像。我透過十次試驗的貝氏搜尋選擇訓練設定，再評估影像品質、不確定性，以及重建影像在多大程度上保留了可供分割的心臟構造。這裡展示的是儲存的個別範例。"],
   "Play the saved wake and compare its first and final frames. Then step through the separate error-growth exercise to see why repeatedly feeding back a prediction can amplify mistakes.": ["播放保存的尾流，比较第一帧与最后一帧。再逐步运行独立的误差增长练习，看看反复反馈预测为何会放大错误。", "播放儲存的尾流，比較第一幀與最後一幀。再逐步執行獨立的誤差成長練習，看看反覆回饋預測為何會放大錯誤。"],
   "I used Julia to study how molecular size and attraction change a fluid’s pressure. This browser exposes that part of the model with two example fluids: change their interaction and watch the pressure respond.": ["我用 Julia 研究分子大小和吸引力如何改变流体压力。浏览器用两种示例流体展示模型的这一部分：改变它们的相互作用，观察压力如何响应。","我用 Julia 研究分子大小和吸引力如何改變流體壓力。瀏覽器用兩種範例流體展示模型的這一部分：改變它們的交互作用，觀察壓力如何回應。"],
   "I contributed data to the molecular-recognition study and am listed as a co-author. The team combined conformer searches, theoretical spectra and 2–8 GHz microwave measurements. It considered more than 20 Exaltenone and more than 30 Muscone conformations. Use the example spectra here to see how matching spectral lines helps distinguish candidate structures.": ["我为这项分子识别研究提供了数据，并列为共同作者。团队结合构象搜索、理论光谱和 2–8 GHz 微波测量，研究了 20 多种 Exaltenone 构象和 30 多种 Muscone 构象。你可以用这里的示例光谱，看看如何通过匹配谱线区分候选结构。", "我為這項分子辨識研究提供了資料，並列為共同作者。團隊結合構形搜尋、理論光譜和 2–8 GHz 微波量測，研究了 20 多種 Exaltenone 構形和 30 多種 Muscone 構形。你可以用這裡的範例光譜，看看如何透過比對譜線區分候選結構。"],
   "My MATLAB app for inspecting spectral peaks and making clear figures from laboratory measurements.": ["我用 MATLAB 开发的应用，用于查看光谱峰并将实验室测量绘制成清晰的图表。","我用 MATLAB 開發的應用，用於檢視光譜峰並將實驗室量測繪製成清楚的圖表。"],
   "I build local apps, learning tools and infrastructure for tasks I want to make easier in my own work.": ["我开发本地应用、学习工具和基础设施，让自己工作中的任务更容易完成。","我開發本機應用、學習工具和基礎設施，讓自己工作中的任務更容易完成。"],
-  "I wrote a 26-week reinforcement-learning course with detailed HTML lessons, visual experiments and runnable Jupyter notebooks. The teaching portal is the starting point; GitHub provides the exercises, Python projects and tests. The course materials are in English. The course also connects policy evaluation to causal questions across biological environments. My recorded small-model fine-tuning experiment answered 19 of 32 held-out synthetic prompts correctly, compared with 0 before training; that measures exact answers on this exercise.": ["我编写了 26 周的强化学习课程，包含详细的 HTML 讲解、可视化实验和可运行的 Jupyter 笔记本。课程门户是学习入口，GitHub 提供练习、Python 项目和测试。课程材料使用英语。课程还把策略评估与跨生物环境的因果问题联系起来。已记录的小模型微调实验在 32 道未参与训练的合成题目中答对 19 道，训练前为 0 道；这衡量的是本练习中的精确答案。", "我編寫了 26 週的強化學習課程，包含詳細的 HTML 講解、視覺化實驗和可執行的 Jupyter 筆記本。課程入口網站是學習起點，GitHub 提供練習、Python 專案和測試。課程教材使用英語。課程還把策略評估與跨生物環境的因果問題連繫起來。已記錄的小模型微調實驗在 32 道未參與訓練的合成題目中答對 19 道，訓練前為 0 道；這衡量的是本練習中的精確答案。"],
+  "I wrote a 26-week reinforcement-learning course with English lessons, interactive plots and runnable Jupyter notebooks. Start at the teaching portal and use GitHub for the exercises, Python projects and tests. The final week applies causal reasoning to biological settings. In one small-model fine-tuning exercise, 19 of 32 synthetic additions were correct and in the required format, up from 0 of 32 before fine-tuning. The 32 items were held out of this exercise’s training set.": ["我编写了一套 26 周的强化学习课程，包含英语课程、交互图表和可运行的 Jupyter 笔记本。可以先打开教学网站，再到 GitHub 找练习、Python 项目和测试。最后一周把因果推理应用于生物学场景。在一次小模型微调练习中，32 道合成加法题里有 19 道答对且符合格式要求，微调前为 0 道。这 32 道题未用于该练习的训练。", "我編寫了一套 26 週的強化學習課程，包含英語課程、互動圖表和可執行的 Jupyter 筆記本。可以先開啟教學網站，再到 GitHub 找練習、Python 專案和測試。最後一週把因果推論應用於生物學情境。在一次小模型微調練習中，32 道合成加法題裡有 19 道答對且符合格式要求，微調前為 0 道。這 32 道題未用於這項練習的訓練。"],
   "26 weeks of lessons, visual explanations and Jupyter exercises": ["26 周课程、可视化讲解与 Jupyter 练习", "26 週課程、視覺化講解與 Jupyter 練習"],
   "Direct lesson, notebook and project links for every week": ["每周课程、笔记本与项目的直达链接", "每週課程、筆記本與專案的直達連結"],
   "Interactive plots linked to local Jupyter exercises": ["与本地 Jupyter 练习相连的交互图表", "與本機 Jupyter 練習相連的互動圖表"],

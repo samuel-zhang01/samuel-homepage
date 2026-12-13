@@ -51,7 +51,7 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
   },
   "italian-learning": {
     problem: "At mid-A1, a grammar slide often needs a simpler explanation, a worked example and several chances to use the pattern. Learners also need a realistic route through their materials when daily study time changes.",
-    contribution: "I built source-linked grammar lessons with six exercise formats, three paced study programmes and a personal word bank. The practice engine keeps first answers, hints and later corrections distinct, saves unfinished work, and schedules recall. Page companions connect original tasks to the class materials. Stable lesson IDs and validated backups carry existing progress into the expanded course.",
+    contribution: "I built grammar lessons tied to my class materials, seven study routes and a personal word bank. The portal saves unfinished exercises, keeps your first answer alongside any prompted corrections, and schedules review. Older saved progress still works in the expanded course.",
     pipeline: "reviewed page or slide → bilingual explanation and original practice → first-attempt or supported answer → personal use and delayed recall",
     walkthrough: "Open Today for a short Italian lesson, or try Word Quest under Practice. Type a word from its English clue, check your first answer and see when it comes up for review.",
   },
@@ -75,19 +75,19 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
   },
   "microrobot-vision": {
     problem: "A tiny robot is hard to guide if I cannot tell how it is tilted or how far it sits below the microscope. I wanted an image model to estimate both from the same type of picture.",
-    contribution: "I trained image models to read a microrobot’s orientation and depth from a grayscale microscope image. My coursework compared a network I designed with four adapted image models across 2,000 images and 40 orientations. Here you can inspect actual microscope images, see where the models focused, and compare their recorded errors.",
+    contribution: "I prepared the microscope images, trained the pose and depth models, and evaluated their predictions. I designed a CNN and compared it with four adapted image models using about 2,000 images across 40 orientations. I used a grid search and early training runs to check which learning rates gave stable convergence. Here you can inspect saved microscope images and compare the models’ recorded results.",
     pipeline: "orientation-corrected image → grayscale backbone → pose or depth head → checkpoint, error and split checks",
     walkthrough: "Compare pose and depth responses for the same microscope image. Blend the overlay, then compare a compact model with the larger reference to see the size and error trade-off.",
   },
   "mri-trust": {
     problem: "Taking fewer MRI measurements could shorten a scan, but it leaves gaps in the image. I wanted to recover the heart’s structure while identifying places where the model might be wrong.",
-    contribution: "I built a model that fills in a heart MRI when only part of its measurements are available. I kept the reconstruction tied to the measurements actually taken, then tested image quality, uncertainty and how well the heart could still be outlined. The saved images in the demo show what that looked like.",
+    contribution: "I prepared cardiac images from the MM-WHS research dataset, simulated using fewer measurements, and trained a model to reconstruct the images. I used a ten-trial Bayesian search to choose training settings, then tested image quality, uncertainty and how well the reconstructions supported segmentation of heart structures. The saved images show individual examples.",
     pipeline: "undersampled k-space → zero-filled image → residual U-Net → three soft data-consistency steps → uncertainty and segmentation checks",
     walkthrough: "Drag the divider across the saved heart image. Switch from fourfold to eightfold undersampling and compare the reconstruction with its incomplete input and remaining errors.",
   },
   "cfd-surrogates": {
     problem: "Calculating a detailed fluid simulation takes time. I wanted to see how well a trained model could predict the next state, and where its predictions would start to fail.",
-    contribution: "I trained three models to predict the next flow field around a cylinder. They learn the same physical problem in different ways: one works with waves, one with a mesh, and one with a grid of pixels. Here you can play their saved predictions and see how the wake behind the cylinder changes.",
+    contribution: "I prepared the cylinder-flow data, trained the Fourier operator, MeshGraphNet and U-Net, and evaluated their forecasts. I tried different Fourier architectures, including a deeper residual model, and read each result in the context of its own test conditions. Here you can play the saved MeshGraphNet sequence or open still forecasts from the other two models.",
     pipeline: "previous mesh or grid flow fields → spectral, graph or convolutional model → future velocity and pressure → single-step and rollout evaluation",
     walkthrough: "Play the saved wake and compare its first and final frames. Then step through the separate error-growth exercise to see why repeatedly feeding back a prediction can amplify mistakes.",
   },
@@ -117,7 +117,7 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
   },
   "deferral-risk": {
     problem: "Automating too many uncertain cases can leave costly errors unreviewed, while sending everything to a person overwhelms the review process.",
-    contribution: "I built a fraud-classification study that lets a model pass difficult cases to a human reviewer. I compared always deciding automatically with handing over the least reliable predictions. The useful question is how much review is needed to reduce costly mistakes, rather than simply making the accuracy number bigger.",
+    contribution: "I led and implemented the underlying architecture for our fraud-screening study. We compared having a model decide every claim with handing some claims to a simulated reviewer. The exercise helps show how reviewing more claims changes the number of automatic decisions and the risk of costly mistakes.",
     pipeline: "claim features → calibrated score and uncertainty → deferral rule → automated decisions or human review → coverage and tail risk",
     walkthrough: "Send uncertain cases to review, then reduce reviewer capacity. Watch the pending queue grow and compare automatic coverage, missed fraud and tail loss.",
   },
@@ -135,7 +135,7 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
   },
   "venture-reasoning": {
     problem: "A promising pitch still needs credible demand, a realistic route to customers and enough funding to reach the next useful milestone.",
-    contribution: "I wrote and critiqued venture proposals, then built this calculator to test their assumptions. It connects the customers a business can realistically reach with its sales, monthly spending and funding needs.",
+    contribution: "I prompted a language model to draft a venture explanation, then wrote my own critique of its pitch. I built this calculator to explore how assumptions about reachable customers affect sales, monthly spending and funding needs.",
     pipeline: "potential customers → expected sales → monthly costs → available funding → months to the next milestone",
     walkthrough: "Save a funding plan, increase monthly spending and play the cash timeline. Compare the saved plan with the new balance when the next milestone arrives.",
   },
@@ -200,20 +200,20 @@ export const projectCaseStudies: Record<string, ProjectStory> = {
   "coverd-ai": {
     problem: "When applications and interview notes sit in different places, recruiters have to piece together why someone made the shortlist.",
     contribution: "I founded COVERD and led work on application review and company-aware voice interviews within recruiters’ existing applicant tracking systems.",
-    pipeline: "application → specialist review → voice follow-up → shortlist with reasons → recruiter decision",
+    pipeline: "application → specialist review → optional voice follow-up → shortlist with reasons → recruiter decision",
     walkthrough: "In the worked example, edit the application and see which statements appear under each of the six review questions. Add a follow-up answer and download the review notes.",
   },
   "gromacs-hpc": {
     problem: "Running GPU-assisted molecular simulation on a Windows workstation requires the Linux, driver and container layers to work together.",
-    contribution: "I configured WSL 2, CUDA and Docker and completed a containerised GROMACS topology-preparation step. This work covers environment setup and preprocessing, not a full molecular-dynamics run.",
+    contribution: "I checked that an NVIDIA sample could use the GPU from a container, then used GROMACS to prepare the KALP-15 tutorial topology in a separate container.",
     pipeline: "WSL 2 and GPU configuration → container execution → GROMACS topology preparation",
     walkthrough: "Read how the environment layers fit together and what the completed topology-preparation step produces.",
   },
   "covid-decision-support": {
     problem: "Rapidly changing public epidemiological information needed to support operational decisions.",
-    contribution: "I built public-data decision support and workflow automation during COVID-19 emergency operations in national service.",
-    pipeline: "public epidemiological data → analysis and workflow support → human operational review",
-    walkthrough: "Read the public account of the analysis and operational contribution.",
+    contribution: "I built and maintained the tool from end to end during national service. The SCDF Personnel Department used it to gauge COVID-19 exposure risk and estimate how many staff might need to isolate.",
+    pipeline: "public epidemiological data → risk assessment → staffing estimate for isolation planning",
+    walkthrough: "Read about the public data and my contribution.",
   },
 };
 

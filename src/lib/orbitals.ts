@@ -9,8 +9,8 @@ export const ORBITAL_SOURCES = {
   periodicTable: "https://www.nist.gov/pml/periodic-table-elements",
   elementIndex: "https://physics.nist.gov/PhysRefData/Elements/per_noframes.html",
   lawrencium: "https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?element=103",
-  hydrogen: "https://farside.ph.utexas.edu/teaching/qm/Quantum/node44.html",
-  harmonics: "https://farside.ph.utexas.edu/teaching/qmech/lectures/node76.html",
+  hydrogen: "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom",
+  harmonics: "https://dlmf.nist.gov/14.30",
 } as const;
 
 export type Subshell = { n: number; l: number; electrons: number };

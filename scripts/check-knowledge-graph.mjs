@@ -165,7 +165,7 @@ check('Browser View retains independent provenance and implemented capabilities'
   for (const id of ['method:local-first', 'method:recovery']) assert.ok(edges.some(edge => edge.target === id && edge.relation === 'uses'));
   const origins = edges.filter(edge => edge.relation === 'developed-in').map(edge => edge.target);
   assert.deepEqual(origins, ['experience:personal-projects']);
-  for (const skill of ['python-services', 'recovery']) assert.ok(graph.edges.some(edge => edge.source === `skill:${skill}` && edge.target === 'project:browser-view' && edge.relation === 'evidenced-by'));
+  assert.ok(graph.edges.some(edge => edge.source === 'skill:python-services' && edge.target === 'project:browser-view' && edge.relation === 'evidenced-by'));
 });
 check('New projects work with area fallback and optional explicit concepts', () => {
   const added = { ...projects[0], slug: 'new-project-fixture', area: 'Systems' };
@@ -301,8 +301,8 @@ check('Project comparisons distinguish direct work, education and related contex
   const { projectText } = load('src/lib/projectCopy.ts');
   const get = slug => projects.find(project => project.slug === slug);
   for (const [left, right, prefix, originId] of [
-    ['coverd-ai', 'cv-keyword-automator', 'Related research context', 'coverd'],
-    ['coverd-ai', 'coverd-yasa', 'Work context', 'coverd'],
+    ['coverd-ai', 'cv-keyword-automator', 'Related work', 'coverd'],
+    ['molecular-recognition', 'cprot-spectroscopy-plotter', 'Work context', 'kcl-research-2022'],
     ['microrobot-vision', 'trustworthy-mri-reconstruction', 'Education context', 'imperial'],
   ]) {
     const label = projectOrigins.find(origin => origin.id === originId).label;
@@ -321,6 +321,34 @@ check('Project comparisons distinguish direct work, education and related contex
       }
     }
   }
+  const coverdLabel = projectOrigins.find(origin => origin.id === 'coverd').label;
+  for (const [left, right] of [['coverd-ai', 'coverd-yasa'], ['coverd-yasa', 'coverd-ai']]) {
+    assert.ok(relationship(get(left), get(right)).signals.every(signal => !signal.endsWith(` · ${coverdLabel}`)));
+  }
+});
+check('Deployment, related work and study links describe the recorded project scope', () => {
+  const connects = (source, target, relation) => graph.edges.some(edge => edge.source === source && edge.target === target && edge.relation === relation);
+  assert.ok(connects('project:coverd-yasa', 'experience:personal-projects', 'developed-in'));
+  assert.ok(connects('project:gromacs-hpc', 'experience:personal-projects', 'developed-in'));
+  assert.ok(connects('project:gromacs-hpc', 'experience:kcl-research-2023', 'related-context'));
+  assert.ok(connects('skill:recovery', 'project:browser-view', 'related-context'));
+  assert.ok(!connects('skill:recovery', 'project:browser-view', 'evidenced-by'));
+  for (const slug of ['gromacs-hpc', 'deep-learning-environment-resolver']) {
+    assert.ok(connects(`project:${slug}`, 'method:accelerator-setup', 'uses'));
+    assert.ok(!connects(`project:${slug}`, 'method:recovery', 'uses'));
+  }
+  assert.ok(!connects('skill:operational-decisions', 'method:scheduling', 'concerns'));
+  assert.ok(!connects('project:covid-decision-support', 'method:human-review', 'uses'));
+  assert.ok(!connects('project:coding-series', 'method:regularisation', 'uses'));
+
+  const ya = byId.get('project:coverd-yasa');
+  const personal = byId.get('experience:personal-projects');
+  const education = byId.get('experience:imperial');
+  const vision = byId.get('project:microrobot-vision');
+  assert.equal(knowledgeRelationLabel(ya, personal, 'developed-in'), 'Independent project');
+  assert.equal(knowledgeRelationLabel(personal, ya, 'developed-in'), 'Independent project');
+  assert.equal(knowledgeRelationLabel(education, vision, 'developed-in'), 'Project from these studies');
+  assert.equal(knowledgeRelationLabel(vision, education, 'developed-in'), 'Developed during these studies');
 });
 check('Document controls open only declared project PDFs and keep library-only additions navigable', () => {
   const fixture = {

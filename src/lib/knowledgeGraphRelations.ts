@@ -3,7 +3,13 @@ import type { KnowledgeEdge, KnowledgeNode } from "../data/knowledgeGraph";
 /** Labels describe the actual direction of a connection. A shared subject is
  * never presented as proof of employment or proficiency. */
 export function knowledgeRelationLabel(selected: KnowledgeNode, node: KnowledgeNode, relation: KnowledgeEdge["relation"]): string {
-  if (relation === "related-context") return selected.kind === "skill" || node.kind === "skill" ? "Related subject context" : "Related research context";
+  if (relation === "related-context") return selected.kind === "skill" || node.kind === "skill" ? "Related subject context" : "Related work";
+  if (relation === "developed-in") {
+    if (selected.id === "experience:personal-projects" || node.id === "experience:personal-projects") return "Independent project";
+    if (selected.kind === "education") return "Project from these studies";
+    if (node.kind === "education") return "Developed during these studies";
+    return selected.kind === "project" ? "Developed in this context" : "Project from this experience";
+  }
   if (relation === "evidenced-by") {
     if (node.kind === "document") return "Read about this skill";
     if (selected.kind === "document") return "Skill described here";
@@ -14,8 +20,7 @@ export function knowledgeRelationLabel(selected: KnowledgeNode, node: KnowledgeN
   if (relation === "supports-record") return selected.kind === "document" ? "Record supported by this document" : "Document supporting this record";
   if (relation === "covers") return node.kind === "topic" ? "Subject in this record" : "Record covering this subject";
   if (relation === "concerns") return node.kind === "topic" || node.kind === "method" ? "Related subject or method" : "Record connected to this idea";
-  if (node.kind === "project") return ["experience", "education"].includes(selected.kind) ? "Project from this experience" : selected.kind === "method" ? "Project using this method" : "Project in this subject";
-  if (node.kind === "experience" || node.kind === "education") return "Developed in this context";
+  if (node.kind === "project") return selected.kind === "method" ? "Project using this method" : "Project in this subject";
   if (node.kind === "method") return selected.kind === "topic" ? "Method in this subject" : "Uses this method";
   return selected.kind === "method" ? "Part of this subject" : "Explores this subject";
 }
@@ -46,6 +51,9 @@ export const knowledgeGraphExtensionCopy: Record<string, readonly [string, strin
   "Read about this skill": ["阅读技能介绍", "閱讀技能介紹"],
   "Skill described here": ["文中介绍的技能", "文中介紹的技能"],
   "Related work": ["相关工作", "相關工作"],
+  "Independent project": ["独立项目", "獨立專案"],
+  "Project from these studies": ["在此学习阶段开展的项目", "在此學習階段開展的專案"],
+  "Developed during these studies": ["在此学习阶段开展", "在此學習階段開展"],
   "Skill demonstrated in this project": ["此项目展示的技能", "此專案展示的技能"],
   "Practised in this record": ["在此经历中运用", "在此經歷中運用"],
   "Skill practised in this record": ["此经历中运用的技能", "此經歷中運用的技能"],

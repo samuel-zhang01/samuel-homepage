@@ -602,9 +602,9 @@ export const portfolioCopy = {
     "教育背景 · {0}",
     "教育背景 · {0}"
   ],
-  "Related research context · {0}": [
-    "相关研究背景 · {0}",
-    "相關研究背景 · {0}"
+  "Related work · {0}": [
+    "相关工作 · {0}",
+    "相關工作 · {0}"
   ],
   "Exact tool · {0}": [
     "共同工具 · {0}",

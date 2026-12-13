@@ -543,8 +543,8 @@ function WealthView() {
       <section className={styles.financePanel}>
         <div className={styles.panelTitle}><div><span>ONE PLACE FOR YOUR MONEY</span><h3>From balances to better decisions</h3></div></div>
         <ul className={styles.signalStack}>
-          <li><span className={styles.signalGood}>5</span><div><strong>Bank and credit accounts</strong><p>Lunch Flow feeds, pending payments and retained statement history.</p></div></li>
-          <li><span className={styles.signalGood}>2</span><div><strong>Trading platforms</strong><p>Trading 212 and Moomoo: read-only investment connections, holdings and account values.</p></div></li>
+          <li><span className={styles.signalGood}>5</span><div><strong>Sample bank and credit accounts</strong><p>Example feeds, pending payments and statement history. The app connects to banks using Lunch Flow.</p></div></li>
+          <li><span className={styles.signalGood}>2</span><div><strong>Sample trading platforms</strong><p>Sample Trading 212 and Moomoo holdings and balances. The app connects to brokers in read-only mode.</p></div></li>
           <li><span className={styles.signalWarn}>↻</span><div><strong>Recurring payment checker</strong><p>Find regular bills, estimate monthly commitments and flag changing prices.</p></div></li>
         </ul>
       </section>

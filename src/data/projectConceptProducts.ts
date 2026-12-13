@@ -286,7 +286,7 @@ export const projectConceptProducts: Readonly<Record<string, ProductConceptMetad
         "caption": "The view connects each day’s workload to the jobs that create it."
       }
     ],
-    "note": "Fictional jobs; the real seven-component platform refreshes every two hours."
+    "note": "These jobs are fictional. The GROWMAT showcase describes a two-hour refresh schedule."
   },
   "ocean-depths-finance": {
     "title": "Understand a balance change before calling it spending",
@@ -495,7 +495,7 @@ export const projectConceptProducts: Readonly<Record<string, ProductConceptMetad
       },
       {
         "name": "GPU container",
-        "caption": "CUDA and the container toolkit connect the GPU to a scientific container."
+        "caption": "A containerised NVIDIA sample checks GPU access."
       },
       {
         "name": "Prepare topology",
@@ -513,7 +513,7 @@ export const projectConceptProducts: Readonly<Record<string, ProductConceptMetad
     "steps": [
       {
         "name": "Schedule a backup",
-        "caption": "A scheduled dump creates a recovery point for the database."
+        "caption": "A successful scheduled dump creates a recovery point for the database."
       },
       {
         "name": "Detect failure",
@@ -553,26 +553,26 @@ export const projectConceptProducts: Readonly<Record<string, ProductConceptMetad
     "note": "Recorded seeded browser run, not a market prediction or a real trade."
   },
   "covid-decision-support": {
-    "title": "Changing public information becomes a planning brief",
+    "title": "From public data to staff isolation planning",
     "steps": [
       {
-        "name": "Gather",
-        "caption": "Public epidemiological information is the starting point."
+        "name": "Public data",
+        "caption": "The tool drew on public epidemiological data."
       },
       {
-        "name": "Review changes",
-        "caption": "Analysis connects changing information with planning questions."
+        "name": "Exposure risk",
+        "caption": "The Personnel Department used the tool to assess exposure risk."
       },
       {
-        "name": "Prepare the brief",
-        "caption": "Workflow automation helps put the relevant context in one place."
+        "name": "Isolation estimate",
+        "caption": "The tool helped estimate how many staff might need to isolate."
       },
       {
-        "name": "Human review",
-        "caption": "People review the planning context before operational decisions."
+        "name": "Office planning",
+        "caption": "The team used these estimates to plan for a safer office."
       }
     ],
-    "note": "Public contribution sketch only; operational and personnel details stay private."
+    "note": "An illustration of how the tool helped with personnel planning."
   },
   "coding-series": {
     "title": "A sampler can reject a move and still make progress",

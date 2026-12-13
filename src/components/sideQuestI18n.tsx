@@ -156,7 +156,7 @@ const zhCN: Record<string, string> = {
   "OFFICIAL WORKED EXAMPLE": "官方计算示例",
   "NOT SIDEQUEST'S SCORE": "并非 SIDEQUEST 的得分",
   "BUILD score": "开发得分",
-  "Verified team distance": "已验证团队距离",
+  "Example team distance": "示例团队距离",
   "BUILD": "开发",
   "FINAL": "总分",
   "The event pack illustrates the formula with BUILD 30 + 50 km ÷ 2 = 55. SideQuest's exact judge score is not documented. If the reported 44 km matched the verified score distance, it would have contributed 22 points.": "活动资料用“开发 30 分 + 50 公里 ÷ 2 = 55”说明公式。SideQuest 的确切评审分数没有记录；若报道的 44 公里与计分验证距离一致，则可贡献 22 分。",
@@ -276,7 +276,7 @@ const zhCN: Record<string, string> = {
   "Authenticated WebSocket sessions relayed ephemeral camera chunks. Spectators saw an abstracted route; cheers and challenge decisions persisted.": "经过身份验证的 WebSocket 会话转发临时摄像片段。观众看到的是抽象路线；喝彩与挑战决定会被保留。",
   "At the hackathon": "在比赛现场",
   "The hackathon guest flow was not production authentication, pledge commitments did not charge money, and the live relay was designed for limited event concurrency.": "黑客松访客流程并非生产级身份验证，认捐承诺不会扣款，实时接力也只按活动期间的有限并发量设计。",
-  "Original event deployment ↗": "原始活动部署 ↗",
+  "Hackathon build ↗": "黑客松当天版本 ↗",
   "SideQuest source ↗": "SideQuest 源代码 ↗",
 
   "Sam's Cabinet of Curiosities · Latest field note": "Sam 的好奇心陈列柜 · 最新现场记录",

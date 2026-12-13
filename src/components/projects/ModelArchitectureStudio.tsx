@@ -783,7 +783,7 @@ export function ModelArchitectureStudio({ locale = "en-GB" }: { locale?: Locale 
                 })}</tbody>
               </table>
             </div>
-            <p className={styles.exclusion}>The final-retraining report gives ResNet34 depth RMSE as 0.204 in the abstract, 0.0141 in the prose and 0.0204 in the final table and conclusion. I keep those conflicting figures separate from the five-model comparison: its ResNet34 depth bar uses 0.0256.</p>
+            <p className={styles.exclusion}>The final ResNet34 retraining table lists a depth RMSE of 0.0204 and an MAE of 0.0141. The abstract gives 0.204, and the prose calls 0.0141 RMSE. The five-model chart shows the earlier ResNet34 run, with a depth RMSE of 0.0256.</p>
           </div>
         </div>
       </section>

@@ -142,7 +142,7 @@ export const profileExperiences: ProfileExperience[] = [
     role: "Commander’s Personal Assistant / Sergeant",
     company: "Singapore Civil Defence Force",
     location: "Singapore",
-    copy: "Built decision-support and workflow automation during COVID-19 emergency operations using public epidemiological data. Personnel records, operational processes, infrastructure and scale remain protected.",
+    copy: "I built the COVID-19 decision-support tool end to end using public epidemiological data. Our Personnel Department used it to assess exposure risk and estimate how many staff might need to isolate.",
     detail: "Supported senior leaders in time-critical operations, balancing incomplete information, rapid prioritisation and accountability across large-scale personnel operations.",
     tag: "SERVICE",
   },
@@ -208,7 +208,7 @@ export const profileSkills: ProfileSkill[] = [
   {
     id: "data-modelling", group: "engineering", title: "SQL, PostgreSQL & data modelling",
     description: "In GROWMAT, ten datasets feed eleven PostgreSQL tables used to calculate workloads and available capacity. In YASA, the database connects bookings to attendees and reserved time slots.",
-    projectSlugs: ["growmat", "coverd-yasa"], originIds: ["pfizer", "pfizer-placement", "coverd"], conceptIds: ["scheduling", "infrastructure"], sourceIds: ["growmat-showcase", "archive:coverd-yasa"],
+    projectSlugs: ["growmat", "coverd-yasa"], originIds: ["pfizer", "pfizer-placement", "personal-projects"], conceptIds: ["scheduling", "infrastructure"], sourceIds: ["growmat-showcase", "archive:coverd-yasa"],
   },
   {
     id: "retrieval-ranking", group: "evaluation", title: "Retrieval, document intelligence & ranking",
@@ -233,12 +233,12 @@ export const profileSkills: ProfileSkill[] = [
   {
     id: "recovery", group: "infrastructure", title: "Backups, reliability & recovery",
     description: "GROWMAT scheduled daily database backups with 180 days of retention. My home lab has a restore script, but I have no recorded restore-test result for the setup shown here.",
-    projectSlugs: ["browser-view", "growmat", "home-automation-stack"], originIds: ["pfizer", "personal-projects"], conceptIds: ["recovery", "evaluation"], sourceIds: ["archive:browser-view", "growmat-showcase", "archive:home-automation-stack"],
+    projectSlugs: ["growmat", "home-automation-stack"], relatedProjectSlugs: ["browser-view"], originIds: ["pfizer", "personal-projects"], conceptIds: ["recovery"], sourceIds: ["growmat-showcase", "archive:home-automation-stack"],
   },
   {
     id: "accelerators", group: "infrastructure", title: "Accelerator & scientific environments",
-    description: "The environment planner checks accelerator compatibility. GROMACS work covers GPU-capable container setup and topology preprocessing, with its scope recorded separately from earlier research.",
-    projectSlugs: ["deep-learning-environment-resolver", "gromacs-hpc"], originIds: ["personal-projects"], conceptIds: ["recovery", "infrastructure"], sourceIds: ["archive:deep-learning-environment-resolver", "archive:gromacs-hpc"],
+    description: "The environment planner compares recorded CPU and GPU installation paths using example hosts. My GROMACS notes record a container GPU check and a separate topology-preparation step.",
+    projectSlugs: ["deep-learning-environment-resolver", "gromacs-hpc"], originIds: ["personal-projects"], conceptIds: ["accelerator-setup"], sourceIds: ["archive:deep-learning-environment-resolver", "archive:gromacs-hpc"],
   },
   {
     id: "scientific-programming", group: "scientific", title: "Julia, MATLAB & scientific Python",
@@ -267,8 +267,8 @@ export const profileSkills: ProfileSkill[] = [
   },
   {
     id: "operational-decisions", group: "product", title: "Decision support under pressure",
-    description: "National service combined public-data workflow automation during COVID-19 with time-critical support for senior leaders. Operational and personnel details remain protected.",
-    projectSlugs: ["covid-decision-support"], originIds: ["scdf"], conceptIds: ["scheduling", "human-systems"], sourceIds: ["cv", "archive:covid-decision-support"],
+    description: "I built a tool the SCDF Personnel Department used to assess COVID-19 exposure risk and plan for staff isolation. In the same role, I supported senior leaders in time-critical operations.",
+    projectSlugs: ["covid-decision-support"], originIds: ["scdf"], conceptIds: ["decisions", "human-systems"], sourceIds: ["cv", "archive:covid-decision-support"],
   },
 ];
 

@@ -1,5 +1,60 @@
 # Verification and maintenance
 
+## Expanded project audit — 13 December 2026
+
+The audit covered all 43 catalogue projects and the SideQuest field journal.
+It compared contributions, public descriptions, software behaviour, figures
+and relationships with the project repositories, published documents,
+recorded experiments, or Samuel’s firsthand account. The portfolio now says
+SCDF Personnel used the tool Samuel built to assess exposure risk and estimate
+possible staff isolation. YASA is recorded as independent work. The research
+projects state Samuel’s end-to-end responsibility and illustrate specific
+model comparisons. The Microrobot retraining table reports RMSE 0.0204 and
+MAE 0.0141 on its normalised depth scale. Safe Learning to Defer retains all
+three authors, names Samuel’s architecture contribution and identifies the
+simulated reviewer.
+
+Corrections also cover the seven Parliamo programmes, the Bandit Lab’s paired
+Bernoulli runs, STUDY-RL’s scoring, CV Studio’s workspace boundary, GROWMAT’s
+configured schedules and the venture critique’s authorship. An unresolvable
+SideQuest host was replaced with the final event-day commit. Orbital Lab
+references now point to OpenStax and NIST after the original host’s certificate
+check failed. The private infrastructure map passed structural validation
+with partial coverage. The public lab demo represents a saved Compose
+configuration and simulated backup behaviour.
+
+The full prebuild, lint and standalone output checks passed. The expanded
+Chromium crawl passed all 856 journeys in UK English, US English, Simplified
+Chinese and Traditional Chinese at 320px and desktop widths.
+
+| Journey group | Passed |
+| --- | --- |
+| Project descriptions, metadata, resources and navigation | 344 |
+| Working demo controls and external project destinations | 240 |
+| PDF opens and reads | 40 |
+| Desktop utilities and related application routes | 96 |
+| Desktop sections and case stories | 136 |
+
+Another 297 checks exercised every one of 33 image entries across 21
+galleries, including the original dimensions, alt text, captions, source
+links and full-size controls. That sweep includes a 320px Traditional
+Chinese WebKit pass. Focused browser checks included
+20 research journeys and eight keyboard journeys for graph and profile
+relationships. The graph has 110 nodes and 398 links. Eight additional
+journeys exercised the insurance experiment’s controls and confirmed the
+Orbital Lab references. All 61
+checked public destinations passed after the link repairs. CV Studio backend
+behaviour was exercised with synthetic local fixtures. Native installs,
+new model training and home-lab restore tests were outside the review.
+
+The local 135-file archive includes the report, project questions, screenshots,
+public source and path checks, and failed and final browser receipts. Every
+archive member was read back and verified against its SHA-256. The archive is
+`~/.local/share/samuel-homepage/review-archive/portfolio-expanded-audit-20261213.tar.gz`
+with SHA-256
+`412aac2ab9745ca995285655578f9522e615a67dcb61c49f57998258e9371fd9`.
+The production release record is shown below.
+
 ## Project figure sizing and owner confirmations — 13 December 2026
 
 Project galleries, CFD forecasts and the MRI source comparison share a figure

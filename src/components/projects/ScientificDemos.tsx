@@ -156,7 +156,7 @@ export function CfdSurrogateDemo() {
       </dl>
     </section>
     <EvidenceNote icon="chart" title="What I learned">
-      FNO and MeshGraphNet learned close matches on sets checked during training. My U-Net struggled on a separate 20-file set with different flow statistics. A small training error is not enough: I need to test the conditions where a surrogate will actually be used.
+      FNO and MeshGraphNet had low errors on evaluation sets that I checked during training. My U-Net had a higher error on a separate 20-file set with different flow statistics. To compare the three, I would need to test them on the same unseen flow conditions.
     </EvidenceNote>
   </DemoWindow></ProjectCopy>;
 }

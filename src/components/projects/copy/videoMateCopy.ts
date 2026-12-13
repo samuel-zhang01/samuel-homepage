@@ -58,7 +58,7 @@ export const videoMateCopy = {
   "I built VideoMate to inspect damaged videos, keep readable material and leave originals untouched.": ["我开发 VideoMate，用来检查受损视频、保留可读取的内容，并保持原件不变。", "我開發 VideoMate，用來檢查受損影片、保留可讀取的內容，並保持原件不變。"],
   "Get started from source": ["从源代码开始使用", "從原始碼開始使用"],
   "Read my user guide": ["阅读我的使用指南", "閱讀我的使用指南"],
-  "0.8.5 source preview · desktop installers are still in development": ["0.8.5 源代码预览 · 桌面安装包仍在开发", "0.8.5 原始碼預覽 · 桌面安裝套件仍在開發"],
+  "Source preview · desktop installers are still in development": ["源代码预览 · 桌面安装包仍在开发", "原始碼預覽 · 桌面安裝套件仍在開發"],
   "Choose a VideoMate task": ["选择 VideoMate 任务", "選擇 VideoMate 工作"],
   "Try the processing workflow": ["体验处理流程", "體驗處理流程"],
   "Inspection": ["检查方式", "檢查方式"],

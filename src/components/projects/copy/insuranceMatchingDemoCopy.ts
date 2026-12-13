@@ -111,10 +111,7 @@ export const insuranceMatchingDemoCopy = {
     "保险领保市场证据实验室",
     "保險領保市場證據實驗室"
   ],
-  "Current design · broker order": [
-    "当前设计 · 经纪人顺序",
-    "當前設計 · 經紀人順序"
-  ],
+  "Separate checks · original panel order": ["分项检查 · 原始名单顺序", "分項檢查 · 原始名單順序"],
   "Retired composite · what-if": [
     "已停用的综合分 · 假设测试",
     "已停用的綜合分 · 假設測試"
@@ -207,22 +204,13 @@ export const insuranceMatchingDemoCopy = {
     "选择工作台展示的机制",
     "選擇工作臺展示的機制"
   ],
-  "The current design keeps Trading, historical lead share and Wording separate. The weighted composite remains only as a sensitivity experiment; its visible weights show why premature aggregation is risky.": [
-    "当前设计分别呈现交易表现、历史领保份额和条款。加权综合分仅保留为敏感性实验；公开权重说明过早汇总的风险。",
-    "當前設計分別呈現交易表現、歷史領保份額和條款。加權綜合分僅保留為敏感性實驗；公開權重說明過早彙總的風險。"
-  ],
-  "CURRENT": [
-    "当前",
-    "當前"
-  ],
+  "In Broker comparison, the three checks sit side by side in the starting panel order. In Composite sandbox, try changing the weights and see which insurers move up or down.": ["在经纪人对比模式下，三项检查并列展示，保留原始名单顺序。在组合评分试验中，可以调整权重，观察哪些保险公司的排名上升或下降。", "在經紀人比較模式下，三項檢查並列顯示，保留原始名單順序。在組合評分試驗中，可以調整權重，觀察哪些保險公司的排名上升或下降。"],
+  "SEPARATE CHECKS": ["分项检查", "分項檢查"],
   "Evidence view": [
     "证据视图",
     "證據視圖"
   ],
-  "Preserve broker order": [
-    "保留经纪人顺序",
-    "保留經紀人順序"
-  ],
+  "Keep the starting order": ["保留原始顺序", "保留原始順序"],
   "⚠ RETIRED": [
     "⚠ 已停用",
     "⚠ 已停用"
@@ -679,10 +667,7 @@ export const insuranceMatchingDemoCopy = {
     "变化",
     "變化"
   ],
-  "Same weights and guardrails; only the synthetic risk context changes. Rank movement exposes whether a market is generally strong or specifically aligned to the opportunity.": [
-    "权重和约束不变，仅改变虚构风险背景。排名变化说明市场是普遍较强，还是特别符合当前机会。",
-    "權重和約束不變，僅改變虛構風險背景。排名變化說明市場是普遍較強，還是特別符合當前機會。"
-  ],
+  "Both columns use the same weights and checks for readiness. The comparison column uses its starting records. The current column includes any example checks you completed.": ["两列使用同样的权重和审查条件。对照列使用初始记录，当前列包含你已完成的示例核查。", "兩欄使用同樣的權重和審查條件。對照欄使用初始紀錄，目前欄包含你已完成的範例核查。"],
   "Methodology & disclosure card": [
     "方法与说明",
     "方法與說明"
@@ -719,26 +704,17 @@ export const insuranceMatchingDemoCopy = {
     "冷启动回退、市场身份核查、空值处理和经纪人复核边界。",
     "冷啟動回退、市場身份核查、空值處理和經紀人複核邊界。"
   ],
-  "The current audited implementation retires the cross-pillar composite until a shared objective is validated.": [
-    "在共同目标得到验证之前，当前实现已停用跨维度综合分。",
-    "在共同目標得到驗證之前，當前實現已停用跨維度綜合分。"
-  ],
+  "I kept the three checks separate in the thesis comparison. The browser lets you explore what happens when they are combined.": ["在论文的对比方案中，我把三项检查分开。你可以在浏览器里试试合并评分会有什么变化。", "在論文的比較方案中，我把三項檢查分開。你可以在瀏覽器裡試試合併評分會有什麼變化。"],
   "Illustrative in this public demo": [
     "本演示的示例设定",
     "本演示的示例設定"
   ],
-  "Every risk, market identity, explanation, signal value and confidence level.": [
-    "所有风险、市场身份、说明、信号数值和置信度。",
-    "所有風險、市場身份、說明、訊號數值和信心度。"
-  ],
+  "The risks, insurers and input scores are fictional. The confidence badge combines the example’s reliability setting with the share of weights covered by the available checks.": ["风险、保险公司和输入分数都是虚构的。置信度标签由示例的可靠度及现有检查覆盖的权重比例计算。", "風險、保險公司和輸入分數都是虛構的。信心標籤由範例的可靠度及現有檢查涵蓋的權重比例計算。"],
   "The retired-sandbox adjustable weights, panel min–max transform and displayed composite equation.": [
     "停用沙盒中的可调权重、候选市场最小—最大变换和所示综合分公式。",
     "停用沙盒中的可調權重、候選市場最小—最大變換和所示綜合分公式。"
   ],
-  "Every rank re-ordering and Top-3 outcome; these are sensitivity probes, not the current application's policy.": [
-    "所有重新排序和前 3 名结果均用于敏感性测试，不代表当前应用的策略。",
-    "所有重新排序和前 3 名結果均用於敏感性測試，不代表當前應用的策略。"
-  ],
+  "The order of insurers in the sandbox changes with the weights and checks you choose. The ranking describes this example.": ["试验中的保险公司顺序随你选的权重和检查项改变。排名只描述此示例。", "試驗中的保險公司順序會隨你選的權重和檢查項目改變。排名只描述這個範例。"],
   "The authority check, minimum number of checks, review notes and rankings all use fictional examples.": [
     "授权检查、所需的最少检查项、复核说明和排名均采用虚构示例。",
     "授權檢查、所需的最少檢查項目、複核說明與排名均採用虛構範例。"
@@ -1063,7 +1039,7 @@ export const insuranceMatchingDemoCopy = {
 ,
   "Compare matching approaches": ["比较匹配方法", "比較配對方法"],
   "Information for {0}": ["{0} 的信息", "{0} 的資訊"],
-  "{0} markets ready to review; {1} gated. Broker order preserved.": ["{0} 家公司可供审查；{1} 家待核实。保留经纪人顺序。", "{0} 家公司可供審查；{1} 家待確認。保留經紀人順序。"],
+  "{0} insurers ready for review. {1} on hold. Original panel order kept.": ["{0} 家保险公司可供审查，{1} 家待核实。保留原始名单顺序。", "{0} 家保險公司可供審查，{1} 家待確認。保留原始名單順序。"],
   "{0} ready to review · {1} gated": ["{0} 家可供审查 · {1} 家待核实", "{0} 家可供審查 · {1} 家待確認"],
   "Compare insurers for a lead role": ["比较主承保保险公司", "比較主承保保險公司"],
   "I built a comparison workflow for brokers choosing an insurer to lead an insurance placement. It puts trading history, past lead roles and policy wording side by side.": ["我构建了一个比较流程，帮助经纪人选择保险安排的主承保公司，把交易历史、过往主承保角色与保单条款并列展示。", "我建置了一個比較流程，協助經紀人選擇保險安排的主承保公司，把交易歷史、過往主承保角色與保單條款並列展示。"],
@@ -1084,10 +1060,10 @@ export const insuranceMatchingDemoCopy = {
   "{0}/3": ["{0}/3", "{0}/3"]
 ,
   "Comparison inputs": ["比较输入条件", "比較輸入條件"],
-  "Three checks · broker order": ["三项检查 · 经纪人顺序", "三項檢查 · 經紀人順序"],
+  "Three checks · original panel order": ["三项检查 · 原始名单顺序", "三項檢查 · 原始名單順序"],
   "Combined score": ["综合分数", "綜合分數"],
   "Comparison key": ["比较图例", "比較圖例"],
-  "Historical comparison": ["历史比较", "歷史比較"],
+  "Two ways to compare": ["两种比较方法", "兩種比較方式"],
   "Three checks describe each insurer separately.": ["三项检查分别描述每家保险公司。", "三項檢查分別描述每家保險公司。"],
   "I keep the broker’s order and show what is known about each insurer. A missing check stays missing.": ["我保留经纪人的顺序，并展示每家保险公司的已知信息。缺少的检查会保持缺失。", "我保留經紀人的順序，並展示每家保險公司的已知資訊。缺少的檢查會保持缺失。"],
   "Require enough completed checks before pinning.": ["固定公司前要求完成足够的检查。", "固定公司前要求完成足夠的檢查。"],

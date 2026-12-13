@@ -91,7 +91,7 @@ export const projectMenuCopy = {
     "GROWMAT",
     "GROWMAT"
   ],
-  "GROWMAT helps lab planners see which jobs put their team over capacity. Its workload forecast refreshes every two hours.": ["GROWMAT 帮助实验室的排程人员找出哪些任务会超出团队的处理能力。工作量预测每两小时更新一次。", "GROWMAT 協助實驗室的排程人員找出哪些工作會超出團隊的負荷。工作量預測每兩小時更新一次。"],
+  "GROWMAT helps lab planners see which jobs put their team over capacity. Its workload forecasts are scheduled to refresh every two hours.": ["GROWMAT 帮助实验室的排程人员找出哪些任务会超出团队的处理能力。工作量预测设为每两小时更新一次。", "GROWMAT 協助實驗室的排程人員找出哪些工作會超出團隊的產能。工作量預測設定為每兩小時更新一次。"],
   "Insurance Lead-Market Matching": [
     "保险承保市场匹配",
     "保險承保市場匹配"
@@ -109,15 +109,15 @@ export const projectMenuCopy = {
     "Am I Broke?",
     "Am I Broke?"
   ],
-  "COVERD-YASA Scheduling": [
-    "COVERD-YASA 排期",
-    "COVERD-YASA 排期"
+  "YASA Scheduling": [
+    "YASA 预约排程",
+    "YASA 預約排程"
   ],
   "YASA": [
     "YASA",
     "YASA"
   ],
-  "Find a time with one host or a whole team. YASA checks their calendars and shows available times in the guest’s time zone.": ["约一位主持人或整个团队时，YASA 会查看他们的日历，并按访客所在的时区显示可约时段。", "與一位主持人或整個團隊預約時，YASA 會查看他們的行事曆，並依訪客所在的時區顯示可預約時段。"],
+  "Find a time with one host or a whole team. YASA checks their calendars and shows available times in the guest’s time zone.": ["想与某个人或整个团队会面？YASA 会查看对方的日历，并按访客的时区显示可预约的时间。", "想和某個人或整個團隊開會？YASA 會查看對方的行事曆，並依訪客的時區顯示可預約時段。"],
   "Parliamo! Italian Learning Portal": [
     "Parliamo! 意大利语学习门户",
     "Parliamo! 意大利語學習門戶"
@@ -230,10 +230,7 @@ export const projectMenuCopy = {
     "Safe-L2D",
     "Safe-L2D"
   ],
-  "Combining fraud predictions with human review by balancing automated coverage, uncertainty and costly errors.": [
-    "平衡自动处理覆盖率、不确定性和高成本误判，将欺诈预测与人工审阅结合起来。",
-    "平衡自動處理覆蓋率、不確定性和高成本誤判，將欺詐預測與人工審閱結合起來。"
-  ],
+  "A fraud-screening study that uses a simulated reviewer to explore when to hand over uncertain claims.": ["一项保险欺诈筛查研究，利用模拟审核员探索何时应将不确定的理赔交给人工复核。", "一項保險詐欺篩查研究，利用模擬審查員探討何時應將不確定的理賠案件交給人工複核。"],
   "Causal Adjustment & OPE Lab": [
     "因果调整与离策略评估实验室",
     "因果調整與離策略評估實驗室"
@@ -302,10 +299,7 @@ export const projectMenuCopy = {
     "深度学习环境",
     "深度學習環境"
   ],
-  "Automating scientific Python and deep-learning setup across operating systems, processor architectures and CPU/GPU configurations.": [
-    "跨操作系统、处理器架构及 CPU/GPU 配置，自动搭建科学 Python 与深度学习环境。",
-    "跨操作系統、處理器架構及 CPU/GPU 配置，自動搭建科學 Python 與深度學習環境。"
-  ],
+  "A recorded scientific Python installer and a browser planner for comparing CPU and GPU setup paths.": ["一份留档的科学计算 Python 安装脚本，以及可比较 CPU 和 GPU 配置路线的浏览器规划工具。", "一份留存的科學運算 Python 安裝指令碼，以及可比較 CPU 和 GPU 設定方式的瀏覽器規劃工具。"],
   "WSL 2 + GROMACS GPU Setup Notes": [
     "WSL 2 与 GROMACS GPU 环境笔记",
     "WSL 2 與 GROMACS GPU 環境筆記"
@@ -314,10 +308,7 @@ export const projectMenuCopy = {
     "GROMACS 环境",
     "GROMACS 環境"
   ],
-  "Preparing a Windows workstation for GPU-capable scientific containers and an initial GROMACS topology calculation.": [
-    "为 Windows 工作站配置 GPU 科学计算容器，并完成初始 GROMACS 拓扑准备。",
-    "為 Windows 工作站配置 GPU 科學計算容器，並完成初始 GROMACS 拓撲準備。"
-  ],
+  "Setting up GPU access in WSL 2 containers and preparing a tutorial molecular topology with GROMACS.": ["在 WSL 2 容器中配置 GPU 访问，并用 GROMACS 为教学示例准备分子拓扑。", "在 WSL 2 容器中設定 GPU 存取，並用 GROMACS 為教學範例準備分子拓樸。"],
   "Home Lab Infrastructure & Recovery": [
     "家庭实验室基础设施与恢复",
     "家庭實驗室基礎設施與恢復"
@@ -326,10 +317,7 @@ export const projectMenuCopy = {
     "家庭实验室",
     "家庭實驗室"
   ],
-  "Building and maintaining a containerised home lab with connected services, scheduled database backups and recovery tooling.": [
-    "构建并维护容器化家庭实验室，连接各项服务，定时备份数据库并配备恢复工具。",
-    "建置並維護容器化家庭實驗室，連接各項服務，定時備份資料庫並配備恢復工具。"
-  ],
+  "A home lab with self-hosted services and a six-service case study on dependencies, backup configuration and recovery planning.": ["自托管服务组成的家庭实验室，以及一个涵盖依赖关系、备份配置和恢复规划的六服务案例。", "自架服務組成的家庭實驗室，以及一個涵蓋相依關係、備份設定和復原規劃的六服務案例。"],
   "Stochastic Market Impact Simulator": [
     "随机市场冲击模拟器",
     "隨機市場衝擊模擬器"
@@ -346,10 +334,7 @@ export const projectMenuCopy = {
     "COVID-19 决策支持",
     "COVID-19 決策支援"
   ],
-  "Decision support and workflow automation developed for pandemic-era emergency operations.": [
-    "为疫情时期的应急行动开发决策支持和流程自动化。",
-    "為疫情時期的應急行動開發決策支援和流程自動化。"
-  ],
+  "A COVID-19 decision-support tool I built to help the SCDF Personnel Department assess exposure risk and plan staff isolation.": ["我为新加坡民防部队人事部门开发的 COVID-19 决策支持工具，用于评估暴露风险和规划人员隔离。", "我為新加坡民防部隊人事部門開發的 COVID-19 決策支援工具，用於評估暴露風險和規劃人員隔離。"],
   "Computational Chemistry Coding Labs": [
     "计算化学编程实验",
     "計算化學編程實驗"

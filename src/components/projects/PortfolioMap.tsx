@@ -113,7 +113,7 @@ function relationship(left: Project, right: Project): Relationship {
   const signals = [
     ...sharedOrigins.map((origin) => {
       const related = origin.relatedProjects?.some(slug => slug === left.slug || slug === right.slug);
-      const label = related ? "Related research context" : origin.section === "education" ? "Education context" : "Work context";
+      const label = related ? "Related work" : origin.section === "education" ? "Education context" : "Work context";
       return `${label} · ${origin.label}`;
     }),
     ...sharedTools.map((tool) => `Exact tool · ${tool}`),
@@ -620,7 +620,7 @@ export function PortfolioMap({
   }
 
   return (
-    <ProjectLocaleProvider locale={locale}><ProjectCopy copy={portfolioViewCopy}><section className={styles.portfolioMap} aria-label="Portfolio map" lang="en-GB">
+    <ProjectLocaleProvider locale={locale}><ProjectCopy copy={portfolioViewCopy}><section className={styles.portfolioMap} aria-label="Portfolio map" lang={locale}>
       <header className={styles.mapHeader}>
         <div><span>SAMUEL / PROJECT COLLECTION</span><h2>Explore the collection</h2><p>Compare projects, follow their timeline and explore the methods that connect them.</p></div>
         <dl aria-label="Portfolio catalogue summary">

@@ -281,9 +281,17 @@ const graphMetadataTranslations: Record<string, readonly [string, string]> = {
     "基础设施与恢复",
     "基礎設施與復原"
   ],
-  "Trace service dependencies, accelerator environments, backups and recovery steps through concrete failure cases.": [
-    "通过具体故障案例，追踪服务依赖、加速器环境、备份和恢复步骤。",
-    "透過具體故障案例，追蹤服務相依性、加速器環境、備份和復原步驟。"
+  "Trace service dependencies and examine how failures affect backups, storage and recovery.": [
+    "梳理服务依赖关系，看看故障会如何影响备份、存储和恢复。",
+    "梳理服務相依關係，看看故障會如何影響備份、儲存與復原。"
+  ],
+  "GPU & accelerator setup": [
+    "GPU 与加速器配置",
+    "GPU 與加速器設定"
+  ],
+  "Set up drivers, containers and scientific packages, then check whether the software can see the expected device.": [
+    "配置驱动程序、容器和科学计算软件包，再检查软件能否识别预期的设备。",
+    "設定驅動程式、容器與科學運算套件，再檢查軟體能否辨識預期的裝置。"
   ],
   "Innovation & venture design": [
     "创新与创业设计",
