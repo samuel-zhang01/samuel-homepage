@@ -1,5 +1,29 @@
 # Verification and maintenance
 
+## Project article layout production release — 14 December 2026
+
+The protected workflow deployed `2fbee7b5a3449bc7a1d5284eb2ee6b72ea8136a5`
+at 19:22 UTC. The VPS reports the same revision as healthy, with seven
+passing canary checks and seven passing active-release checks. The preceding
+application release is recoverable at `9f31c49`.
+[Deployment run](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/49368901317)
+
+The exact-commit workflow passed 942 Chromium journeys and the recovery,
+resize, phone-space, game and mobile checks. The public sweep passed
+36 HTTP checks and 42 browser journeys across `me.samuelzhang.co.uk`,
+`samuelzhang.dev` and `www.samuelzhang.dev`. Each host served the revised
+article in UK English, US English, Simplified Chinese and Traditional
+Chinese. Six original gallery images matched their reviewed source bytes
+on every host. Desktop Chromium and 320px Traditional Chinese WebKit
+exercised the visible story sections, inline figures, full-size inspection
+and keyboard focus, concept steps and responsive microscope comparison.
+
+The 42-file release archive was read back and checked against its member
+hashes. It is stored at
+`~/.local/share/samuel-homepage/review-archive/project-reading-production-20261214-2fbee7b.tar.gz`
+with SHA-256
+`f67ba1da71207b57cc7466b9f026cde530ca3fde14a6f1c7efdc9ac4ca8f08cb`.
+
 ## Project article and figure layout — 14 December 2026
 
 Project documents place the motivation, contribution and method directly in

@@ -1,5 +1,13 @@
 # Continue here
 
+The project article layout is live on `me.samuelzhang.co.uk`,
+`samuelzhang.dev` and `www.samuelzhang.dev` as application revision
+`2fbee7b`. The protected workflow and VPS checks passed at 19:22 UTC
+on 14 December. The public sweep passed 36 HTTP checks and 42 browser
+journeys, including captioned inline figures, keyboard image inspection and
+the visible project methods.
+[Article layout production verification](docs/VERIFICATION.md#project-article-layout-production-release--14-december-2026)
+
 The project article layout review on `review/portfolio-copy-20261213`
 shows the project story as readable sections. Figures have captions and
 text links, and the concept steps appear alongside their interactive
