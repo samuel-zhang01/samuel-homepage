@@ -74,14 +74,14 @@ export const profileExperiences: ProfileExperience[] = [
     tag: "CURRENT",
   },
   {
-    period: "Mar 2026 — Present",
+    period: "Mar–Oct 2026",
     id: "coverd",
     sourceIds: ["cv"],
     role: "Founder & Product Lead · Part-time",
     company: "COVERD",
     location: "London",
-    copy: "I built COVERD to help recruiters review job applications. We’re piloting it with recruiters. It connects to their applicant tracking system and explains why each candidate made the shortlist. Recruiters make the final decision.",
-    detail: "After working with four design partners, I shifted from tools for jobseekers to tools for recruiters. By April 2026, I had tested three voice-interview designs across 20 candidate interviews. Recruiters can use a voice interview when an application leaves a question open.",
+    copy: "I built COVERD to help recruiters review applications and understand why each candidate made the shortlist. A small group tried it in a pilot. I closed the startup in October 2026.",
+    detail: "I started with tools for jobseekers. Conversations with four design partners led me towards recruiter workflows. By April 2026, I’d tried three voice interview designs across 20 candidate interviews.",
     tag: "FOUNDER",
   },
   {
@@ -187,13 +187,13 @@ export const profileSkills: ProfileSkill[] = [
   },
   {
     id: "voice-interviews", group: "applied-ai", title: "Voice interviews",
-    description: "By April 2026, I had tested three designs across 20 candidate interviews. COVERD can ask follow-up questions when a recruiter needs more detail.",
+    description: "By April 2026, I’d tested three voice interview designs across 20 candidate interviews. I built the follow-up to help a recruiter ask about gaps in an application.",
     projectSlugs: ["coverd-ai"], originIds: ["coverd"], conceptIds: ["language-applications"], sourceIds: ["cv", "archive:coverd-ai"],
   },
   {
     id: "human-oversight", group: "applied-ai", title: "Human review & responsible AI",
-    description: "Recruiters retain the final COVERD decision. Research and public decision experiments also examine uncertainty, oversight and when a model should defer.",
-    projectSlugs: ["coverd-ai", "safe-learning-to-defer", "safety-critical-ai"], originIds: ["coverd", "marsh", "imperial"], conceptIds: ["human-review", "governance"], sourceIds: ["cv", "archive:safe-learning-to-defer", "archive:safety-critical-ai"],
+    description: "I designed COVERD so recruiters made the final decision. In Safe Learning to Defer, I built the architecture for deciding when the model should pass a case to a simulated reviewer.",
+    projectSlugs: ["coverd-ai", "safe-learning-to-defer"], relatedProjectSlugs: ["safety-critical-ai"], originIds: ["coverd", "marsh", "imperial"], conceptIds: ["human-review", "governance"], sourceIds: ["cv", "archive:safe-learning-to-defer", "archive:safety-critical-ai"],
   },
   {
     id: "full-stack", group: "engineering", title: "TypeScript, React & product interfaces",
@@ -238,7 +238,7 @@ export const profileSkills: ProfileSkill[] = [
   {
     id: "accelerators", group: "infrastructure", title: "Accelerator & scientific environments",
     description: "The environment planner compares recorded CPU and GPU installation paths using example hosts. My GROMACS notes record a container GPU check and a separate topology-preparation step.",
-    projectSlugs: ["deep-learning-environment-resolver", "gromacs-hpc"], originIds: ["personal-projects"], conceptIds: ["accelerator-setup"], sourceIds: ["archive:deep-learning-environment-resolver", "archive:gromacs-hpc"],
+    projectSlugs: ["gromacs-hpc"], originIds: ["personal-projects"], conceptIds: ["accelerator-setup"], sourceIds: ["archive:gromacs-hpc"],
   },
   {
     id: "scientific-programming", group: "scientific", title: "Julia, MATLAB & scientific Python",
@@ -258,7 +258,7 @@ export const profileSkills: ProfileSkill[] = [
   {
     id: "product-discovery", group: "product", title: "Customer discovery & product ownership",
     description: "At COVERD, conversations with four design partners changed who we built the product for. At Pfizer, I led development of GROWMAT after my placement. The lab team used it for day-to-day planning.",
-    projectSlugs: ["coverd-ai", "growmat"], relatedProjectSlugs: ["ai-venture-reasoning"], originIds: ["coverd", "pfizer", "pfizer-placement"], conceptIds: ["innovation", "governance"], sourceIds: ["cv", "growmat-showcase", "archive:coverd-ai"],
+    projectSlugs: ["coverd-ai", "growmat"], relatedProjectSlugs: ["innovation-models-reflection"], originIds: ["coverd", "pfizer", "pfizer-placement"], conceptIds: ["innovation", "governance"], sourceIds: ["cv", "growmat-showcase", "archive:coverd-ai"],
   },
   {
     id: "teaching", group: "product", title: "Teaching, curriculum design & mentoring",

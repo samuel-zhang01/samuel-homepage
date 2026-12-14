@@ -63,6 +63,24 @@ export const projectShowcaseImages: Partial<Record<string, readonly ProjectShowc
 
   "parliamo-italian-learning": [
     {
+      "src": "/projects/project-showcases/parliamo-word-quest-20261214.webp",
+      "alt": "Word Quest in Parliamo!, with an English clue, a five-word challenge and a collection of 3,109 words.",
+      "caption": "In Word Quest I read an English clue and try to type the Italian. I can take a hint, see my first attempt and come back to the words I still need to practise.",
+      "label": "Try Word Quest",
+      "width": 1440,
+      "height": 900,
+      "source": "https://italian.samuelzhang.co.uk/#vocab-boost"
+    },
+    {
+      "src": "/projects/project-showcases/parliamo-course-three-20261214.webp",
+      "alt": "The current Course 3 preview in Parliamo!, with its daily budget and a lesson about familiar habits.",
+      "caption": "In Course 3, weeks six to nine, I go from talking about past habits to making requests and telling stories from another point of view. Each study day pairs a lesson with grammar and a writing prompt.",
+      "label": "See Course 3 weeks 6–9",
+      "width": 1440,
+      "height": 1050,
+      "source": "https://italian.samuelzhang.co.uk/#programmes?programme=course3-weeks6-9"
+    },
+    {
         "src": "/projects/project-showcases/parliamo-programmes-20261020.webp",
         "alt": "Parliamo’s published programmes page with a 60-minute daily budget and the intensive, supported and grammar repair routes.",
         "caption": "In this October 2026 screenshot, the 14-day intensive A1 route is set to 60 minutes per study day. The other two routes run for 28 and 10 study days.",
@@ -90,11 +108,29 @@ export const projectShowcaseImages: Partial<Record<string, readonly ProjectShowc
         "source": "https://italian.samuelzhang.co.uk/#companion/src-2c59b3929a33-p10"
     }
 ],
+  "ocean-depths-finance": [
+    {
+      "src": "/projects/project-showcases/finance-net-worth-20261214.webp",
+      "width": 1016,
+      "height": 383,
+      "label": "Net worth at a glance",
+      "alt": "The Am I Broke? demo shows sample bank balances, investments and credit debt in one net worth total.",
+      "caption": "I wanted one place to see what I had, what I owed and how the two added up. These balances are made up for the demo."
+    },
+    {
+      "src": "/projects/project-showcases/finance-annual-renewal-20261214.webp",
+      "width": 1016,
+      "height": 415,
+      "label": "Find an annual renewal",
+      "alt": "The recurring payments table flags the fictional Photo Archive subscription as annual and marks a price change.",
+      "caption": "An annual renewal is easy to miss. In the demo, I added a fictional Photo Archive bill so you can see how I flag a price change even when the charge appears only once a year."
+    }
+  ],
   "air-quality-sensor-optimisation": [
     {
       "src": "/projects/project-showcases/air-quality-cost-frontier.webp",
       "alt": "Saved LASSO plot showing prediction error falling as the assumed sensor budget increases.",
-      "caption": "My notebook compares sensor combinations by assumed purchase cost and five-fold prediction error. The stars mark cheaper and more accurate options; these are study costs, not current quotes.",
+      "caption": "In this saved notebook run, the stars mark the £2,500 and £3,500 options. I use the table in my final report for the error figures in the project write-up. The notebook run plotted here gives different values.",
       "width": 1605,
       "height": 590,
       "label": "Sensor cost vs error"
@@ -132,7 +168,7 @@ export const projectShowcaseImages: Partial<Record<string, readonly ProjectShowc
     {
       "src": "/projects/project-showcases/safety-population-shift.webp",
       "alt": "Synthetic coursework histograms showing calibration values on one side of a split and test values on the other.",
-      "caption": "In my synthetic coursework example, I split calibration and test cases by one feature. Their distributions visibly differ. That mismatch prompts a coverage check; it does not by itself prove the intervals failed.",
+      "caption": "I deliberately made the calibration and test sets different in this exercise. The histogram shows how I split them. In the demo, you can change the split and check how many test outcomes still fall inside the prediction intervals.",
       "width": 500,
       "height": 392,
       "label": "A different test population"

@@ -30,7 +30,7 @@ const zhCN: Record<string, string> = {
   "Second place": "第二名",
   "After 44 additional team kilometres in the rain, SideQuest placed second. The prize mattered; the people and the strange electricity of the day mattered more.": "团队在雨中又跑了 44 公里后，SideQuest 获得第二名。奖项当然重要，但人们与当天那股奇妙的能量更加难忘。",
 
-  "Arrived after a morning 5K and kept building through the rain-soaked relay.": "早晨跑完 5 公里后抵达，并在淋雨接力中持续开发。",
+  "I started with a morning 5K, then took turns running and building with Javiera and Andrés.": "我早上先跑了 5 公里，之后和 Javiera、Andrés 轮流跑步、开发。",
   "Flew in from Milan, shared summaries from her Strava runs and talked me into joining.": "她从米兰飞来，分享了自己的 Strava 跑步记录，也说动了我来参赛。",
   "Said yes straight away. We named the part of SideQuest that suggests the next run after him.": "他一口就答应了。我们用他的名字为 SideQuest 里推荐下次跑法的助手命名。",
 
@@ -107,7 +107,7 @@ const zhCN: Record<string, string> = {
 
   "CHAPTER 01 · ON THE TRACK": "第一章 · 跑道之上",
   "One very long Saturday": "一个格外漫长的星期六",
-  "The app is what we built. The relay, the constraint and the people tell its story.": "应用是我们的成果；接力、限制与人，讲述了它的故事。",
+  "I remember the handoffs best. Every lap meant giving the next runner enough context to keep building.": "我最记得的是每次交接。跑完一圈就得把事情交代清楚，让下一位跑者接着开发。",
   "FIELD LOG": "现场日志",
   "Running Hackathon timeline": "跑步黑客松时间线",
   "Samuel smiling and making a peace sign while moving on the wet track beneath the ArcelorMittal Orbit.": "Samuel 在阿赛洛米塔尔轨道塔下湿滑的跑道上前进，微笑着比出胜利手势。",
@@ -115,13 +115,13 @@ const zhCN: Record<string, string> = {
   "“I left with far more energy than I arrived with, despite my legs strongly disagreeing.”": "“尽管双腿强烈反对，我离开时却比抵达时更有能量。”",
   "THE PREMISE": "核心设定",
   "At 12:30, the runner became the only builder.": "12:30 起，跑者成为唯一能开发的人。",
-  "Teams of three relayed around the loop. One teammate ran; that runner directed the build. Handover the lap, handover the keyboard.": "三人团队绕环道接力。一名队员奔跑，也只有这名跑者可以指挥开发。交接跑圈，也交接键盘。",
+  "We worked in threes. Whoever was running directed the build. When we handed off a lap, we passed along the next thing to try.": "我们三人一组。谁在跑道上跑，谁就负责指挥开发。一圈交接时，我们也会交代接下来试什么。",
   "01 · BEFORE": "01 · 开始之前",
   "A race before a race": "比赛之前还有一场比赛",
   "The day started with 5K in Regent's Park, not a quiet breakfast and an open laptop.": "这一天从摄政公园 5 公里赛开始，而不是安静的早餐和打开的笔记本电脑。",
   "02 · DURING": "02 · 进行之中",
   "Voice became the interface": "语音成为界面",
-  "The team dictated into phones, relayed context and kept moving while rain filled the track.": "团队对着手机口述、接力传递上下文，并在雨水漫上跑道时继续前进。",
+  "We dictated into our phones and kept each other up to date as the rain filled the track.": "我们对着手机口述，把进展交代给彼此，雨越下越大，大家还是不停往前跑。",
   "03 · AROUND IT": "03 · 跑道周围",
   "Music, founders, puddles": "音乐、创始人与水洼",
   "A brilliant DJ and an improbable group of builders turned physical fatigue into communal momentum.": "出色的 DJ 和一群不可思议的开发者，把身体疲惫变成了集体动能。",
@@ -169,7 +169,7 @@ const zhCN: Record<string, string> = {
 
   "CHAPTER 03 · THE CROWD": "第三章 · 人群",
   "The best part was everybody else": "最精彩的部分，是身边的每个人",
-  "A hackathon can produce a product. This one also produced a temporary little city on a running track.": "黑客松可以产出产品，而这场活动还在跑道上形成了一座临时的小城。",
+  "On the track I met people I would normally only see at a desk, swapping ideas between laps as we tried to stay dry.": "我在跑道上遇到了平时大概只会在办公桌旁见到的人。跑圈间隙，我们边躲雨边交流点子。",
   "More than 100 runners and builders celebrating together on the London Stadium Community Track.": "100 多名跑者与开发者在伦敦体育场社区跑道上一同庆祝。",
   "ONE LOOP · 100+ PEOPLE": "一条环道 · 100 多人",
   "Together on the London Stadium Community Track.": "在伦敦体育场社区跑道上相聚。",
@@ -193,7 +193,7 @@ const zhCN: Record<string, string> = {
 
   "CHAPTER 04 · THE APP": "第四章 · 应用",
   "SideQuest, built between laps": "SideQuest，在一次次跑圈之间完成",
-  "We built SideQuest so friends could suggest a running challenge or cheer someone on live.": "我们做了 SideQuest，让朋友之间可以发起跑步挑战，也可以在对方跑步时为他们加油。",
+  "Javiera, Andrés and I built SideQuest together, passing the build between runners. We made it so friends could suggest a challenge or cheer someone on live.": "Javiera、Andrés 和我一起做了 SideQuest，在接力时交接开发。我们想让朋友能给彼此出跑步挑战，也能在对方跑步时加油。",
   "Look back at past runs": "回顾跑步记录",
   "This example uses activity totals from Strava. The runner’s GPS tracks stay private.": "这个例子使用 Strava 的活动统计，跑者的 GPS 轨迹保密。",
   "Plan the next run": "安排下一次跑步",

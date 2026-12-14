@@ -1,6 +1,12 @@
 import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 export const projectShowcaseImagesCopy = {
+  "Word Quest in Parliamo!, with an English clue, a five-word challenge and a collection of 3,109 words.": ["Parliamo! 的 Word Quest 页面，显示英语提示、五词挑战和 3,109 词的词库。", "Parliamo! 的 Word Quest 頁面，顯示英語提示、五字挑戰和 3,109 字的單字庫。"],
+  "In Word Quest I read an English clue and try to type the Italian. I can take a hint, see my first attempt and come back to the words I still need to practise.": ["在 Word Quest 里，我读英语提示，试着输入意大利语。我可以看提示、回顾第一次的答案，也可以回来再练没学会的单词。", "在 Word Quest 裡，我讀英語提示，試著輸入義大利語。我可以看提示、回顧第一次的答案，也可以回來再練還沒學會的單字。"],
+  "Try Word Quest": ["试试 Word Quest", "試試 Word Quest"],
+  "The current Course 3 preview in Parliamo!, with its daily budget and a lesson about familiar habits.": ["Parliamo! 的第三门课程预览，显示每日学习时间和一节关于过去习惯的课。", "Parliamo! 的第三門課程預覽，顯示每日學習時間和一堂關於過去習慣的課。"],
+  "In Course 3, weeks six to nine, I go from talking about past habits to making requests and telling stories from another point of view. Each study day pairs a lesson with grammar and a writing prompt.": ["在第三门课程第六至第九周，我先练习谈论过去的习惯，再练习提出请求和从另一个角度讲故事。每天有一课，搭配语法和写作提示。", "在第三門課程第六至第九週，我先練習談論過去的習慣，再練習提出請求和從另一個角度說故事。每天有一堂課，搭配文法和寫作提示。"],
+  "See Course 3 weeks 6–9": ["查看第三门课程第 6–9 周", "查看第三門課程第 6–9 週"],
   "Inside code-server": ["在 code-server 内", "在 code-server 內"],
   "Browser View in code-server with a synthetic page, a shared text field and the extension toolbar.": ["code-server 内的 Browser View，显示示例网页、共享文本框和扩展工具栏。", "code-server 內的 Browser View，顯示範例網頁、共用文字欄和擴充套件工具列。"],
   "The real code-server extension, displaying a disposable test page. The editor carries the display connection.": ["实际 code-server 扩展显示一次性测试页面。画面通过编辑器连接传输。", "實際 code-server 擴充套件顯示一次性測試頁面。畫面透過編輯器連線傳送。"],
@@ -260,5 +266,13 @@ export const projectShowcaseImagesCopy = {
   "My original diagram separates who owns innovation from how firmly resources are assigned. It is the framework I used for the reflection; it describes organisational choices rather than ranking company performance.": [
     "我的原始图将创新由谁负责与资源分配有多明确分开。这是我进行反思时使用的框架，描述的是组织选择，而非公司绩效排名。",
     "我的原始圖將創新由誰負責與資源分配有多明確分開。這是我進行反思時使用的框架，描述的是組織選擇，而非公司績效排名。"
-  ]
+  ],
+  "In this saved notebook run, the stars mark the £2,500 and £3,500 options. I use the table in my final report for the error figures in the project write-up. The notebook run plotted here gives different values.": ["在保存的笔记本运行中，星号标出 2,500 英镑和 3,500 英镑两个方案。项目正文里的误差数值取自我最终报告的表格。这张图记录的是另一次运行，误差值不同。", "在我保存的筆記本執行結果中，星號標出 2,500 英鎊和 3,500 英鎊兩個方案。專案正文的誤差數值取自我最終報告的表格。這張圖記錄的是另一次執行，誤差值不同。"],
+  "I deliberately made the calibration and test sets different in this exercise. The histogram shows how I split them. In the demo, you can change the split and check how many test outcomes still fall inside the prediction intervals.": ["在这项练习中，我特意让校准集和测试集不同。直方图展示了我的划分方式。你可以在演示中改变划分，检查还有多少测试结果落在预测区间内。", "在這項練習中，我刻意讓校準集和測試集不同。直方圖顯示我怎麼切分。你可以在示範中改變切分，檢查還有多少測試結果落在預測區間裡。"],
+  "Net worth at a glance": ["净资产概览","淨資產概覽"],
+  "The Am I Broke? demo shows sample bank balances, investments and credit debt in one net worth total.": ["Am I Broke? 示例将银行余额、投资和信用卡债务合并为一个净资产数字。","Am I Broke? 範例將銀行餘額、投資和信用卡債務整合為一個淨資產數字。"],
+  "I wanted one place to see what I had, what I owed and how the two added up. These balances are made up for the demo.": ["我想在同一个地方看清自己有多少钱、欠了多少，以及最后的净额。截图中的余额是演示用的虚构数据。","我想在同一個地方看清自己有多少錢、欠了多少，以及最後的淨額。截圖中的餘額是示範用的虛構資料。"],
+  "Find an annual renewal": ["找出年度续费","找出年度續費"],
+  "The recurring payments table flags the fictional Photo Archive subscription as annual and marks a price change.": ["定期付款表把虚构的 Photo Archive 订阅标为按年付费，并标记了价格变化。","定期付款表把虛構的 Photo Archive 訂閱標為按年付費，並標記了價格變動。"],
+  "An annual renewal is easy to miss. In the demo, I added a fictional Photo Archive bill so you can see how I flag a price change even when the charge appears only once a year.": ["一年只扣一次的续费容易忽略。我在演示里加了一笔虚构的 Photo Archive 账单，让你看到系统怎样标记每年才出现一次的涨价。","一年只扣一次的續費容易忽略。我在示範裡加了一筆虛構的 Photo Archive 帳單，讓你看到系統怎麼標記一年才出現一次的漲價。"],
 } satisfies ProjectCopyTable;

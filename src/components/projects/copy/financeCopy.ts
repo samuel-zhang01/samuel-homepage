@@ -1,6 +1,7 @@
 import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 export const financeCopy = {
+  "Photo Archive": ["照片归档", "照片典藏"],
   "±{0} day": ["±{0} 天", "±{0} 天"],
   "±{0} days": ["±{0} 天", "±{0} 天"],
   "HSBC Current •01": ["汇丰活期账户 •01","滙豐活期帳戶 •01"],
@@ -65,11 +66,11 @@ export const financeCopy = {
   "All seven accounts": ["全部七个账户","全部七個帳戶"],
   "Bank balances reconcile": ["银行余额核对一致","銀行餘額核對一致"],
   "Example ledger: balance checks": ["示例账本：余额检查","示例帳本：餘額檢查"],
-  "Your money, connected": ["连接你的财务","連接你的財務"],
-  "Bring bank balances, investments, debt and recurring payments into one financial picture.": ["将银行余额、投资、债务和定期付款汇集为完整财务概览。","將銀行餘額、投資、債務和定期付款彙集為完整財務概覽。"],
+  "Net worth and recurring bills": ["净资产和定期账单", "淨資產與定期帳單"],
+  "I built this to see my balances together and catch bills that only arrive once a year.": ["我做这个应用，是为了集中查看余额，也能发现每年只扣一次的账单。", "我做這個 App，是為了集中查看餘額，也能發現一年只扣一次的帳單。"],
   "Toggle accounts in Net worth, inspect both trading platforms, then check recurring payments for price changes.": ["在净资产中切换账户，查看两个交易平台，再检查定期付款中的价格变化。","在淨資產中切換帳戶，查看兩個交易平台，再檢查定期付款中的價格變化。"],
   "Debt reduces net worth; broker cash and holdings count once. Every amount here is fictional.": ["债务会减少净资产；券商现金和持仓只计算一次。此处所有金额均为虚构。","債務會減少淨資產；券商現金和持倉只計算一次。此處所有金額均為虛構。"],
-  "Explore Ledger’s connected-finance workflow with fictional balances. No live bank connections or private data.": ["通过虚构余额体验 Ledger 的账户连接流程。不连接真实银行，也不使用私人数据。","通過虛構餘額體驗 Ledger 的帳戶連接流程。不連接真實銀行，也不使用私人資料。"],
+  "Try my finance workflow with sample balances and bills. Everything in this demo is fictional.": ["用示例余额和账单试试我的理财流程。这个演示中的所有数据都是虚构的。", "用範例餘額和帳單試試我的理財流程。這個示範的所有資料都是虛構的。"],
   "Flags: {0} (includes possible duplicates)": [
     "共 {0} 条标记（含疑似重复交易）",
     "共 {0} 筆標記（含疑似重複交易）"
@@ -698,10 +699,7 @@ export const financeCopy = {
     "识别的规律",
     "識別的規律"
   ],
-  "90-day synthetic corpus": [
-    "90 天合成示例数据",
-    "90 天合成示例資料"
-  ],
+  "90 days plus a sample annual renewal": ["90 天记录，另加一组示例年缴续费", "90 天紀錄，另加一組範例年繳續訂"],
   "MONTHLY EQUIVALENT": [
     "折算月度金额",
     "折算月度金額"

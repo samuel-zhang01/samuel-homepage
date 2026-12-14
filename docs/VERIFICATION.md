@@ -1,5 +1,62 @@
 # Verification and maintenance
 
+## Project stories and chapters — 14 December 2026
+
+The project windows open with Samuel’s first-person descriptions in all four
+locales. Three parallel project reviews used the 44 completed owner answers,
+source repositories, public tools and selected research reports. Named
+collaborators, simulated reviewers and documented measurements retain their
+scope. COVERD’s completed pilot and October 2026 closure appear in the project,
+profile and four CV editions. GROWMAT records use in Analytical R&D after
+handover. An infrastructure inventory check and bounded incident searches
+did not establish a public-safe date or recovery duration for the Home Lab IP
+change. The story uses Samuel’s account of restoring access to most services.
+
+Files shows 34 main projects. Seven chapters retain their original addresses
+and demos and appear in their parent projects, search and the graph. The
+Venture Planning address redirects to Coursework & Ideas. The Accelerator
+Environment Planner address redirects to Files. Their unused implementation
+modules remain in the repository and the public routes no longer load them.
+The previous review revision is recoverable at `fea5530`.
+
+The project windows retain their System 7 controls and icons. Figures fit
+their source proportions within the window and retain keyboard-scrollable
+inspection at original resolution. Two new Am I Broke? captures show the
+fictional net-worth and annual renewal views. Two Parliamo captures show
+the public Word Quest and Course 3 views. The source dimensions and hashes
+are in [Original showcase image sources](VISUAL_SHOWCASE_SOURCES.md).
+The Traditional Chinese CV was rebuilt with its maintained fallback fonts
+because the original faces were unavailable. All four CVs retain two A4
+pages and the six other link targets.
+
+The full prebuild, lint and compiled standalone output checks passed. The
+graph gate passed 41 checks with 108 nodes and 396 edges. The final compiled
+Chromium matrix passed every route at 320px and 1440px across UK English, US
+English, Simplified Chinese and Traditional Chinese.
+
+| Browser journey group | Passed |
+| --- | ---: |
+| Project documents | 328 |
+| Demos and linked sites | 216 |
+| PDF journeys | 40 |
+| Desktop utilities | 96 |
+| Site sections | 136 |
+
+An additional 50 journeys checked keyboard chapter links, legacy redirects,
+and embedded archive navigation. Another 333 checks covered all 37 entries
+in 22 galleries, including original-size inspection and a 320px Traditional
+Chinese WebKit sweep. Focused review passes on the earlier compiled build
+covered 44 product, 48 research and 40 learning journeys. The saved receipts
+include the gallery frame correction and WebKit fixture attempts before the
+final check waited for the active view and lazy media to load.
+
+The 151-file review archive is stored outside the checkout at
+`~/.local/share/samuel-homepage/review-archive/portfolio-stories-20261214.tar.gz`.
+Every member was read back and checked against the original and its SHA-256.
+The adjacent manifest records each file. The archive SHA-256 is
+`e9f422e68c9f32764b2eb6801697689bbce84fbd4fb4095569b3daab5826ad30`.
+The review is local to `review/portfolio-copy-20261213`.
+
 ## Expanded project audit — 13 December 2026
 
 The audit covered all 43 catalogue projects and the SideQuest field journal.

@@ -6,7 +6,7 @@ export type KnowledgeSource = { id: string; title: string; href: string };
 export type KnowledgeNode = {
   id: string; kind: KnowledgeKind; label: string; shortLabel: string;
   description: string; colour: string; topic: string;
-  slug?: string; section?: "experience" | "education" | "skills" | "documents";
+  slug?: string; parentSlug?: string; section?: "experience" | "education" | "skills" | "documents";
   anchor?: string; period?: string; artifactHref?: string; projectSlug?: string;
   /** Source records are public citations, never private file paths. */
   sources?: KnowledgeSource[];
@@ -112,12 +112,10 @@ export const projectConcepts: Record<string, string[]> = {
   "safe-learning-to-defer": ["decisions", "human-review", "uncertainty"],
   "causal-ope-lab": ["decisions", "causal-inference", "bandits"],
   "innovation-models-reflection": ["human-systems", "innovation"],
-  "ai-venture-reasoning": ["human-systems", "innovation", "evaluation"],
   "pc-saft-thermodynamics": ["chemistry", "thermodynamics"],
   "drug-solubility": ["chemistry", "thermodynamics"],
   "molecular-recognition": ["chemistry", "spectroscopy"],
   "cprot-spectroscopy-plotter": ["chemistry", "spectroscopy", "products"],
-  "deep-learning-environment-resolver": ["infrastructure", "accelerator-setup"],
   "gromacs-hpc": ["infrastructure", "accelerator-setup"],
   "home-automation-stack": ["infrastructure", "recovery", "local-first"],
   "stock-market-engine": ["data-science", "evaluation"],
@@ -179,7 +177,7 @@ export function buildKnowledgeGraph(catalogue: Project[], origins: ProjectOrigin
     const concepts = declared.length ? declared : [areaFallback[project.area]];
     const topic = conceptTopic(concepts[0]);
     const id = `project:${project.slug}`;
-    const node: KnowledgeNode = { id, kind: "project", label: project.title, shortLabel: project.shortTitle ?? project.title, description: project.summary, slug: project.slug, period: project.year, topic, colour: topicMap.get(topic)!.colour };
+    const node: KnowledgeNode = { id, kind: "project", label: project.title, shortLabel: project.shortTitle ?? project.title, description: project.summary, slug: project.slug, parentSlug: project.parentSlug, period: project.year, topic, colour: topicMap.get(topic)!.colour };
     addNode(node); projectMap.set(project.slug, node); conceptsByProject.set(project.slug, concepts);
     for (const concept of concepts) {
       if (topicMap.has(concept)) addEdge(id, `topic:${concept}`, "explores", project.summary);
@@ -189,6 +187,12 @@ export function buildKnowledgeGraph(catalogue: Project[], origins: ProjectOrigin
         addEdge(id, `topic:${method.topic}`, "explores", project.summary);
       } else throw new Error(`Unknown knowledge concept ${concept} on ${project.slug}`);
     }
+  }
+  for (const project of catalogue) {
+    if (!project.parentSlug) continue;
+    const parent = projectMap.get(project.parentSlug);
+    if (!parent || parent.id === `project:${project.slug}` || parent.parentSlug) throw new Error(`Invalid parent for project chapter ${project.slug}`);
+    addEdge(`project:${project.slug}`, parent.id, "part-of", "I included this chapter in the larger project.");
   }
   const profileRecords = new Map((profile.records ?? []).map((record) => [record.id, record]));
   if (profileRecords.size !== (profile.records ?? []).length) throw new Error("Duplicate knowledge profile record ID");

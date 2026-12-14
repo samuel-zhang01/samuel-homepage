@@ -3,12 +3,12 @@
 import { getProjectText } from "@/lib/projectNarrative";
 
 import dynamic from "next/dynamic";
-import { useContext, useState } from "react";
+import { useContext, useState, type MouseEvent } from "react";
 import { projects, hasEmbeddedProjectDemo, type Project } from "@/data/projects";
 import { localeSlug, type Locale } from "@/lib/i18n";
 import { projectText, type ProjectCopyTable } from "@/lib/projectCopy";
 import { ProjectLocaleProvider } from "./ProjectTranslationBoundary";
-import { ProjectCaseBrief } from "./ProjectCaseBrief";
+import { ProjectCaseBrief, ProjectStoryIntro } from "./ProjectCaseBrief";
 import { ProjectWindowContext } from "./ProjectWindowContext";
 import { ProjectArtwork } from "./ProjectArtwork";
 export { default as ProjectActivity } from "./ProjectActivity";
@@ -33,6 +33,8 @@ const copy = {
   "Link copied": ["链接已复制", "連結已複製"],
   "Copy this address": ["复制此地址", "複製此位址"],
   "Project navigation": ["项目导航", "專案導覽"],
+  "Part of {project}": ["所属项目：{project}", "所屬專案：{project}"],
+  "Chapters": ["章节", "章節"],
   "Read more": ["了解更多", "瞭解更多"],
   "Built with": ["使用的工具", "使用的工具"],
   "Open application": ["打开应用", "開啟應用程式"],
@@ -53,9 +55,10 @@ const copy = {
 } satisfies ProjectCopyTable;
 
 type SystemApp = NonNullable<Project["systemApp"]> | "sidequest";
-export default function ProjectDocument({ slug, locale, onOpenApp, onBack, onGraph, embedded = false, active = true }: {
+export default function ProjectDocument({ slug, locale, onOpenApp, onOpenProject, onBack, onGraph, embedded = false, active = true }: {
   slug: string; locale: Locale; onOpenApp: (id: SystemApp) => void;
   onBack: () => void; onGraph: (slug: string) => void;
+  onOpenProject?: (slug: string) => void;
   embedded?: boolean;
   active?: boolean;
 }) {
@@ -68,6 +71,14 @@ export default function ProjectDocument({ slug, locale, onOpenApp, onBack, onGra
   const [shareStatus, setShareStatus] = useState("");
   const [shareFallback, setShareFallback] = useState("");
   const t = (source: string) => projectText(locale, copy, source);
+  const parent = project?.parentSlug ? projects.find((item) => item.slug === project.parentSlug) : undefined;
+  const chapters = projects.filter((item) => item.parentSlug === slug);
+  const hrefFor = (target: string) => `/${localeSlug(locale)}/projects?project=${encodeURIComponent(target)}`;
+  const follow = (event: MouseEvent<HTMLAnchorElement>, target: string) => {
+    if (!onOpenProject || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onOpenProject(target);
+  };
   const openDemo = () => openActivity?.({ slug, kind: "demo" });
   const share = async () => {
     const url = new URL(`/${localeSlug(locale)}/projects?project=${encodeURIComponent(slug)}`, window.location.origin).href;
@@ -89,9 +100,21 @@ export default function ProjectDocument({ slug, locale, onOpenApp, onBack, onGra
     <header className={styles.header}>
       <p className={styles.context}>{getProjectText(locale, project.area)} · {project.year === "ONGOING" ? t("Ongoing") : project.year}</p>
       <div className={styles.titleRow}><ProjectArtwork project={project} /><h1>{getProjectText(locale, project.title)}</h1></div>
-        <p className={styles.summary}>{getProjectText(locale, project.summary)}</p>
+      <p className={styles.summary}>{getProjectText(locale, project.summary)}</p>
+      {parent && <a className={styles.parentLink} href={hrefFor(parent.slug)} onClick={(event) => follow(event, parent.slug)}>
+        {projectText(locale, copy, "Part of {project}", { project: getProjectText(locale, parent.title) })}
+      </a>}
     </header>
+    <ProjectStoryIntro project={project} locale={locale} />
     <div className={styles.preview}><ProjectVisualShowcase key={slug} project={project} locale={locale} active={active} /></div>
+    {chapters.length > 0 && <nav className={styles.chapters} aria-label={t("Chapters")}>
+      <h2>{t("Chapters")}</h2>
+      <ul>{chapters.map(chapter => <li key={chapter.slug}><a href={hrefFor(chapter.slug)} onClick={(event) => follow(event, chapter.slug)}>
+        <ProjectArtwork project={chapter} compact />
+        <span><strong>{getProjectText(locale, chapter.title)}</strong><span>{getProjectText(locale, chapter.summary)}</span></span>
+        <span aria-hidden="true">›</span>
+      </a></li>)}</ul>
+    </nav>}
     <ProjectCaseBrief project={project} locale={locale} onExplore={hasDemo ? openDemo : undefined} />
     {(hasReadingLinks || project.tools.length > 0) && <section className={styles.resources}>
       <h2>{t(hasReadingLinks ? "Read more" : "Built with")}</h2>

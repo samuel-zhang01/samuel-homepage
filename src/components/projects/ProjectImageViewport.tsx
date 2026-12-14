@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { projectText } from "@/lib/projectCopy";
 import { projectVisualShowcaseCopy } from "./copy/projectVisualShowcaseCopy";
@@ -35,6 +35,7 @@ export function ProjectImageViewport({ src, alt, width, height, locale, actions 
         id={id}
         className={styles.imageStage}
         data-inspect={inspect}
+        style={{ "--image-width": `${width}px`, "--image-ratio": width / height } as CSSProperties}
         tabIndex={inspect ? 0 : undefined}
         role={inspect ? "region" : undefined}
         aria-label={inspect ? t("Scroll to inspect the original image.") : undefined}

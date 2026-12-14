@@ -213,6 +213,23 @@ const HOLDING_PRICES: Holding[] = [
   { ticker: "QUAY", price: 16.1 },
 ];
 
+// Keep the older example charges out of the 90-day account and balance views.
+const ANNUAL_RENEWALS: LedgerTransaction[] = [2022, 2023, 2024, 2025, 2026].map((year) => {
+  const date = `${year}-08-10`;
+  return {
+    id: `annual-photo-archive-${year}`,
+    accountId: "northstar-credit",
+    date,
+    age: dayDifference(date, "2026-08-18"),
+    description: "Photo Archive",
+    merchant: "Photo Archive",
+    category: "Subscriptions",
+    amount: year < 2025 ? -72 : -120,
+    confidence: 100,
+    categorySource: "rule",
+  };
+});
+
 const DECLARED_CLOSINGS: Record<Account["id"], number> = {
   "harbour-current": 8581.25,
   "tide-joint": 2144.2,
@@ -829,7 +846,7 @@ function LedgerView({ rangeLedger, defaultTransfers, anomalies }: {
 
 function RecurringView() {
   const [config, setConfig] = useState<RecurringConfig>({ minOccurrences: 3, regularity: 0.5, priceThreshold: 0.3, monthlyTolerance: 5 });
-  const patterns = useMemo(() => detectRecurring(LEDGER, config), [config]);
+  const patterns = useMemo(() => detectRecurring([...LEDGER, ...ANNUAL_RENEWALS], config), [config]);
   const monthlyTotal = roundMoney(patterns.reduce((sum, pattern) => sum + pattern.monthlyCost, 0));
 
   return (
@@ -847,7 +864,7 @@ function RecurringView() {
         </section>
 
         <div className={styles.patternMetrics}>
-          <MetricCard label="PATTERNS" value={patterns.length.toString()} note="90-day synthetic corpus" tone="teal" />
+          <MetricCard label="PATTERNS" value={patterns.length.toString()} note="90 days plus a sample annual renewal" tone="teal" />
           <MetricCard label="MONTHLY EQUIVALENT" value={money(monthlyTotal)} note={<MathEquation tex={String.raw`\sum_i\frac{30.4\,a_i}{d_i}`} display={false} label="Sum of typical amounts times 30.4 days divided by cadence in days" />} tone="negative" />
           <MetricCard label="PRICE CHANGES" value={patterns.filter((pattern) => pattern.status === "price_change").length.toString()} note={`Recent median differs > ${percentage(config.priceThreshold)}`} />
         </div>
@@ -993,9 +1010,9 @@ export function FinanceStudio() {
   return (
     <ProjectCopy copy={financeCopy}><DemoWindow
       appName="Am I Broke?"
-      title="Your money, connected"
+      title="Net worth and recurring bills"
       status="Fictional ledger · local"
-      purpose="Bring bank balances, investments, debt and recurring payments into one financial picture."
+      purpose="I built this to see my balances together and catch bills that only arrive once a year."
       tryThis="Toggle accounts in Net worth, inspect both trading platforms, then check recurring payments for price changes."
       watchFor="Debt reduces net worth; broker cash and holdings count once. Every amount here is fictional."
       statusTone="safe"
@@ -1009,7 +1026,7 @@ export function FinanceStudio() {
     >
       <div className={styles.privacyBanner} role="note">
         <span className={styles.privacyIcon} aria-hidden="true"><System7Icon kind="shield" /></span>
-        <div><strong>Example accounts and transactions</strong><p>Explore Ledger’s connected-finance workflow with fictional balances. No live bank connections or private data.</p></div>
+        <div><strong>Example accounts and transactions</strong><p>Try my finance workflow with sample balances and bills. Everything in this demo is fictional.</p></div>
         <code>Lunch Flow + SnapTrade + PDF / CSV</code>
       </div>
 

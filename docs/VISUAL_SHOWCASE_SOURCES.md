@@ -1,5 +1,22 @@
 # Original showcase image sources
 
+## Am I Broke? — 14 December 2026
+
+Two captures show the portfolio demo in `src/components/projects/FinanceStudio.tsx`.
+The first shows the net-worth summary for the built-in fictional accounts.
+The second shows recurring payments, including the Photo Archive example.
+That bill renews each year and changes price within five years of fictional
+transactions. All inputs came from the demo fixture. The capture made no
+requests to bank or payment providers.
+
+Chromium captured each relevant panel at device scale 1. The lossless WebP
+files preserve the original pixels and proportions. The gallery offers a fit
+for smaller windows and original-size inspection for reading the table.
+
+| Output under `public/projects/project-showcases/` | Width × height | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `finance-net-worth-20261214.webp` | 1016 × 383 | 134,640 | `790ed4f42b9322970dbf6fe817cd83dde0d2438ae599952d1a5e524d3ccab9e8` |
+| `finance-annual-renewal-20261214.webp` | 1016 × 415 | 30,604 | `8bc2619e17cd7fb30445ee512e01745cd2872d813b52b0b22112d223cbc1a455` |
 
 ## Browser View — 26 October 2026
 
@@ -54,6 +71,20 @@ locales. The original-media gallery retains full-size inspection.
 
 Each ceiling rounds this original capture up to the next KiB. No global media allowance changed.
 
+
+## Parliamo Word Quest and Course 3 — 14 December 2026
+
+I opened the published [Word Quest](https://italian.samuelzhang.co.uk/#vocab-boost)
+and [Course 3 programme](https://italian.samuelzhang.co.uk/#programmes?programme=course3-weeks6-9)
+in separate fresh Chromium contexts. The views show the initial public experience.
+The device requested only public assets over HTTPS. Screenshot PNGs were converted
+to WebP at quality 84 with the dimensions preserved. The reported course and
+Word Quest features match public source revision `c9979c64`.
+
+| Capture | Width × height | Bytes | Maximum bytes | SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| `parliamo-word-quest-20261214.webp` | 1440 × 900 | 64,128 | 64,512 | `1ec563c050d1873f8cf1bdafb1ddfd0b79b95269eacfb390b67548c42889df49` |
+| `parliamo-course-three-20261214.webp` | 1440 × 1050 | 55,592 | 56,320 | `f4042d75c29a9539c789b3679f33a306e821f93cfc22395ff4a9bc62d66122c1` |
 
 ## Parliamo academy refresh — 20 October 2026
 

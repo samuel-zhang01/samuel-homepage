@@ -1,5 +1,7 @@
 /** Exact original-image outputs reviewed in docs/VISUAL_SHOWCASE_SOURCES.md. */
 export const projectShowcaseMedia = [
+  ["projects/project-showcases/parliamo-word-quest-20261214.webp", {"maximumBytes": 64512, "sha256": "1ec563c050d1873f8cf1bdafb1ddfd0b79b95269eacfb390b67548c42889df49", "type": "webp"}],
+  ["projects/project-showcases/parliamo-course-three-20261214.webp", {"maximumBytes": 56320, "sha256": "f4042d75c29a9539c789b3679f33a306e821f93cfc22395ff4a9bc62d66122c1", "type": "webp"}],
 [
   "projects/project-showcases/browser-view-code-server.webp",
   {
@@ -209,5 +211,7 @@ export const projectShowcaseMedia = [
       "sha256": "44e51c613b0a89ba7e820b174cca1cab6dde0bf866c50b9c3f48877f684aaca7",
       "type": "webp"
     }
-  ]
+  ],
+  ["projects/project-showcases/finance-net-worth-20261214.webp",{"maximumBytes":136192,"sha256":"790ed4f42b9322970dbf6fe817cd83dde0d2438ae599952d1a5e524d3ccab9e8","type":"webp"}],
+  ["projects/project-showcases/finance-annual-renewal-20261214.webp",{"maximumBytes":31744,"sha256":"8bc2619e17cd7fb30445ee512e01745cd2872d813b52b0b22112d223cbc1a455","type":"webp"}],
 ];

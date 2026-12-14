@@ -13,6 +13,7 @@
 }
 
 .imageStage {
+  --image-fit-height: min(55svh, 520px);
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
@@ -24,8 +25,14 @@
   display: block;
   width: auto;
   height: auto;
-  max-width: min(100%, 900px);
-  max-height: min(55svh, 520px);
+}
+
+.imageStage[data-inspect="false"] {
+  width: min(100%, 902px, calc(var(--image-width) + 2px), calc(var(--image-fit-height) * var(--image-ratio) + 2px));
+}
+
+.imageStage[data-inspect="false"] img {
+  width: 100%;
 }
 
 .imageStage[data-inspect="true"] {
@@ -33,11 +40,6 @@
   overflow: auto;
   overscroll-behavior-inline: contain;
   scrollbar-color: var(--s7-edge) var(--s7-chrome);
-}
-
-.imageStage[data-inspect="true"] img {
-  max-width: none;
-  max-height: none;
 }
 
 .imageStage:focus-visible {

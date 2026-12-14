@@ -544,7 +544,7 @@ const INITIAL_WINDOWS: WindowState[] = [
 const DESKTOP_ICONS: DesktopIcon[] = [
   { id: "about", label: "Start Here", description: "I’m Samuel Zhang, an applied AI engineer in London. Explore my work in laboratory planning, recruitment and research." },
   { id: "projects", label: "Projects", description: "Selected products, research and technical builds." },
-  { id: "coverd", label: "COVERD", description: "COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision." },
+  { id: "coverd", label: "COVERD", description: "I built COVERD for recruiters, ran a small pilot and closed the startup in October 2026." },
   { id: "experience", label: "Experience", description: "Professional history from emergency operations to applied AI." },
   { id: "documents", label: "Documents", description: "Read my CV, the GROWMAT showcase and my Italian and reinforcement learning notes." },
   { id: "games", label: "Desk Arcade", description: "Seven playful, local games with old-Mac mischief and small pieces of my work." },
@@ -689,7 +689,7 @@ function AboutApp({ openApp, locale, openSelectedProjects }: { openApp: (id: App
         <dl className="quick-facts">
           <div><dt>Location</dt><dd>London, UK</dd></div>
           <div><dt>Work</dt><dd>Applied AI &amp; product</dd></div>
-          <div><dt>Venture</dt><dd>coverd.ai</dd></div>
+          <div><dt>Previously</dt><dd>COVERD</dd></div>
           <div><dt>Direction</dt><dd>Product leadership</dd></div>
         </dl>
       </div>
@@ -716,7 +716,7 @@ function AboutApp({ openApp, locale, openSelectedProjects }: { openApp: (id: App
           <div className="finance-update-card__copy">
             <span>Am I Broke? · Personal finance</span>
             <h2 id="finance-update-title">The finance app I&apos;ve been building.</h2>
-            <p>I built it to track net worth and spot recurring payments. You can try it here with sample accounts.</p>
+            <p>I use it to check my net worth and catch subscriptions that renew once a year. The demo runs on example accounts.</p>
             <a className="s7-button" href={`/${localeSlug(locale)}/projects?project=ocean-depths-finance&view=demo`}>Explore the finance demo →</a>
           </div>
         </article>
@@ -794,8 +794,8 @@ function AboutApp({ openApp, locale, openSelectedProjects }: { openApp: (id: App
         <fieldset className="about-panel about-evidence">
           <legend>Selected work</legend>
           <dl>
-            <div><dt><a href={`/${localeSlug(locale)}/projects?project=coverd-ai`}>COVERD</a></dt><dd>In pilot with recruiters. COVERD reviews job applications and explains why candidates made the shortlist. Recruiters make the final decision.</dd></div>
-            <div><dt><a href={`/${localeSlug(locale)}/projects?project=growmat`}>GROWMAT</a></dt><dd>The lab team switched from a spreadsheet to GROWMAT for day-to-day planning. They use it to compare incoming work with available capacity.</dd></div>
+            <div><dt><a href={`/${localeSlug(locale)}/projects?project=coverd-ai`}>COVERD</a></dt><dd>I piloted COVERD with a small group of recruiters. I closed it in October 2026 when it didn’t find the audience I’d hoped for.</dd></div>
+            <div><dt><a href={`/${localeSlug(locale)}/projects?project=growmat`}>GROWMAT</a></dt><dd>I built GROWMAT so the lab could schedule work without its planning spreadsheet. The team switched over, and my colleagues in Analytical R&D still use it after I handed it over.</dd></div>
             <div><dt><a href={`/${localeSlug(locale)}/projects?project=trustworthy-mri-reconstruction`}>Scientific AI</a></dt><dd>MRI reconstruction, fluid-flow surrogates and microrobot vision, with experiments you can inspect.</dd></div>
             <div><dt><a href={`/${localeSlug(locale)}/experience#kcl-teaching`}>People</a></dt><dd>20+ teaching sessions for 80+ students and a careers panel for more than 100.</dd></div>
           </dl>
@@ -836,16 +836,16 @@ function CoverdApp({ locale }: { locale: Locale }) {
             />
             <h3>COVERD<span>.</span></h3>
           </div>
-          <p>Every applicant reviewed. A defensible shortlist with reasons.</p>
+          <p>I wanted recruiters to see how an application made the shortlist.</p>
           <div className="coverd-actions">
-            <a className="coverd-link s7-button is-primary" href="https://coverd.ai/" target="_blank" rel="noopener noreferrer">Visit coverd.ai ↗</a>
-            <span>FOUNDED 2026 · LONDON</span>
+            <a className="coverd-link s7-button is-primary" href={`/${localeSlug(locale)}/projects?project=coverd-ai`}>Read the COVERD story →</a>
+            <span>MAR–OCT 2026 · LONDON</span>
           </div>
         </div>
         <div className="founder-note">
           <span>CURRENT PRODUCT / AUG 2026</span>
           <p>
-            COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision.
+            I built COVERD for recruiters, ran a small pilot and closed the startup in October 2026.
           </p>
         </div>
       </header>
@@ -2078,13 +2078,14 @@ function AppContent({
   onProjectGraph: (slug: string) => void;
   active: boolean;
 }) {
+  const openProject = useContext(ProjectOpenContext);
   switch (id) {
     case "settings": return null;
     case "about": return <AboutApp openApp={openApp} locale={locale} openSelectedProjects={openSelectedProjects} />;
     case "coverd": return <CoverdApp locale={locale} />;
     case "experience": return <ExperienceApp locale={locale} />;
     case "projects": return <ProjectExplorer active={active} locale={locale} onOpenApp={openApp} />;
-    case "project": return initialProjectSlug ? <ProjectDocument key={initialProjectSlug} slug={initialProjectSlug} locale={locale} onOpenApp={openApp} onBack={onProjectBack} onGraph={onProjectGraph} active={active} /> : null;
+    case "project": return initialProjectSlug ? <ProjectDocument key={initialProjectSlug} slug={initialProjectSlug} locale={locale} onOpenApp={openApp} onOpenProject={openProject ?? undefined} onBack={onProjectBack} onGraph={onProjectGraph} active={active} /> : null;
     case "projectActivity": return activity ? <ProjectActivity key={`${activity.slug}:${activity.kind}:${activity.artifactHref ?? ""}`} {...activity} locale={locale} active={active} onBack={onActivityBack} /> : null;
     case "sidequest": return <SideQuestCabinetApp locale={locale} active={active} />;
     case "skills": return <SkillsApp locale={locale} />;

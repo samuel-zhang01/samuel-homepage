@@ -33,7 +33,7 @@ const dayMoments = [
 ] as const;
 
 const teammates = [
-  ["SZ", "Samuel Zhang", "Arrived after a morning 5K and kept building through the rain-soaked relay."],
+  ["SZ", "Samuel Zhang", "I started with a morning 5K, then took turns running and building with Javiera and Andrés."],
   ["JR", "Javiera Rubio", "Flew in from Milan, shared summaries from her Strava runs and talked me into joining."],
   ["AG", "Andrés Daniel Godoy Ortiz", "Said yes straight away. We named the part of SideQuest that suggests the next run after him."],
 ] as const;
@@ -105,7 +105,7 @@ function DayPanel({ locale }: { locale: Locale }) {
   const moment = dayMoments[dayMoment];
 
   return <>{localizeSideQuestTree(locale, <>
-    <ChapterHeading chapter="CHAPTER 01 · ON THE TRACK" title="One very long Saturday" intro="The app is what we built. The relay, the constraint and the people tell its story." />
+    <ChapterHeading chapter="CHAPTER 01 · ON THE TRACK" title="One very long Saturday" intro="I remember the handoffs best. Every lap meant giving the next runner enough context to keep building." />
     <div className={styles.dayGrid}>
       <article className={styles.timelineCard}>
         <div className={styles.cardLabel}><span>FIELD LOG</span><strong>{moment[0]}</strong></div>
@@ -122,10 +122,10 @@ function DayPanel({ locale }: { locale: Locale }) {
         <figcaption><span>RAIN LAP · LONDON STADIUM</span><blockquote>“I left with far more energy than I arrived with, despite my legs strongly disagreeing.”</blockquote></figcaption>
       </figure>
     </div>
-    <div className={styles.ruleBanner}><span>THE PREMISE</span><strong>At 12:30, the runner became the only builder.</strong><p>Teams of three relayed around the loop. One teammate ran; that runner directed the build. Handover the lap, handover the keyboard.</p></div>
+    <div className={styles.ruleBanner}><span>THE PREMISE</span><strong>At 12:30, the runner became the only builder.</strong><p>We worked in threes. Whoever was running directed the build. When we handed off a lap, we passed along the next thing to try.</p></div>
     <div className={styles.fieldNotes}>
       <article><span>01 · BEFORE</span><h3>A race before a race</h3><p>The day started with 5K in Regent&apos;s Park, not a quiet breakfast and an open laptop.</p></article>
-      <article><span>02 · DURING</span><h3>Voice became the interface</h3><p>The team dictated into phones, relayed context and kept moving while rain filled the track.</p></article>
+      <article><span>02 · DURING</span><h3>Voice became the interface</h3><p>We dictated into our phones and kept each other up to date as the rain filled the track.</p></article>
       <article><span>03 · AROUND IT</span><h3>Music, founders, puddles</h3><p>A brilliant DJ and an improbable group of builders turned physical fatigue into communal momentum.</p></article>
       <article><span>04 · AFTER</span><h3>Something real by sundown</h3><p>Six event-day commits, one working social running app and a second-place finish.</p></article>
     </div>
@@ -191,7 +191,7 @@ function PeoplePanel({ locale }: { locale: Locale }) {
   const activeCredits = creditGroups[creditGroup];
 
   return <>{localizeSideQuestTree(locale, <>
-    <ChapterHeading chapter="CHAPTER 03 · THE CROWD" title="The best part was everybody else" intro="A hackathon can produce a product. This one also produced a temporary little city on a running track." />
+    <ChapterHeading chapter="CHAPTER 03 · THE CROWD" title="The best part was everybody else" intro="On the track I met people I would normally only see at a desk, swapping ideas between laps as we tried to stay dry." />
     <figure className={styles.communityPhoto}>
       <Image src="/hackathons/runhack/community-track-group.jpg" alt="More than 100 runners and builders celebrating together on the London Stadium Community Track." width={800} height={533} sizes="100vw" />
       <figcaption><span>ONE LOOP · 100+ PEOPLE</span><strong>Together on the London Stadium Community Track.</strong><small>Photo shared by Samuel Zhang.</small></figcaption>
@@ -317,7 +317,7 @@ function BuildPanel({ locale, active }: { locale: Locale; active: boolean }) {
   const runnerPoint = visibleRoute[visibleRoute.length - 1];
 
   return <>{localizeSideQuestTree(locale, <>
-    <ChapterHeading chapter="CHAPTER 04 · THE APP" title="SideQuest, built between laps" intro="We built SideQuest so friends could suggest a running challenge or cheer someone on live." />
+    <ChapterHeading chapter="CHAPTER 04 · THE APP" title="SideQuest, built between laps" intro="Javiera, Andrés and I built SideQuest together, passing the build between runners. We made it so friends could suggest a challenge or cheer someone on live." />
     <div className={styles.buildSummary}>
       <article><span>01</span><div><strong>Look back at past runs</strong><p>This example uses activity totals from Strava. The runner’s GPS tracks stay private.</p></div></article>
       <article><span>02</span><div><strong>Plan the next run</strong><p>If a run has no effort rating, the next challenge can ask the runner to record one.</p></div></article>

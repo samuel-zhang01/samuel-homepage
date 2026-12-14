@@ -1,5 +1,16 @@
 # Continue here
 
+The 14 December story review is on `review/portfolio-copy-20261213`.
+Project pages open in Samuel’s voice, with four reviewed locale editions.
+Files shows 34 main projects and seven chapters with their original demo
+addresses. The old Venture Planning and Accelerator Environment Planner
+addresses redirect. The project windows retain their System 7 controls and
+fit original screenshots and plots within the window. Am I Broke? and
+Parliamo have fresh captures. COVERD’s October 2026 closure is reflected
+throughout the site and CVs. The prebuild, standalone output and 816-route
+compiled browser sweep passed. The chapter and gallery checks also passed.
+[Story review and source checks](docs/VERIFICATION.md#project-stories-and-chapters--14-december-2026)
+
 The expanded 13 December project audit is on `review/portfolio-copy-20261213`.
 It follows all 43 projects from their overview and graph to the actual demo
 or linked project. Samuel confirmed that YASA is standalone, that SCDF

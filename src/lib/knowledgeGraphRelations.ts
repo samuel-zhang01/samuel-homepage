@@ -3,6 +3,9 @@ import type { KnowledgeEdge, KnowledgeNode } from "../data/knowledgeGraph";
 /** Labels describe the actual direction of a connection. A shared subject is
  * never presented as proof of employment or proficiency. */
 export function knowledgeRelationLabel(selected: KnowledgeNode, node: KnowledgeNode, relation: KnowledgeEdge["relation"]): string {
+  if (relation === "part-of" && selected.kind === "project" && node.kind === "project") {
+    return selected.parentSlug === node.slug ? "Parent project" : "Chapter in this project";
+  }
   if (relation === "related-context") return selected.kind === "skill" || node.kind === "skill" ? "Related subject context" : "Related work";
   if (relation === "developed-in") {
     if (selected.id === "experience:personal-projects" || node.id === "experience:personal-projects") return "Independent project";
@@ -50,6 +53,9 @@ export const knowledgeGraphExtensionCopy: Record<string, readonly [string, strin
   "Related subject context": ["相关学科背景", "相關學科背景"],
   "Read about this skill": ["阅读技能介绍", "閱讀技能介紹"],
   "Skill described here": ["文中介绍的技能", "文中介紹的技能"],
+  "Parent project": ["所属项目", "所屬專案"],
+  "Chapter in this project": ["项目章节", "專案章節"],
+  "I included this chapter in the larger project.": ["我把这个章节收进了同一个项目。", "我把這個章節收進了同一個專案。"],
   "Related work": ["相关工作", "相關工作"],
   "Independent project": ["独立项目", "獨立專案"],
   "Project from these studies": ["在此学习阶段开展的项目", "在此學習階段開展的專案"],

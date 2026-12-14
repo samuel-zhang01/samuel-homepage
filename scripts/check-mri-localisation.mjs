@@ -140,6 +140,10 @@ for (locale of ["zh-CN", "zh-TW"]) {
         TransfersView: [variant ? 1 : 3, Boolean(variant)] };
       assertMandarin(FinanceStudio, `${locale}/finance/${view}/${variant}`);
       assert.ok(!strings.includes("s"), `${locale}/finance/${view}/${variant}: English plural suffix must not leak into Mandarin`);
+      if (view === "recurring") {
+        const archive = locale === "zh-CN" ? "照片归档" : "照片典藏";
+        assert.ok(strings.includes(archive) && strings.includes("每年"), `${locale}: the sample annual bill should be visible`);
+      }
       financeCases += 1;
     }
   }

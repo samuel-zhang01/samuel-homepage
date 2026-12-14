@@ -1,6 +1,9 @@
 import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 export const desktopCopy = {
+  "MAR–OCT 2026 · LONDON": ["2026 年 3–10 月 · 伦敦", "2026 年 3–10 月 · 倫敦"],
+  "Read the COVERD story →": ["阅读 COVERD 的故事 →", "閱讀 COVERD 的故事 →"],
+  "I wanted recruiters to see how an application made the shortlist.": ["我希望招聘人员能看清一份申请为什么入围。", "我希望招募人員能看清一份申請為什麼入圍。"],
   "I’m Samuel Zhang, an applied AI engineer in London. Explore my work in laboratory planning, recruitment and research.": ["我是 Samuel Zhang，在伦敦做应用 AI 工程。这里介绍我在实验室规划、招聘和科研方面的工作。", "我是 Samuel Zhang，在倫敦從事應用 AI 工程。這裡介紹我在實驗室規劃、招募和研究方面的工作。"],
   "Explore my home lab and try a six-service map based on its Docker Compose configuration.": ["看看我的家庭实验室，还可以试试根据 Docker Compose 配置制作的六服务交互图。", "看看我的家庭實驗室，也可以試用依 Docker Compose 設定製作的服務圖，探索其中的六個服務。"],
   "In Parliamo, you can practise recalling words from your own word bank.": ["在 Parliamo 里，你可以用自己的词库练习回忆单词。", "在 Parliamo 裡，你可以用自己的單字庫練習回想單字。"],
@@ -13,7 +16,7 @@ export const desktopCopy = {
   "Desktop appearance, language and comfort settings.": ["桌面外观、语言与使用偏好设置。", "桌面外觀、語言與使用偏好設定。"],
   "Opening application…": ["正在打开应用…", "正在開啟應用程式…"],
   "Interactive demo": ["交互演示", "互動示範"],
-  "COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision.": ["COVERD 正在与招聘人员试点。它审阅候选人管理系统中的申请，说明每位候选人的入围理由。最终决定由招聘人员作出。", "COVERD 正與招募人員試行。它審閱應徵者追蹤系統中的申請，說明每位候選人的入圍理由。最終決定由招募人員作出。"],
+  "I built COVERD for recruiters, ran a small pilot and closed the startup in October 2026.": ["我为招聘人员做了 COVERD，进行了一次小规模试点，并在 2026 年 10 月结束了这次创业。", "我為招募人員做了 COVERD，跑過一次小規模試行，並在 2026 年 10 月結束了這次創業。"],
   "Learning atlas · English PDF": ["学习图谱 · 英文 PDF", "學習圖譜 · 英文 PDF"],
   "CV + VOICE": ["简历 + 语音", "履歷 + 語音"],
   "Aranet Air Quality": ["Aranet 空气质量", "Aranet 空氣品質"],

@@ -119,6 +119,14 @@ check('Relations connect appropriate node kinds and origins contain only canonic
     documents: [['document'], ['project']], 'supports-record': [['document'], ['experience', 'education']],
   };
   for (const edge of graph.edges) {
+    if (edge.relation === 'part-of' && byId.get(edge.source).kind === 'project') {
+      const chapter = byId.get(edge.source), parent = byId.get(edge.target);
+      assert.equal(parent.kind, 'project');
+      assert.equal(chapter.parentSlug, parent.slug);
+      assert.equal(knowledgeRelationLabel(chapter, parent, edge.relation), 'Parent project');
+      assert.equal(knowledgeRelationLabel(parent, chapter, edge.relation), 'Chapter in this project');
+      continue;
+    }
     if (edge.relation === 'related-context') {
       const pair = [byId.get(edge.source).kind, byId.get(edge.target).kind];
       assert.ok((pair[0] === 'project' && ['experience', 'education'].includes(pair[1])) || (pair[0] === 'skill' && pair[1] === 'project'), edge.id);
@@ -287,8 +295,8 @@ check('Teaching coursework remains related context while the role and CV substan
   const unknown = structuredClone(fixture); unknown.skills[0].relatedProjectSlugs.push('missing-project');
   assert.throws(() => data.buildKnowledgeGraph(projects, [], unknown), /Unknown knowledge project/);
 });
-check('Assessed venture writing supplies context without claiming actual customer discovery or ownership', () => {
-  const skill = byId.get('skill:product-discovery'), exercise = byId.get('project:ai-venture-reasoning');
+check('Coursework and ideas give context without claiming actual customer discovery or ownership', () => {
+  const skill = byId.get('skill:product-discovery'), exercise = byId.get('project:innovation-models-reflection');
   const connection = graph.edges.find(edge => edge.source === skill.id && edge.target === exercise.id);
   assert.equal(connection?.relation, 'related-context');
   for (const [selected, neighbour] of [[skill, exercise], [exercise, skill]]) assert.equal(knowledgeRelationLabel(selected, neighbour, connection.relation), 'Related subject context');
@@ -333,10 +341,10 @@ check('Deployment, related work and study links describe the recorded project sc
   assert.ok(connects('project:gromacs-hpc', 'experience:kcl-research-2023', 'related-context'));
   assert.ok(connects('skill:recovery', 'project:browser-view', 'related-context'));
   assert.ok(!connects('skill:recovery', 'project:browser-view', 'evidenced-by'));
-  for (const slug of ['gromacs-hpc', 'deep-learning-environment-resolver']) {
-    assert.ok(connects(`project:${slug}`, 'method:accelerator-setup', 'uses'));
-    assert.ok(!connects(`project:${slug}`, 'method:recovery', 'uses'));
-  }
+  assert.ok(connects('project:gromacs-hpc', 'method:accelerator-setup', 'uses'));
+  assert.ok(!connects('project:gromacs-hpc', 'method:recovery', 'uses'));
+  assert.ok(!byId.has('project:deep-learning-environment-resolver'));
+  assert.ok(!byId.has('project:ai-venture-reasoning'));
   assert.ok(!connects('skill:operational-decisions', 'method:scheduling', 'concerns'));
   assert.ok(!connects('project:covid-decision-support', 'method:human-review', 'uses'));
   assert.ok(!connects('project:coding-series', 'method:regularisation', 'uses'));

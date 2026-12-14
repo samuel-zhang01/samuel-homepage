@@ -631,10 +631,10 @@ async function systemAppChecks(p, job, visit) {
     const review = JSON.parse(Buffer.concat(chunks).toString("utf8"));
     assert.equal(review.example, true); assert.equal(review.application, statement); assert.equal(review.findings.length, 6);
     assert.deepEqual(review.findings[5], { dimension: "Working preferences", statement: followUp, question: null });
-    assert.equal(await window.locator('a[href="https://coverd.ai/"]').count(), 1);
+    assert.equal(await window.locator('a[href$="?project=coverd-ai"]').count(), 1);
     await keyboardActivate(p, window.getByRole("button", { name: copy("Reset example"), exact: true }));
     assert.equal(await dimensions.count(), 0); assert.ok((await application.inputValue()).includes("Python API"));
-    visit.state = "keyboard six-dimension review, literal evidence, stage progression, follow-up persistence, exact JSON download and reset; no provider calls";
+    visit.state = "keyboard six-dimension review, quoted application text, stage progression, follow-up persistence, exact JSON download and reset; no provider calls";
   } else throw new Error(`No meaningful application fixture for ${job.appId}`);
   visit.links = await inspectLinks(window); visit.images = await inspectImages(p, window.locator(".mac-window__content")); visit.geometry = await geometry(p, job.appId);
   if (job.appId === "orbitals") await sampleScreenshot(p, job, visit, "orbital-tool");

@@ -131,10 +131,6 @@ const ThermodynamicsStudio = dynamic(
   () => import("./ThermodynamicsStudio").then((module) => module.ThermodynamicsStudio),
   { loading: DemoLoading },
 );
-const EnvironmentPlannerStudio = dynamic(
-  () => import("./EnvironmentPlannerStudio").then((module) => module.EnvironmentPlannerStudio),
-  { loading: DemoLoading },
-);
 const HomeLabTopologyStudio = dynamic(
   () => import("./HomeLabTopologyStudio").then((module) => module.HomeLabTopologyStudio),
   { loading: DemoLoading },
@@ -157,10 +153,6 @@ const MolecularRecognitionStudio = dynamic(
 );
 const DrugSolubilityStudio = dynamic(
   () => import("./DrugSolubilityStudio").then((module) => module.DrugSolubilityStudio),
-  { loading: DemoLoading },
-);
-const VentureReasoningStudio = dynamic(
-  () => import("./VentureReasoningStudio").then((module) => module.VentureReasoningStudio),
   { loading: DemoLoading },
 );
 const VideoMateStudio = dynamic(
@@ -187,14 +179,12 @@ const demoComponents: Record<ProjectDemoId, ComponentType<{ locale?: Locale }>> 
   "course-recommender": CourseRecommenderStudio,
   "spectroscopy": SpectroscopyStudio,
   "thermodynamics": ThermodynamicsStudio,
-  "dl-environment": EnvironmentPlannerStudio,
   "home-lab-topology": HomeLabTopologyStudio,
   "chemistry-coding": ChemistryCodingStudio,
   "stock-market-engine": StockMarketStudio,
   "innovation-models": InnovationModelsStudio,
   "molecular-recognition": MolecularRecognitionStudio,
   "solubility-workflow": DrugSolubilityStudio,
-  "venture-reasoning": VentureReasoningStudio,
   "rl-atlas": RlAtlasDemo,
   "microrobot-vision": MicrorobotShowcase,
   "mri-trust": MriTrustStudio,

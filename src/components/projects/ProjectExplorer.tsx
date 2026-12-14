@@ -161,22 +161,26 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
 
   const filtered = useMemo(() => {
     const words = fold(query).split(/\s+/).filter(Boolean);
-    return projects.filter(project => (view !== "guided" || project.featured) && (area === "all" || project.area === area) && words.every(word => fold([
+    return projects.filter(project => (!project.parentSlug || words.length > 0) && (view !== "guided" || project.featured) && (area === "all" || project.area === area) && words.every(word => fold([
       project.title, project.shortTitle, project.summary, getProjectText(locale, project.title), getProjectText(locale, project.summary),
       searchIndexes[locale]?.[project.slug] ?? "", project.detail, getProjectText(locale, project.detail), project.year, ...project.tools, ...project.tools.map(tool => getProjectText(locale, tool)), ...getProjectOrigins(project.slug).flatMap(origin => [origin.label, origin.context, getProjectText(locale, origin.label), getProjectText(locale, origin.context), getProfileText(locale, origin.label), getProfileText(locale, origin.context)]),
     ].join(" ")).includes(word)));
   }, [query, area, locale, searchIndexes, view]);
   const orderedProjects = view === "guided" ? filtered : projectAreas.flatMap(value => filtered.filter(project => project.area === value));
-  const selectedProject = orderedProjects.find(project => project.slug === selectedSlug) ?? orderedProjects[0];
+  const selectedChapter = !query.trim() && area === "all" && view === "files"
+    ? projects.find(project => project.slug === selectedSlug && project.parentSlug)
+    : undefined;
+  const selectedProject = selectedChapter ?? orderedProjects.find(project => project.slug === selectedSlug) ?? orderedProjects[0];
   const showDetail = !!selectedSlug && selectedProject?.slug === selectedSlug;
   useEffect(() => { if (detailRef.current) detailRef.current.scrollTop = 0; }, [selectedProject?.slug]);
   useEffect(() => {
     if (!selectedSlug || view === "map") return;
-    const row = listRef.current?.querySelector<HTMLButtonElement>(`button[data-project-slug="${selectedSlug}"]`);
+    const row = listRef.current?.querySelector<HTMLButtonElement>(`button[data-project-slug="${selectedSlug}"]`)
+      ?? (selectedChapter ? listRef.current?.querySelector<HTMLButtonElement>(`button[data-project-slug="${selectedChapter.parentSlug}"]`) : null);
     const folder = row?.closest("details");
     if (folder) folder.open = true;
     row?.scrollIntoView({ block: "nearest", behavior: "instant" });
-  }, [selectedSlug, view]);
+  }, [selectedChapter, selectedSlug, view]);
   const selectProject = (slug: string, fromGraph = false) => {
     setSelectedSlug(slug);
     if (fromGraph) { setView("files"); setQuery(""); setArea("all"); }
@@ -188,7 +192,7 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
   const backToList = () => {
     setSelectedSlug(null);
     updateAddress({ selected: null });
-    requestAnimationFrame(() => listRef.current?.querySelector<HTMLButtonElement>(`button[data-project-slug="${selectedProject?.slug}"]`)?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => listRef.current?.querySelector<HTMLButtonElement>(`button[data-project-slug="${selectedProject?.parentSlug ?? selectedProject?.slug}"]`)?.focus({ preventScroll: true }));
   };
   const showConnections = (slug: string) => {
     const nextNode = `project:${slug}`;
@@ -256,7 +260,7 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
         </div>
       </aside>
       <section ref={detailRef} id={`${id}-detail`} tabIndex={-1} className={styles.detailPane} aria-label={t("Project details")}>
-        {selectedProject ? <ProjectDocument key={selectedProject.slug} slug={selectedProject.slug} locale={locale} onOpenApp={onOpenApp} onBack={backToList} onGraph={showConnections} active={active} embedded /> : <div className={styles.emptyDetail}><span aria-hidden="true"><System7Icon kind="document" /></span><h2>{t("No projects match.")}</h2><p>{t("Try another search or clear the filters.")}</p></div>}
+        {selectedProject ? <ProjectDocument key={selectedProject.slug} slug={selectedProject.slug} locale={locale} onOpenApp={onOpenApp} onOpenProject={(target) => selectProject(target, true)} onBack={backToList} onGraph={showConnections} active={active} embedded /> : <div className={styles.emptyDetail}><span aria-hidden="true"><System7Icon kind="document" /></span><h2>{t("No projects match.")}</h2><p>{t("Try another search or clear the filters.")}</p></div>}
       </section>
     </section>}
   </div></ProjectLocaleProvider>;

@@ -53,7 +53,7 @@ export const projectSuites: readonly ProjectSuite[] = [
     id: "systems-reproducibility",
     title: "Systems & Reproducibility",
     description: "Environment setup, operational evidence and recovery boundaries for private systems.",
-    slugs: ["browser-view", "deep-learning-environment-resolver", "home-automation-stack", "gromacs-hpc"],
+    slugs: ["browser-view", "home-automation-stack", "gromacs-hpc"],
   },
   {
     id: "air-quality",
@@ -75,15 +75,9 @@ export const projectSuites: readonly ProjectSuite[] = [
   },
   {
     id: "strategy-venture",
-    title: "Strategy & Venture Reasoning",
-    description: "Structured reflection and synthetic-evidence workbenches for practising explicit reasoning.",
-    slugs: ["innovation-models-reflection", "ai-venture-reasoning"],
-  },
-  {
-    id: "supporting-audits",
-    title: "Supporting Prototype & Code Audits",
-    description: "Small source projects presented as audits of what the code establishes and where its limits lie.",
-    slugs: ["course-recommender-audit", "cost-sensitive-cyber-detection", "stock-market-engine"],
+    title: "Coursework & Ideas",
+    description: "Short studies in innovation, recommendations and market simulation.",
+    slugs: ["innovation-models-reflection", "course-recommender-audit", "stock-market-engine"],
   },
 ] as const;
 
@@ -134,8 +128,8 @@ export const projectShelfSpecs: readonly ProjectShelfSpec[] = [
     id: "systems-reproducibility",
     code: "SYS",
     experiences: [
-      { kind: "suite", id: "systems-reproducibility", recommendedSlug: "deep-learning-environment-resolver" },
-      { kind: "suite", id: "supporting-audits", recommendedSlug: "course-recommender-audit" },
+      { kind: "suite", id: "systems-reproducibility", recommendedSlug: "home-automation-stack" },
+      { kind: "project", slug: "cost-sensitive-cyber-detection" },
     ],
   },
   {
@@ -143,7 +137,7 @@ export const projectShelfSpecs: readonly ProjectShelfSpec[] = [
     code: "L/V",
     experiences: [
       { kind: "project", slug: "parliamo-italian-learning" },
-      { kind: "suite", id: "strategy-venture", recommendedSlug: "ai-venture-reasoning" },
+      { kind: "suite", id: "strategy-venture", recommendedSlug: "innovation-models-reflection" },
     ],
   },
 ] as const;

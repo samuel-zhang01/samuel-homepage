@@ -464,28 +464,6 @@ export const projectConceptProducts: Readonly<Record<string, ProductConceptMetad
     ],
     "note": "Generated trace; the real MATLAB controls use your own measurements."
   },
-  "deep-learning-environment-resolver": {
-    "title": "An installed package still needs a device check",
-    "steps": [
-      {
-        "name": "Identify the host",
-        "caption": "The platform selects an architecture-specific installation route."
-      },
-      {
-        "name": "Build the plan",
-        "caption": "Create the Python environment and choose framework routes."
-      },
-      {
-        "name": "Check imports",
-        "caption": "An import check can reveal a missing or incompatible framework."
-      },
-      {
-        "name": "Check the device",
-        "caption": "Runtime accelerator checks distinguish a GPU route from a CPU fallback."
-      }
-    ],
-    "note": "Illustrated host and checks; no installer runs and no current compatibility is promised."
-  },
   "gromacs-hpc": {
     "title": "Prepare a topology before a molecular simulation",
     "steps": [

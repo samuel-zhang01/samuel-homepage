@@ -1,7 +1,8 @@
 import SystemSevenDesktop from "@/components/SystemSevenDesktop";
-import { projects } from "@/data/projects";
+import { projects, retiredProjectSlugs } from "@/data/projects";
 import { routeAlternates } from "@/lib/routeMetadata";
 import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 
 type ProjectSearchParams = Promise<{ project?: string | string[]; view?: string | string[]; artifact?: string | string[] }>;
 
@@ -34,5 +35,9 @@ export default async function ProjectsPage({
 }) {
   const { project, view, artifact } = await searchParams;
   const initialProjectSlug = typeof project === "string" ? project : undefined;
+  if (initialProjectSlug && Object.hasOwn(retiredProjectSlugs, initialProjectSlug)) {
+    const replacement = retiredProjectSlugs[initialProjectSlug];
+    permanentRedirect(replacement ? `/projects?project=${replacement}` : "/projects");
+  }
   return <SystemSevenDesktop initialApp="projects" initialProjectSlug={initialProjectSlug} initialProjectDemo={view === "demo"} initialProjectArtifact={view === "pdf" && typeof artifact === "string" ? artifact : undefined} skipBoot />;
 }

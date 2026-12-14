@@ -1,10 +1,11 @@
 import SystemSevenDesktop from "@/components/SystemSevenDesktop";
 import { getProjectArchiveCopy } from "@/components/projects/projectArchiveI18n";
-import { projects } from "@/data/projects";
+import { projects, retiredProjectSlugs } from "@/data/projects";
 import { localeOptions, normaliseLocale } from "@/lib/i18n";
 import { getProjectText } from "@/lib/projectNarrative";
 import { routeAlternates } from "@/lib/routeMetadata";
 import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 import NotFound, { metadata as notFoundMetadata } from "../../not-found";
 
 type RouteParams = Promise<{ locale: string }>;
@@ -60,6 +61,10 @@ export default async function LocalisedProjectsPage({
   const [{ locale: localeParam }, { project, view, artifact }] = await Promise.all([params, searchParams]);
   const locale = normaliseLocale(localeParam);
   if (!locale) return <NotFound />;
+  if (typeof project === "string" && Object.hasOwn(retiredProjectSlugs, project)) {
+    const replacement = retiredProjectSlugs[project];
+    permanentRedirect(`/${canonicalLocaleSlug(localeParam)}/projects${replacement ? `?project=${replacement}` : ""}`);
+  }
 
   return (
     <SystemSevenDesktop

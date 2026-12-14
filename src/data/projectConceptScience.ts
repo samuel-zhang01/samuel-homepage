@@ -243,28 +243,6 @@ export const projectConceptScience: Readonly<Record<string, ScienceConcept>> = {
     ],
     "note": "A constructed 200-person cohort illustrating confounding, not a measured treatment effect."
   },
-  "ai-venture-reasoning": {
-    "title": "Can the cash reach the pilot?",
-    "steps": [
-      {
-        "name": "Start with the ask",
-        "caption": "The fictional plan raises £1.2 million for an operational pilot."
-      },
-      {
-        "name": "Protect the reserve",
-        "caption": "A 15% reserve protects £180,000, leaving £1.02 million available."
-      },
-      {
-        "name": "Fund seven months",
-        "caption": "A £120,000 pilot cost and seven £82,000 monthly burns leave £326,000."
-      },
-      {
-        "name": "Stress the burn",
-        "caption": "Increasing monthly burn by 60% leaves −£18,400 at month seven. The protected reserve is not spent."
-      }
-    ],
-    "note": "Deterministic fictional budget arithmetic; it does not establish market demand or financing prospects."
-  },
   "insurance-lead-matching": {
     "title": "Complete the checks before broker review",
     "steps": [

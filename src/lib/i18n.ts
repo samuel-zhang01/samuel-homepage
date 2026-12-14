@@ -11,22 +11,22 @@ export const localeCvAssets: Record<Locale, { title: string; meta: string; src: 
   "en-GB": {
     title: "Samuel Zhang — Applied AI CV",
     meta: "AI roles · 2 pages · English (UK)",
-    src: "/Samuel-Zhang-Applied-AI-CV.pdf?v=bb5e1a8a",
+    src: "/Samuel-Zhang-Applied-AI-CV.pdf?v=6fc3907c",
   },
   "en-US": {
     title: "Samuel Zhang — Applied AI Resume",
     meta: "AI roles · 2 pages · English (US)",
-    src: "/Samuel-Zhang-Applied-AI-CV-en-US.pdf?v=237544cf",
+    src: "/Samuel-Zhang-Applied-AI-CV-en-US.pdf?v=50d3d6d8",
   },
   "zh-CN": {
     title: "Samuel Zhang — 应用人工智能简历",
     meta: "人工智能岗位 · 2 页 · 简体中文",
-    src: "/Samuel-Zhang-Applied-AI-CV-zh-CN.pdf?v=e221556c",
+    src: "/Samuel-Zhang-Applied-AI-CV-zh-CN.pdf?v=fa891f04",
   },
   "zh-TW": {
     title: "Samuel Zhang — 應用人工智慧履歷",
     meta: "人工智慧職位 · 2 頁 · 繁體中文",
-    src: "/Samuel-Zhang-Applied-AI-CV-zh-TW.pdf?v=8ac5ef1f",
+    src: "/Samuel-Zhang-Applied-AI-CV-zh-TW.pdf?v=781ddde9",
   },
 };
 
@@ -45,6 +45,9 @@ const usOverrides: Record<string, string> = {
 };
 
 const zhCN: Record<string, string> = {
+  "Coursework & Ideas": "课程与小实验",
+  "Short studies in innovation, recommendations and market simulation.": "关于企业创新、推荐和市场模拟的小练习。",
+  "I collected a few small studies here, from how companies fund new ideas to how a recommendation or a toy market works.": "我把几项小研究放在一起，从企业怎样资助新点子，到推荐和模拟市场怎样运作。",
   "JUST UPDATED · AM I BROKE?": "刚刚更新 · Am I Broke?",
   "The finance app I've been building.": "我正在做的理财应用。",
   "Net worth, five bank and credit accounts, two trading platforms, and a recurring-payment checker.": "净资产、五个银行及信用卡账户、两个交易平台，以及定期付款检查。",
@@ -501,7 +504,7 @@ const zhCN: Record<string, string> = {
   "PROFESSIONAL HISTORY": "职业历程",
   "Building useful intelligence.": "构建有用的智能。",
   "May 2026 — Present": "2026 年 5 月—至今",
-  "Mar 2026 — Present": "2026 年 3 月—至今",
+  "Mar–Oct 2026": "2026 年 3–10 月",
   "Oct 2024 — Apr 2026": "2024 年 10 月—2026 年 4 月",
   "Sep 2023 — Aug 2024": "2023 年 9 月—2024 年 8 月",
   "Jan 2023 — Apr 2025": "2023 年 1 月—2025 年 4 月",
@@ -818,7 +821,7 @@ const zhCN: Record<string, string> = {
   "DOCUMENTED": "已记录",
 
   "Explore the product ↓": "了解产品 ↓",
-  "FOUNDED 2026 · LONDON": "创立于 2026 年 · 伦敦",
+  "MAR–OCT 2026 · LONDON": "2026 年 3–10 月 · 伦敦",
   "FOUNDER’S NOTE / SAM": "创始人手记 / SAM",
   "THE THESIS": "核心理念",
   "Understand the company.": "先理解企业。",
@@ -845,8 +848,8 @@ const zhCN: Record<string, string> = {
   "Recruiters remain accountable": "招聘人员始终负责",
   "AI carries repetition and context; people retain the judgement and responsibility.": "人工智能承担重复工作与语境记忆，人保留判断权与责任。",
 
-  "Every applicant reviewed. A defensible shortlist with reasons.": "审查每一份申请，并给出有依据、可解释的候选名单。",
-  "Visit coverd.ai ↗": "访问 coverd.ai ↗",
+  "I wanted recruiters to see how an application made the shortlist.": "我希望招聘人员能看清一份申请为什么入围。",
+  "Read the COVERD story →": "阅读 COVERD 的故事 →",
   "CURRENT PRODUCT / AUG 2026": "当前产品 / 2026 年 8 月",
   "COVERD began with candidate-side CV tooling and company-aware voice-interview experiments. That research now feeds a broader product: an intelligence layer over an existing ATS that evaluates applications, preserves evidence, enriches profiles when needed and returns a reasoned shortlist for recruiter review.": "COVERD 起步于候选人端简历工具与理解企业语境的语音面试实验。这些研究如今融入更广泛的产品：在现有招聘管理系统之上的智能层，负责评估申请、保留证据、在需要时补充候选人信息，并向招聘人员返回可解释的候选名单。",
   "Review every applicant.": "审查每一位申请者。",
@@ -1569,7 +1572,7 @@ const zhCN: Record<string, string> = {
   "Compare text and background colours.": "比较文字和背景颜色。",
   "Runs CI jobs on my hardware across different CPU architectures.": "在我的硬件上跨不同 CPU 架构运行 CI 任务。",
   "Recruiters can inspect the evidence behind each assessment and review uncertain cases before deciding.": "招聘人员可以查看每项评估的依据，并在作出决定前审查不确定的情况。",
-  "COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision.": "COVERD 正在与招聘人员试点。它审阅候选人管理系统中的申请，说明每位候选人的入围理由。最终决定由招聘人员作出。",
+  "I built COVERD for recruiters, ran a small pilot and closed the startup in October 2026.": "我为招聘人员做了 COVERD，进行了一次小规模试点，并在 2026 年 10 月结束了这次创业。",
   "Eight ruled pages save notes in this browser. Insert the date, export a text copy, or include the notebook in a Desk Accessories backup.": "八页横线纸将笔记保存在此浏览器中。可插入日期、导出文本副本，或将笔记本纳入桌面小工具备份。",
   "Review how a CV supports a job’s requirements before preparing an application.": "准备求职申请前，检查简历中的经历如何支持岗位要求。",
   "Conflicting drafts": "冲突草稿",
@@ -1586,6 +1589,9 @@ const zhCN: Record<string, string> = {
 };
 
 const zhTWOverrides: Record<string, string> = {
+  "Coursework & Ideas": "課程與小實驗",
+  "Short studies in innovation, recommendations and market simulation.": "關於企業創新、推薦和市場模擬的小練習。",
+  "I collected a few small studies here, from how companies fund new ideas to how a recommendation or a toy market works.": "我把幾項小研究放在一起，從企業怎樣資助新點子，到推薦和模擬市場怎樣運作。",
   "Your first reveal opens a safe area. Right-click or use Flag mode to mark a mine.": "第一次翻開格子時會打開一片安全區域。按滑鼠右鍵或使用標記模式標記地雷。",
   "Close All Windows": "關閉所有視窗",
   "Stealth Startup": "尚未公開的新創公司",
@@ -1796,7 +1802,7 @@ const zhTWOverrides: Record<string, string> = {
   "Compare text and background colours.": "比較文字和背景顏色。",
   "Runs CI jobs on my hardware across different CPU architectures.": "在我的硬體上跨不同 CPU 架構執行 CI 工作。",
   "Recruiters can inspect the evidence behind each assessment and review uncertain cases before deciding.": "招募人員可以查看每項評估的依據，並在作出決定前審查不確定的情況。",
-  "COVERD is in pilot with recruiters. It reviews applications from their applicant tracking system and explains why candidates made the shortlist. Recruiters make the final decision.": "COVERD 正與招募人員試行。它審閱應徵者追蹤系統中的申請，說明每位候選人的入圍理由。最終決定由招募人員作出。",
+  "I built COVERD for recruiters, ran a small pilot and closed the startup in October 2026.": "我為招募人員做了 COVERD，跑過一次小規模試行，並在 2026 年 10 月結束了這次創業。",
   "Eight ruled pages save notes in this browser. Insert the date, export a text copy, or include the notebook in a Desk Accessories backup.": "八頁橫線紙將筆記儲存在此瀏覽器中。可插入日期、匯出文字副本，或將筆記本納入桌面小工具備份。",
   "Review how a CV supports a job’s requirements before preparing an application.": "準備求職申請前，檢查履歷中的經歷如何支持職位要求。",
   "Conflicting drafts": "衝突草稿",

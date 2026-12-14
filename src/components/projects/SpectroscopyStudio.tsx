@@ -370,7 +370,7 @@ export function SpectroscopyStudio() {
       appName="CPROT · Spectroscopy plotter"
       title="Fast Spectroscopy Plotter"
       status={loaded ? "Synthetic trace loaded" : "Waiting for trace"}
-      purpose="I built this plotting app to inspect narrow spectral features and prepare consistent laboratory figures."
+      purpose="I built this plotting app so the PhD students in my spectroscopy group could jump to a frequency and export a figure."
       tryThis="Use −0.1 and +0.1 to pan the frequency window, then open Export preview and change DPI."
       watchFor="The frequency window moves across the same spectrum. DPI changes the exported image size. This example trace was generated for the demo."
       statusTone={loaded ? "safe" : "working"}

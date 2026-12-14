@@ -47,7 +47,7 @@ export default function CoverdWorkflow({ locale }: { locale: Locale }) {
     const link = document.createElement("a"); link.href = url; link.download = "coverd-example-review.json"; link.click(); URL.revokeObjectURL(url); setExported(true);
   };
   return <ProjectCopy copy={coverdWorkflowCopy} locale={locale}><section className={styles.workbench}>
-    <header><h4>Try an application review</h4><p>I separate six dimensions, keep the applicant’s own statements visible and ask follow-up questions where the record is incomplete.</p><small>Worked example · editable text and literal matching in this browser. My product runs specialist AI agents; this playground does not call them.</small></header>
+    <header><h4>Try an application review</h4><p>I built the review around six questions. I kept applicants’ own words visible and asked follow-ups when a question was still open.</p><small>I built COVERD with specialist AI agents. This example uses editable text and matches words in your browser.</small></header>
     <ol className={styles.stages} aria-label="Review stages">{stages.map((label, index) => <li key={label} data-active={stage === index}><span>{index + 1}</span>{label}</li>)}</ol>
     <div className={styles.layout}>
       <section className={styles.application}>

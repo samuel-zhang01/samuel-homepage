@@ -498,4 +498,5 @@ export const spectroscopyCopy = {
   "Use the small left and right arrows to pan by 0.1 MHz. Then open Export preview and change the DPI.": ["用小型左右箭头以 0.1 MHz 平移。再打开导出预览，改变 DPI。","用小型左右箭頭以 0.1 MHz 平移。再開啟匯出預覽，改變 DPI。"],
   "The frequency window moves across the same spectrum. DPI changes the exported image size. This example trace was generated for the demo.": ["频率窗口在同一条光谱上移动。DPI 改变导出图像的大小。这条示例光谱专为演示生成。","頻率視窗在同一條光譜上移動。DPI 改變匯出影像的大小。這條範例光譜專為示範產生。"],
   "Use −0.1 and +0.1 to pan the frequency window, then open Export preview and change DPI.": ["使用 −0.1 和 +0.1 平移频率窗口，然后打开“导出预览”并调整 DPI。","使用 −0.1 和 +0.1 平移頻率視窗，然後開啟「匯出預覽」並調整 DPI。"],
+  "I built this plotting app so the PhD students in my spectroscopy group could jump to a frequency and export a figure.": ["我做了这个绘图应用，让光谱研究组的博士生可以跳到指定频率并导出图表。", "我做了這個繪圖應用程式，讓光譜研究組的博士生可以跳到指定頻率並匯出圖表。"],
 } satisfies ProjectCopyTable;

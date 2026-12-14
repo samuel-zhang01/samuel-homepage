@@ -158,9 +158,7 @@ export function AirQualityBudgetDemo() {
       }
     >
       <SourceNote title="What I compared">
-        I cleaned 7,674 historical observations and compared five regression families for estimating
-        carbon monoxide. The planner connects those model results with a hypothetical sensor budget,
-        so you can explore the cost of a simpler or more accurate monitor.
+        In my coursework I chose two signals for £3,500, under a hypothetical £4,000 limit. Their five-fold cross-validation RMSE was 0.829, compared with 0.921 for the £2,500 single-signal option. In this planner you can see what happens if one of those inputs goes missing.
       </SourceNote>
 
       <div className={styles.surfaceTabs} role="group" aria-label="Air-quality decision lab chapter">
@@ -386,9 +384,7 @@ export function AirQualityBudgetDemo() {
 
           <p className={styles.identificationNote}>The outage experiment checks which recorded inputs are still present. It does not refit a model or estimate failure-time accuracy.</p>
           <SourceNote title="Methodology caveat" tone="amber">
-            The £2,500 and £3,500 designs report five-fold cross-validation RMSE. The £10,700 point
-            matches the full KRR-RBF test RMSE, so the dashed connection is context—not a controlled
-            like-for-like frontier. Repeated nested validation would be needed for procurement.
+            I compared the £2,500 and £3,500 designs with five-fold cross-validation. The £10,700 point comes from a separate RBF kernel ridge test. The dashed line connects results measured in different ways. Before buying sensors I would test every proposed configuration under the same conditions.
           </SourceNote>
         </section>
       </div>
