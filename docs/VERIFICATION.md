@@ -1,5 +1,36 @@
 # Verification and maintenance
 
+## Questionnaire cross-check — 14 December 2026
+
+Rechecked the 44 filled entries in the owner’s project-questions CSV against
+the assembled stories, demos, figures and archive. Five entries received
+further edits. Browser View explains the shared code-server session.
+GROWMAT describes the former manual workload calculation and continued
+Analytical R&D use. Am I Broke? describes the proposed assistant for tax
+and investment questions, and Sequential Decisions places the founder
+example during COVERD’s operation.
+
+The original MeshGraphNet notebook at `4833a1a` contains the saved
+relative-L2 value of 0.0165. Its edited counterpart has no saved output
+for that evaluation. Both public CFD demo views now name the original
+notebook and state that the evaluation set was also checked during training.
+See [the CFD source notes](ACADEMIC_PROJECT_RESEARCH.md#neural-cfd-surrogates).
+
+The full prebuild, standalone compilation and output gates passed. The
+compiled preview passed 48 scoped browser checks across all four locales
+at 320px and 1440px. The checks cover the four changed openings, the
+finance gallery image, and the CFD Results and Architecture views. The
+first run timed out once opening the results before the active view had
+finished loading. The final run waited for the motion player before
+activating the results with the keyboard. The Traditional Chinese phone
+screenshots were visually checked.
+
+The 11-file archive, including the row-by-row review and both browser
+receipts, was checked against its original members. It is stored at
+`~/.local/share/samuel-homepage/review-archive/portfolio-question-crosscheck-20261214.tar.gz`
+with SHA-256
+`763c0d61cef6ef2e09015d26e51e1eab2ea6edf045f6a68d235fe2f5fe77b120`.
+
 ## Project stories and chapters — 14 December 2026
 
 The project windows open with Samuel’s first-person descriptions in all four

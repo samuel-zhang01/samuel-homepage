@@ -513,7 +513,7 @@ function GnnStudio({ viewMode }: { viewMode: ViewMode }) {
       <div className={styles.gnnLedger}>
         <article><span>Edge residual</span><MathEquation tex={String.raw`e^{\prime}=\mathrm{MLP}_{\mathrm{edge}}([x_i,x_j,e])+e`} /><p>Edge messages concatenate source, target and current edge embeddings before the residual update.</p></article>
         <article><span>Node residual</span><MathEquation tex={String.raw`x^{\prime}=\mathrm{MLP}_{\mathrm{node}}([x,\operatorname{scatter\_add}(e^{\prime})])+x`} /><p>Directed messages are summed at nodes; the decoded three-field delta is finally added to the input field.</p></article>
-        <article><span>Recorded result</span><strong>relative L2 0.0165</strong><p>The 500-file evaluation records relative L2 0.0165. That set was also checked during training; the U-Net result uses a different evaluation distribution.</p></article>
+        <article><span>Recorded result</span><strong>relative L2 0.0165</strong><p>My original MeshGraphNet notebook saves this result. I also checked that evaluation set during training. The U-Net number comes from a separate set with different flow conditions.</p></article>
       </div>
     </section></ProjectCopy>
   );

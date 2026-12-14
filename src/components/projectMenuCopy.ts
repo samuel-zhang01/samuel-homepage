@@ -106,7 +106,7 @@ export const projectMenuCopy = {
     "GROWMAT",
     "GROWMAT"
   ],
-  "I built GROWMAT to replace an Analytical R&D lab’s planning spreadsheet. The team switched its daily planning to it, and Pfizer kept developing it after I left.": ["我开发 GROWMAT 来取代分析研发实验室的规划表。团队改用它安排日常工作，我离开后，辉瑞继续开发这个系统。", "我做了 GROWMAT，讓分析研發實驗室擺脫原本的規劃試算表。團隊改用它安排日常工作，我離開後，輝瑞繼續開發這套系統。"],
+  "I built GROWMAT to replace an Analytical R&D lab’s planning spreadsheet. The team moved its daily planning into it, and it’s still in use at Pfizer.": ["我做了 GROWMAT 来替代分析研发实验室原有的规划表。团队改用它安排日常工作，辉瑞现在仍在使用它。", "我做了 GROWMAT 來取代分析研發實驗室原有的規劃試算表。團隊改用它安排日常工作，輝瑞現在仍在使用它。"],
   "Insurance Lead-Market Matching": [
     "保险承保市场匹配",
     "保險承保市場匹配"

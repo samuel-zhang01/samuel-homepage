@@ -1,5 +1,12 @@
 # Continue here
 
+The 44-response questionnaire cross-check added a follow-up on
+`review/portfolio-copy-20261213`. Browser View, GROWMAT, Am I Broke? and
+Sequential Decisions have clearer openings. Both CFD views identify the
+original MeshGraphNet notebook that saved the 0.0165 evaluation result.
+The full build and 48 scoped compiled browser checks passed.
+[Questionnaire cross-check](docs/VERIFICATION.md#questionnaire-cross-check--14-december-2026)
+
 The 14 December story review is on `review/portfolio-copy-20261213`.
 Project pages open in Samuel’s voice, with four reviewed locale editions.
 Files shows 34 main projects and seven chapters with their original demo

@@ -39,7 +39,7 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
   },
   "finance": {
     problem: "I wanted to open one app and know where I stood. I was switching between accounts, currencies and portfolios, and I kept missing subscriptions that only appeared once a year.",
-    contribution: "I wrote the imports and checks to put those records on one timeline. The recurring payments view is what I return to most: it helps me spot an annual renewal or see when a familiar bill got more expensive. I use it every day. The demo lets you try the same review with fictional accounts.",
+    contribution: "I use it every day. Seeing annual renewals and price changes in one place helped me spend less. I’d like to add an AI assistant that explains what moved my net worth and helps me work through questions about tax and investing. You can try how I review renewals today with fictional accounts.",
     pipeline: "statements → normalisation, duplicate and balance checks → recurring, transfer and anomaly analysis → spending and investment views",
     walkthrough: "Start with the sample net worth timeline. Open Recurring to see which payments repeat and which have changed price. Try importing an example statement twice to see how the demo handles repeated rows.",
   },
@@ -68,7 +68,7 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
     walkthrough: "Start the course on the teaching site, or try one of the labs here first. I like to predict what a plot will do, change one setting and run the corresponding Jupyter notebook when the result surprises me.",
   },
   "bandits": {
-    problem: "I wanted to feel the trade-off between learning what works and getting on with it. I run into the same question at my startup, where the numbers help and I still have to make a call.",
+    problem: "I wanted to see when it was worth testing something new and when it was better to stick with what worked. I faced the same choice while running my startup. I used the numbers I had and my judgement about what was worth trying next.",
     contribution: "I made this as a small experiment for the first week of STUDY-RL. It puts epsilon-greedy, UCB1 and Thompson Sampling on the same seeded binary rewards for twelve paired runs. I can slow it down and watch each rule learn.",
     pipeline: "available actions → policy choice → reward → updated estimates → regret and repeated-run comparison",
     walkthrough: "Choose an action-selection rule and play the rounds. Inspect its estimates, uncertainty and next choice, then compare policies on the same seeded rewards.",
@@ -180,7 +180,7 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
 export const projectCaseStudies: Record<string, ProjectStory> = {
   "browser-view": {
   "problem": "I can open my development environment from a browser, but my Linux server has no screen. I wanted to see the exact Chromium window my coding agent was working in, and click through the same page if it needed me.",
-  "contribution": "I wrote a Linux browser runtime and an editor viewer that share one Chromium session. The agent can inspect pages and use Playwright, and I can see the real browser window in VS Code, click a control or type something myself. I use it with the code-server setup I already run privately.",
+  "contribution": "I built a viewer that shares one Chromium session with my coding agent. I open my code-server workspace through my VPN, see the same page the agent sees and can take over with my keyboard and mouse. That lets me work with the browser on my headless server from any machine I’m using.",
   "pipeline": "Headless Linux host → Chromium on a virtual display → browser GUI in code-server or VS Code; agents inspect and control the same browser",
   "walkthrough": "View the actual editor screenshots, then follow the installation guide to run Browser View on a Linux host."
 },

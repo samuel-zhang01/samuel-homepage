@@ -574,9 +574,12 @@ test("Mandarin recorded benchmarks translate model changes and task interpretati
     for (const [name, result] of [["FNO", "0.0163"], ["GNN", "0.0165"], ["U-Net", "1.2823"]]) {
       const chosen = descendants(tree).find(node => node.type === "button" && descendants(node).some(child => child.type === "strong" && text(child) === name));
       assert.ok(chosen, name); chosen.props.onClick(); tree = cfd.render();
-      assertLocalised(tree, ["Recorded baseline evaluation", "Recorded 500-file evaluation", "Shifted 20-file", "Spectral operator", "Message passing", "Rasterised", "What does the error", "What I learned"], `${locale}/${name}`);
+      assertLocalised(tree, ["Recorded baseline evaluation", "Saved in my original evaluation notebook", "Shifted 20-file", "Spectral operator", "Message passing", "Rasterised", "What does the error", "What I learned"], `${locale}/${name}`);
       const resultPanel = descendants(tree).find(node => node.type === "section" && node.props["aria-live"] === "polite");
       assert.ok(text(resultPanel).includes(result), `${locale}/${name}: active result`);
+      if (name === "GNN") {
+        assert.ok(text(resultPanel).includes(translate(locale, "Saved in my original evaluation notebook")), `${locale}: saved MeshGraphNet evaluation source`);
+      }
       assert.equal(descendants(tree).filter(node => node.type === "svg").length, 0, "Recorded results must not acquire an invented field drawing");
     }
     const robot = harness("MicrorobotVisionDemo", benchmarkBody, locale, true); tree = robot.render({ locale });

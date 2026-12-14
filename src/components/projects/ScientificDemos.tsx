@@ -101,8 +101,8 @@ const CFD_MODELS: Record<CfdModelId, {
     architecture: "Message passing",
     representation: "Native mesh",
     parameters: "8,323",
-    evaluation: "Recorded 500-file evaluation",
-    note: "Ten residual processors exchange information along the original mesh edges.",
+    evaluation: "Saved in my original evaluation notebook",
+    note: "Ten residual processors exchange information along the original mesh edges. I also checked this evaluation set during training.",
   },
   unet: {
     name: "U-Net baseline",

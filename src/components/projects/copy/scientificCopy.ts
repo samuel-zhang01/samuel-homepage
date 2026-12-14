@@ -633,9 +633,9 @@ export const scientificCopy = {
     "相对 L2 误差 0.0165",
     "相對 L2 誤差 0.0165"
   ],
-  "The 500-file evaluation records relative L2 0.0165. That set was also checked during training; the U-Net result uses a different evaluation distribution.": [
-    "500 文件评估记录的相对 L2 误差为 0.0165；训练时也检查了这个评估集。U-Net 的结果来自另一种评估分布。",
-    "500 文件評估記錄的相對 L2 誤差為 0.0165；訓練時也檢查了這個評估集。U-Net 的結果來自另一種評估分布。"
+  "My original MeshGraphNet notebook saves this result. I also checked that evaluation set during training. The U-Net number comes from a separate set with different flow conditions.": [
+    "我在原始的 MeshGraphNet Notebook 里保存了这个结果。训练过程中我也检查过这组评估数据。U-Net 的数值来自另一组流动条件不同的数据。",
+    "我在原始的 MeshGraphNet Notebook 裡保存了這個結果。訓練過程中我也檢查過這組評估資料。U-Net 的數值來自另一組流動條件不同的資料。"
   ],
   "Conv2d 3→64, 3×3, stride 1, padding 1 → BatchNorm → LeakyReLU(0.2)": [
     "Conv2d 3→64，3×3，步长 1，填充 1 → BatchNorm → LeakyReLU(0.2)",
@@ -3945,9 +3945,13 @@ export const scientificCopy = {
     "原始网格",
     "原始網格"
   ],
-  "Recorded 500-file evaluation": [
-    "记录的 500 文件评估",
-    "記錄的 500 文件評估"
+  "Saved in my original evaluation notebook": [
+    "保存在我原始的评估 Notebook 中",
+    "保存在我原始的評估 Notebook 中"
+  ],
+  "Ten residual processors exchange information along the original mesh edges. I also checked this evaluation set during training.": [
+    "十个残差模块沿原始网格的边传递信息。训练过程中我也检查过这组评估数据。",
+    "十個殘差模組沿原始網格的邊傳遞資訊。訓練過程中我也檢查過這組評估資料。"
   ],
   "Encoder–decoder": [
     "编码器—解码器",
