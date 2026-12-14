@@ -118,11 +118,15 @@ export default function ProjectDocument({ slug, locale, onOpenApp, onOpenProject
     <ProjectCaseBrief project={project} locale={locale} onExplore={hasDemo ? openDemo : undefined} />
     {(hasReadingLinks || project.tools.length > 0) && <section className={styles.resources}>
       <h2>{t(hasReadingLinks ? "Read more" : "Built with")}</h2>
-      {hasReadingLinks && <nav className={`s7-action-row ${styles.materials}`} aria-label={t("Read more")}>
-        {project.systemApp && !hasLiveApp && !project.websiteUrl && <button className="s7-button" onClick={() => onOpenApp(project.systemApp!)}>{t("Open related application")} ↗</button>}
-        {project.artifacts?.filter(artifact => artifact !== primaryPdf).map((artifact) => artifact.kind === "PDF" ? <button className={`s7-button ${project.demo ? "" : "is-primary"}`} key={artifact.href} onClick={() => openActivity?.({ slug, kind: "pdf", artifactHref: artifact.href })} title={t("Opens in a desktop window")}>{getProjectText(locale, artifact.label)} ↗</button> : <a className="s7-button" key={artifact.href} href={artifact.href} target="_blank" rel="noopener noreferrer">{getProjectText(locale, artifact.label)} ↗</a>)}
-        {project.sourceUrl && project.access !== "proprietary" && <a className="s7-button" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">{t("View repository")} ↗</a>}
-      </nav>}
+      {hasReadingLinks && <ul className={styles.materials}>
+        {project.systemApp && !hasLiveApp && !project.websiteUrl && <li><button type="button" className="s7-link" onClick={() => onOpenApp(project.systemApp!)}>{t("Open related application")} ↗</button></li>}
+        {project.artifacts?.filter(artifact => artifact !== primaryPdf).map(artifact => <li key={artifact.href}>
+          {artifact.kind === "PDF"
+            ? <button type="button" className="s7-link" onClick={() => openActivity?.({ slug, kind: "pdf", artifactHref: artifact.href })} title={t("Opens in a desktop window")}>{getProjectText(locale, artifact.label)} ↗</button>
+            : <a className="s7-link" href={artifact.href} target="_blank" rel="noopener noreferrer">{getProjectText(locale, artifact.label)} ↗</a>}
+        </li>)}
+        {project.sourceUrl && project.access !== "proprietary" && <li><a className="s7-link" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">{t("View repository")} ↗</a></li>}
+      </ul>}
       {project.sourceVisibility === "private" && <p className={styles.tools}>{t("Source code is private.")}</p>}
       {project.sourceLicence === "source-available" && <p className={styles.tools}>{t("Source is available under my non-commercial licence.")}</p>}
       {project.tools.length > 0 && <p className={styles.tools}>{hasReadingLinks && <strong>{t("Built with")}</strong>} {project.tools.map(tool => getProjectText(locale, tool)).join(" · ")}</p>}

@@ -12,6 +12,35 @@
   white-space: normal;
 }
 
+.textActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 16px;
+  margin-block-start: 4px;
+  font: 400 var(--s7-small)/1.5 var(--s7-font-text);
+}
+
+.textActions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  max-width: 100%;
+  text-align: start;
+}
+
+.textActions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .textActions :is(a, button) { min-height: 44px; }
+}
+
 .imageStage {
   --image-fit-height: min(55svh, 520px);
   width: fit-content;
@@ -26,6 +55,8 @@
   width: auto;
   height: auto;
 }
+
+.imageStage[data-document="true"] { margin-inline: 0; }
 
 .imageStage[data-inspect="false"] {
   width: min(100%, 902px, calc(var(--image-width) + 2px), calc(var(--image-fit-height) * var(--image-ratio) + 2px));

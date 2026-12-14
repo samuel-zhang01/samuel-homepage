@@ -109,16 +109,28 @@ let overviewStates = 0;
 for (const project of projects) for (const locale of ["en-GB", "en-US", "zh-CN", "zh-TW"]) {
   const html = renderToStaticMarkup(React.createElement(ProjectVisualShowcase, { project, locale }));
   assert.ok(html.includes(projectText(locale, projectVisualShowcaseCopy, "See the project")), `${project.slug}: named overview region`);
-  assert.ok(!html.includes(projectText(locale, projectVisualShowcaseCopy, "Motion is reduced. Choose a step to explore.")), `${project.slug}: do not infer motion preference before hydration`);
+  assert.ok(!html.includes('role="tablist"'), `${project.slug}: figures and concept belong in the reading flow`);
+  const displayedImages = new Set([
+    ...(project.preview ? [project.preview, ...(project.preview.gallery ?? [])] : []),
+    ...(projectShowcaseImages[project.slug] ?? []),
+  ].map(image => image.src));
+  assert.equal([...html.matchAll(/data-document="true"/g)].length, displayedImages.size, `${project.slug}: every image has its own inline frame`);
   if (project.preview || projectShowcaseImages[project.slug]?.length) {
     assert.ok(html.includes(projectText(locale, projectVisualShowcaseCopy, "Inspect at full size")), `${project.slug}: even smaller pictures need original-pixel inspection on a phone`);
-    if (galleryOnlyIds.includes(project.slug)) {
-      assert.ok(!html.includes('role="tablist"') && !html.includes(projectText(locale, projectVisualShowcaseCopy, "Next step")), `${project.slug}: original screenshots without an interactive concept`);
-    } else {
-      assert.ok(html.includes('role="tablist"') && html.includes('role="tabpanel"'), `${project.slug}: image and concept tab relationships`);
+    const heading = renderToStaticMarkup(React.createElement("h2", { className: "s7-heading" }, projectText(locale, projectVisualShowcaseCopy, "Images & results")));
+    assert.ok(html.includes(heading), `${project.slug}: named figure section`);
+  }
+  const concept = projectConceptScience[project.slug] ?? projectConceptProducts[project.slug];
+  const stepLabel = projectText(locale, projectVisualShowcaseCopy, "Step {step} of {total}", { step: 1, total: 4 });
+  if (galleryOnlyIds.includes(project.slug)) {
+    assert.ok(!html.includes(stepLabel), `${project.slug}: original screenshots without an interactive concept`);
+  } else if (concept) {
+    assert.ok(html.includes(stepLabel), `${project.slug}: inline concept can be explored manually`);
+    const copy = projectConceptScience[project.slug] ? projectConceptScienceCopy : projectConceptProductsCopy;
+    for (const step of concept.steps) {
+      const caption = renderToStaticMarkup(React.createElement("p", null, projectText(locale, copy, step.caption)));
+      assert.ok(html.includes(caption), `${project.slug}: every step is available to read`);
     }
-  } else {
-    assert.ok(html.includes(projectText(locale, projectVisualShowcaseCopy, "Next step")), `${project.slug}: default concept can be explored manually`);
   }
   overviewStates++;
 }

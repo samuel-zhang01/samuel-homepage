@@ -1,5 +1,11 @@
 # Continue here
 
+The project article layout review on `review/portfolio-copy-20261213`
+shows the project story as readable sections. Figures have captions and
+text links, and the concept steps appear alongside their interactive
+diagram. The System 7 toolbar retains the main launch action.
+[Article layout verification](docs/VERIFICATION.md#project-article-and-figure-layout--14-december-2026)
+
 The 14 December project story and questionnaire updates are live on
 `me.samuelzhang.co.uk`, `samuelzhang.dev` and `www.samuelzhang.dev`
 as application revision `9f31c49`. The protected workflow completed

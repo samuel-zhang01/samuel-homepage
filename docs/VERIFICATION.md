@@ -1,5 +1,36 @@
 # Verification and maintenance
 
+## Project article and figure layout — 14 December 2026
+
+Project documents place the motivation, contribution and method directly in
+the reading order. Figures use titles and captions and keep inspection and
+source links below the image. Small comparison figures share a row on wide
+windows and stack on phones. The concept diagram has an article section with
+all four explanations and retains playback and manual step selection.
+The project toolbar retains the System 7 launch controls. The design
+review used [Unslop by Damir Sokolovsky](https://heydamir.design/unslop)
+and Astryx’s documentation layout as references.
+
+The first compiled layout passed 584 Chromium journeys across all four
+locales at 320px and 1440px, covering 328 project documents, 216 demo or
+site journeys and 40 PDF journeys. The focused article suite passed
+56 desktop Chromium and narrow WebKit journeys. These exercised the text
+sections, image sizing and decoding, keyboard inspection, paired microscope
+images and manual diagram steps. The follow-up compiled image-inspection
+pass verified keyboard focus on the native-size frame and repeated all
+328 project document journeys. Keyboard playback, pause, replay and
+reduced-motion checks passed. The review is local to
+`review/portfolio-copy-20261213`.
+
+The final Ultra Convert method rewrite passed the production build and
+eight compiled browser journeys covering all four locale editions.
+The 39-file review archive includes the production before-state captures,
+compiled screenshots and failed browser fixture attempts. Every member
+matched the original and its recorded SHA-256. The archive is
+`~/.local/share/samuel-homepage/review-archive/project-reading-layout-20261214.tar.gz`
+with SHA-256
+`c6af6e1e953d8ec4d758d181bc92cb25f38f2948bddc899ff61307c9a16ad94e`.
+
 ## Project stories production release — 14 December 2026
 
 The protected workflow deployed `9f31c4942e2e06599169029b9d58ae5a958589e8`

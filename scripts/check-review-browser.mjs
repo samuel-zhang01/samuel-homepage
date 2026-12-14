@@ -253,7 +253,7 @@ try {
       await p.close();
     }
   });
-  await check("Project purpose and action are visible before optional method details in all four locales", async () => {
+  await check("Project purpose and method read as visible sections in all four locales", async () => {
     for (const [locale, labels] of [
       ["en-gb", ["What I built", "Why I built it", "Try it", "How it works", "What it can do"]],
       ["en-us", ["What I built", "Why I built it", "Try it", "How it works", "What it can do"]],
@@ -271,13 +271,13 @@ try {
           assert.equal(await opening.evaluate(element => element.tagName), "SECTION");
           assert.equal(await opening.locator("details, summary").count(), 0);
           assert.ok((await opening.locator("p").innerText()).trim().length > 0);
-          for (const label of slug === "growmat" ? [labels[4]] : [labels[1], labels[2], labels[4]]) {
+          const expected = slug === "growmat" ? [labels[4]] : slug === "cv-keyword-automator" ? [labels[1], labels[4]] : [labels[1], labels[2], labels[4]];
+          for (const label of expected) {
             assert.equal(await project.getByRole("heading", { name: label, exact: true }).isVisible(), true);
           }
           if (slug !== "growmat") {
-            const method = project.locator("details").filter({ has: project.getByText(labels[3], { exact: true }) });
-            assert.equal(await method.getAttribute("open"), null, "Methods start optional");
-            await method.locator("summary").click();
+            const method = project.getByRole("region", { name: labels[3], exact: true });
+            assert.equal(await method.isVisible(), true);
             assert.ok((await method.innerText()).trim().length > labels[3].length);
           }
           assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);

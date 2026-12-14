@@ -180,12 +180,14 @@ async function documentChecks(p, job, visit) {
     const features = document.locator('section').filter({ has: p.getByRole("heading", { name: job.option.locale.startsWith("en") ? "Core features" : "核心功能", exact: true }) });
     await features.waitFor();
     for (const highlight of job.project.highlights) assert.equal(await features.getByText(getProjectText(job.option.locale, highlight), { exact: true }).isVisible(), true, "Every declared product feature is visible");
-    const method = document.locator("details").filter({ has: p.getByRole("heading", { name: job.option.locale.startsWith("en") ? "How it works" : job.option.locale === "zh-CN" ? "工作流程" : "運作流程", exact: true }) });
-    await method.locator("summary").focus(); await p.keyboard.press("Enter");
-    assert.equal(await method.getByText(getProjectText(job.option.locale, getProjectStory(job.project).pipeline), { exact: true }).isVisible(), true, "Optional product method opens with the keyboard");
   } else if (getProjectStory(job.project) || job.project.highlights.length) {
     await notes.waitFor(); assert.equal(await notes.locator("details, summary").count(), 0);
     for (const block of await notes.locator("p, dd, ol, ul").all()) assert.equal(await block.isVisible(), true, "Project explanation is visible without disclosure");
+  }
+  const story = getProjectStory(job.project);
+  if (story) {
+    const method = document.getByRole("region", { name: job.option.locale.startsWith("en") ? "How it works" : job.option.locale === "zh-CN" ? "工作流程" : "運作流程", exact: true });
+    assert.equal(await method.getByText(getProjectText(job.option.locale, story.pipeline), { exact: true }).isVisible(), true, "Project method is visible in the article");
   }
   if (job.project.privacyNote && !(job.project.websiteUrl && job.project.demo)) assert.equal(await document.getByText(getProjectText(job.option.locale, job.project.privacyNote), { exact: true }).isVisible(), true);
   visit.links = await inspectLinks(document, job.project);

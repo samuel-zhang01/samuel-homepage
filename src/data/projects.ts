@@ -155,7 +155,7 @@ export const projects: Project[] = [
     featured: true,
     eyebrow: "CONVERT FILES FROM FINDER",
     summary: "I got tired of converting HEIC photos and voice notes one at a time, so I built a Mac app that handles mixed batches straight from Finder.",
-    detail: "I built Ultra Convert to put photos, recordings and documents into one Finder queue. I can also build a rule from blocks, then have it convert and rename new arrivals in a watched folder. The app leaves the originals in place and gives outputs distinct names. I made it open source so other people can use it too.",
+    detail: "For jobs that keep coming back, I save a rule in the folder editor. I join the blocks in order so the app knows which new files to pick up, what to convert them to and how to name the copies. A batch can save the copies beside the originals or to a folder I choose. When a name is already taken, the app adds a number to the new file.",
     tools: ["Swift", "AppKit", "Python", "Finder Quick Actions"],
     concepts: [
       "products",
