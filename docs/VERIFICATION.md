@@ -1,5 +1,34 @@
 # Verification and maintenance
 
+## Project stories production release — 14 December 2026
+
+The protected workflow deployed `9f31c4942e2e06599169029b9d58ae5a958589e8`
+at 17:15 UTC. The VPS activation receipt identifies that revision as healthy,
+with seven passing canary checks and seven passing active-release checks.
+The previous application revision remains recoverable in Git at `ad88523`.
+[Deployment run](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/49342235342)
+
+The release includes 34 main projects, seven linked chapters, two retired
+project redirects, updated stories in all four locales and four refreshed
+CVs. The exact-commit CI run passed 942 Chromium journeys and the recovery,
+resize, phone-space, game and mobile checks. Its HTTP crawl passed 285
+route groups, 300 asset groups and 136 request challenge groups.
+
+The public verification passed 54 HTTP checks and 30 browser journeys
+across `me.samuelzhang.co.uk`, `samuelzhang.dev` and `www.samuelzhang.dev`.
+All three hosts passed TLS, transport and security-header checks. The two
+retired links redirected within the same host in all four locales.
+The four CVs and four new gallery images matched their reviewed bytes on
+every host. Desktop Chromium and 320px Traditional Chinese WebKit
+exercised chapter and parent links, figure sizing, COVERD and GROWMAT
+descriptions, and the MeshGraphNet result. Finance and CFD screenshots
+were captured at phone width.
+
+The 342-file archive was read back and verified against its original
+members and adjacent manifest. It is stored at
+`~/.local/share/samuel-homepage/review-archive/portfolio-production-20261214-9f31c49.tar.gz`.
+Its SHA-256 is `3a9956fd1bd76a83f48b01549e39ff1bdb3ce6ae6faad8d451bbf8425eaea8fd`.
+
 ## Questionnaire cross-check — 14 December 2026
 
 Rechecked the 44 filled entries in the owner’s project-questions CSV against

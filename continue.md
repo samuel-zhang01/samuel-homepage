@@ -1,5 +1,14 @@
 # Continue here
 
+The 14 December project story and questionnaire updates are live on
+`me.samuelzhang.co.uk`, `samuelzhang.dev` and `www.samuelzhang.dev`
+as application revision `9f31c49`. The protected workflow completed
+at 17:15 UTC, and the VPS accepted the same revision. All 54 HTTP checks
+and 30 public browser journeys passed, including the chapter links,
+retired redirects and original-size figures. The four CVs and four new
+gallery images matched their reviewed hashes on all three hostnames.
+[Production verification](docs/VERIFICATION.md#project-stories-production-release--14-december-2026)
+
 The 44-response questionnaire cross-check added a follow-up on
 `review/portfolio-copy-20261213`. Browser View, GROWMAT, Am I Broke? and
 Sequential Decisions have clearer openings. Both CFD views identify the
