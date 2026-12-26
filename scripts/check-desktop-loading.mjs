@@ -86,6 +86,17 @@ check("Direct demo downloads only its foreground content, then reveals both back
   await page.locator(`${archive}.is-active input[type="search"]`).waitFor();
 });
 
+check("A direct scientific demo preserves the experiment controls when styles load in chunks", async page => {
+  await open(page, "project=safety-critical-ai&view=demo");
+  const button = page.locator(activity).getByRole("button", { name: "Watch the population move", exact: true });
+  await button.waitFor();
+  const spacing = await button.evaluate(element => {
+    const { minHeight, padding } = getComputedStyle(element);
+    return { minHeight, padding };
+  });
+  assert.deepEqual(spacing, { minHeight: "38px", padding: "7px 10px" });
+});
+
 check("A slow document library gives the linked record focus when it becomes ready", async page => {
   await open(page, "view=map&node=experience%3Apfizer");
   const link = page.locator(archive).getByRole("link", { name: /GROWMAT external showcase/ });

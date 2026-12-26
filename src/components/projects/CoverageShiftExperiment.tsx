@@ -7,10 +7,10 @@ import { coverageShiftCopy } from "./copy/coverageShiftCopy";
 
 import { useState } from "react";
 import { useScientificExperimentClock } from "./useScientificExperimentClock";
-import motion from "./ScientificExperiments.module.css";
 import { projectText } from "@/lib/projectCopy";
 import { shiftedCoverage } from "@/lib/learningMechanics";
 import styles from "./LlmPostTrainingLab.module.css";
+import motion from "./ScientificExperiments.module.css";
 
 export function CoverageShiftExperiment() {
   const locale = useProjectLocale();
