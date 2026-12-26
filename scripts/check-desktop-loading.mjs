@@ -32,6 +32,29 @@ async function openDetailedFind(page) {
   return finder;
 }
 
+check("The project filter accepts edits only once it can keep them", async page => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => sessionStorage.setItem("samuel-mobile-window-guide", "seen"));
+  let resume;
+  const scriptsReady = new Promise(resolve => { resume = resolve; });
+  await page.route("**/*.js*", async route => {
+    if (route.request().resourceType() === "script") await scriptsReady;
+    await route.continue();
+  });
+  const input = page.locator(`${archive} input[type=search]`);
+  try {
+    await page.goto(`${origin}/en-gb/projects?view=files&q=penny-close`, { waitUntil: "commit" });
+    await input.waitFor();
+    assert.equal(await input.isEditable(), false, "Server HTML must not accept text that hydration would discard");
+  } finally {
+    resume();
+  }
+  await input.fill("confirm example booking");
+  await page.locator(`${archive} [data-project-slug="coverd-yasa"]`).waitFor();
+  assert.equal(await input.inputValue(), "confirm example booking");
+  assert.equal(new URL(page.url()).searchParams.get("q"), "confirm example booking");
+});
+
 check("Maximized Projects defers covered launchers and restores all identities on zoom", async (page, requests) => {
   await open(page, "view=files");
   const window = page.locator(archive);

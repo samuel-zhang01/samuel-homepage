@@ -79,6 +79,7 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
   const [node, setNode] = useState<string | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [searchReady, setSearchReady] = useState(false);
   const [area, setArea] = useState("all");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
   const searching = query.trim().length > 0;
@@ -124,6 +125,8 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
       });
     };
     sync();
+    // Apply the shared URL before accepting edits to the server-rendered field.
+    setSearchReady(true);
     window.addEventListener("popstate", sync);
     window.addEventListener("samuel-project-graph", sync);
     return () => { window.removeEventListener("popstate", sync); window.removeEventListener("samuel-project-graph", sync); };
@@ -248,7 +251,24 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
       <aside className={styles.listPane} aria-label={t("Project list")}>
         <div className={styles.listTitle}><span className={styles.folderIcon} aria-hidden="true"><System7Icon kind="folder" miniature /></span><strong>{t(labels[view])}</strong><span>{filtered.length}</span></div>
         <div className={styles.filters}>
-          <label>{t("Search projects")}<input ref={searchRef} type="search" value={query} onChange={event => changeFilters(event.target.value, area)} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "Enter") { const first = listRef.current?.querySelector<HTMLButtonElement>("details[open] button[data-project-slug], ul[data-featured] button[data-project-slug]"); if (first) { event.preventDefault(); first.focus(); } } }} placeholder={t("Search titles, methods or experience…")} /></label>
+          <label>{t("Search projects")}
+            <input
+              ref={searchRef}
+              type="search"
+              readOnly={!searchReady}
+              aria-busy={!searchReady || undefined}
+              value={query}
+              onChange={event => changeFilters(event.target.value, area)}
+              onKeyDown={event => {
+                if (event.key !== "ArrowDown" && event.key !== "Enter") return;
+                const first = listRef.current?.querySelector<HTMLButtonElement>("details[open] button[data-project-slug], ul[data-featured] button[data-project-slug]");
+                if (!first) return;
+                event.preventDefault();
+                first.focus();
+              }}
+              placeholder={t("Search titles, methods or experience…")}
+            />
+          </label>
           <button type="button" className={`s7-button ${styles.filtersToggle}`} aria-expanded={filtersExpanded} aria-controls={`${id}-filters`} onClick={() => setFiltersExpanded(current => !current)}>{t("Filters")}{area !== "all" && <span className={styles.filterBadge}>1</span>}<span aria-hidden="true">{filtersExpanded ? "▴" : "▾"}</span></button>
           <div className={styles.secondaryFilters} id={`${id}-filters`} data-expanded={filtersExpanded}>
             <label>{t("Discipline")}<ClassicSelect value={area} onChange={event => changeFilters(query, event.target.value)}><option value="all">{t("All disciplines")}</option>{projectAreas.map(value => <option key={value} value={value}>{archiveCopy.areas[value]}</option>)}</ClassicSelect></label>
