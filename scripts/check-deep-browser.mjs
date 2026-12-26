@@ -411,9 +411,10 @@ async function pdfChecks(p, job, visit) {
   await document.locator('[data-embedded="false"]').waitFor();
   const buttons = document.locator("button");
   const label = getProjectText(job.option.locale, job.artifact.label);
-  const index = await buttons.evaluateAll((buttons, label) => buttons.findIndex(button => button.title === label || button.textContent.includes(label)), label);
-  assert.ok(index >= 0, `Declared PDF has an actual document launch control: ${job.artifact.href}`);
-  const launch = buttons.nth(index); await launch.scrollIntoViewIfNeeded(); await launch.focus(); await p.keyboard.press("Enter");
+  // Story controls can mount above the reading list while scrolling. Keep
+  // resolving the named PDF instead of reusing a position in the button list.
+  const launch = buttons.filter({ hasText: label }).or(buttons.and(document.getByTitle(label, { exact: true })));
+  await launch.scrollIntoViewIfNeeded(); await launch.focus(); await p.keyboard.press("Enter");
   const activity = app(p, "projectActivity"); await activity.waitFor();
   const reader = activity.locator(".pdf-reader"); await reader.waitFor();
   await p.waitForFunction(() => [...document.querySelectorAll('[data-app-id="projectActivity"] .pdf-reader canvas')].some(canvas => canvas.width > 1 && canvas.height > 1));
@@ -497,10 +498,19 @@ async function gameChecks(p, job, visit) {
     visit.state = "keyboard card reveal and shuffle reset";
   } else if (job.gameId === "snake" || job.gameId === "brickbreaker") {
     const game = stage.locator(job.gameId === "snake" ? ".snake-game" : ".brick-game"); await game.waitFor();
-    await keyboardActivate(p, game.getByRole("button", { name: t("Play"), exact: true }));
-    await game.getByRole("button", { name: t("Pause"), exact: true }).waitFor();
-    await keyboardActivate(p, game.getByRole("button", { name: t("Pause"), exact: true }));
+    // Give the game one short turn even if the browser worker stalls between
+    // protocol calls. Then resume real time to verify that Pause freezes it.
+    const play = game.getByRole("button", { name: t("Play"), exact: true });
+    await play.scrollIntoViewIfNeeded(); await play.focus();
+    await p.clock.pauseAt(new Date("2026-01-01T01:00:00Z"));
+    await p.keyboard.press("Enter");
+    const pause = game.getByRole("button", { name: t("Pause"), exact: true });
+    await pause.waitFor();
+    await p.clock.runFor(180);
+    assert.ok(await pause.evaluate(button => button === document.activeElement), "Play keeps keyboard focus on Pause");
+    await p.keyboard.press("Enter");
     await game.getByRole("button", { name: t("Resume"), exact: true }).waitFor();
+    await p.clock.resume();
     const board = game.locator('[role="img"]'); const paused = await board.innerHTML();
     await p.waitForTimeout(350); assert.equal(await board.innerHTML(), paused, "Paused board remains unchanged over two Snake ticks / many Brick animation frames");
     visit.stateGeometry = await geometry(p, "games");
@@ -679,6 +689,9 @@ async function worker() {
     const context = await browser.newContext({ viewport: { width: job.width, height: job.width === 320 ? 568 : 1000 }, javaScriptEnabled: visit.javaScriptEnabled });
     if (job.group !== "nojs") await context.addInitScript(() => sessionStorage.setItem("samuel-system7-boot", "seen"));
     const p = await context.newPage(); p.setDefaultTimeout(25000);
+    if (job.gameId === "snake" || job.gameId === "brickbreaker") {
+      await p.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+    }
     p.on("pageerror", error => visit.pageErrors.push(error.message));
     p.on("response", response => { if (response.url().startsWith(origin) && response.status() >= 400 && response.request().resourceType() !== "document") visit.assetFailures.push({ url: response.url(), status: response.status() }); });
     p.on("requestfailed", request => {

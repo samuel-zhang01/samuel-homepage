@@ -63,16 +63,17 @@ try {
     page.setDefaultTimeout(15_000);
     page.on("pageerror", error => profile.pageErrors.push(error.message));
     try {
+      await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
       await page.goto(`${origin}/${locale}/games`);
       await page.waitForFunction(() => document.documentElement.dataset.reduceEffects !== undefined);
-      const guide = page.getByRole("button", { name: /^(Got it|知道了|明白了|了解了)$/ });
-      if (await guide.isVisible()) await guide.click();
+      if (width <= 720) {
+        await page.getByRole("button", { name: /^(Got it|知道了|明白了|了解了)$/ }).click();
+      }
       const stage = page.locator('[data-app-id="games"] .game-stage');
       await stage.locator(".minefield").waitFor();
       const select = async id => {
         await page.locator(`[data-game-id="${id}"]`).click();
-        await page.waitForFunction(id => document.querySelector(".games-app")?.dataset.game === id, id);
-        await frame(page);
+        await page.locator(`.games-app[data-game="${id}"]`).waitFor();
       };
       const mines = stage.locator(".minefield"), mineActions = stage.locator(".mine-toolbar button");
       const cells = mines.locator("button");
@@ -128,29 +129,40 @@ try {
       await select("snake");
       const snake = stage.locator(".snake-game"); await snake.waitFor();
       const snakeToggle = snake.locator(".arcade-game__actions button").first();
+      const moving = snake.locator(".snake-game__playfield.is-running");
+      const playSnake = async () => { await snakeToggle.click(); await moving.waitFor(); };
+      // Four 155 ms ticks reach the first food. Keep browser round trips
+      // out of the remaining four ticks before the snake hits the wall.
+      await page.clock.pauseAt(new Date("2026-01-01T01:00:00Z"));
+      await playSnake();
+      await page.clock.runFor(650);
+      assert.equal(await snake.locator(".arcade-game__scoreboard dd").first().innerText(), "10");
       await snakeToggle.click();
-      await page.waitForFunction(() => document.querySelector(".snake-game .arcade-game__scoreboard dd")?.textContent === "10");
-      await snakeToggle.click(); const resumeLabel = await snakeToggle.innerText();
-      await frame(page); const snakeBoard = await snake.locator('[role="img"]').innerHTML();
-      await select("minefield"); await page.waitForTimeout(400);
+      await moving.waitFor({ state: "detached" });
+      const resumeLabel = await snakeToggle.innerText();
+      const snakeBoard = await snake.locator('[role="img"]').innerHTML();
+      await select("minefield"); await page.clock.runFor(400);
       assert.equal(await snake.locator('[role="img"]').innerHTML(), snakeBoard, "Inactive Snake remains frozen");
       await select("snake"); assert.equal(await snake.locator('[role="img"]').innerHTML(), snakeBoard);
       assert.equal(await snakeToggle.innerText(), resumeLabel); assert.equal(await snake.locator(".arcade-game__scoreboard dd").first().innerText(), "10");
-      await snakeToggle.click(); await select("minefield"); await select("snake");
+      await playSnake(); await select("minefield"); await select("snake");
       assert.equal(await snakeToggle.innerText(), resumeLabel, "Switching away from a running game pauses it");
-      await snakeToggle.click();
+      await playSnake();
       await page.evaluate(() => { Object.defineProperty(document, "hidden", { configurable: true, value: true }); document.dispatchEvent(new Event("visibilitychange")); });
-      await frame(page); assert.equal(await snakeToggle.innerText(), resumeLabel);
-      const hiddenSnakeBoard = await snake.locator('[role="img"]').innerHTML(); await page.waitForTimeout(400);
+      await moving.waitFor({ state: "detached" });
+      assert.equal(await snakeToggle.innerText(), resumeLabel);
+      const hiddenSnakeBoard = await snake.locator('[role="img"]').innerHTML(); await page.clock.runFor(400);
       assert.equal(await snake.locator('[role="img"]').innerHTML(), hiddenSnakeBoard);
       await page.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event("visibilitychange")); });
-      await snakeToggle.click();
+      await playSnake();
       const gameGuide = snake.locator(".arcade-game__guide");
-      await gameGuide.locator("summary").click(); await frame(page);
+      await gameGuide.locator("summary").click();
+      await moving.waitFor({ state: "detached" });
       assert.equal(await snakeToggle.innerText(), resumeLabel, "Opening instructions pauses the game");
       assert.ok(await gameGuide.locator("p").first().isVisible(), "The game description remains available on phones");
       assert.ok(await gameGuide.locator("#snake-game-keys").isVisible());
       await gameGuide.locator("summary").click();
+      await page.clock.resume();
       profile.checks.push("Snake score/session survives game changes, pauses when inactive/hidden and needs resume");
 
       await select("brickbreaker");
