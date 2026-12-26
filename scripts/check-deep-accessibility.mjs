@@ -62,7 +62,11 @@ async function worker() {
       if (job.group === 'demos') {
         const launch = p.locator('[data-app-id="project"]').getByRole('button', { name: job.profile.launch, exact: false }).first();
         await launch.click();
-        await p.locator('[data-app-id="projectActivity"] [data-locale]').getByRole('heading').first().waitFor();
+        // Some demos inherit the activity language without a nested data-locale.
+        // Wait for a heading inside the actual demo, excluding the toolbar.
+        const activity = p.locator('[data-app-id="projectActivity"] [data-kind="demo"]');
+        await activity.locator('[class*="ProjectActivity_demo"]').getByRole('heading').first().waitFor();
+        assert.equal((await activity.getAttribute('lang'))?.toLowerCase(), job.profile.locale);
       }
       await p.evaluate(() => document.fonts.ready);
       await p.addScriptTag({ content: axeSource });

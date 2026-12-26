@@ -24,7 +24,7 @@ export function CfdShowcase() {
     <ProjectCopy copy={scientificCopy}><div className={styles.showcase}>
       <section className={styles.projectPurpose} aria-labelledby="cfd-purpose">
         <span>My fluid-prediction experiments</span>
-        <h3 id="cfd-purpose">Can a neural network predict the next flow field?</h3>
+        <h2 id="cfd-purpose">Can a neural network predict the next flow field?</h2>
         <p>I trained three neural networks to predict flow around a cylinder, exploring alternatives to an expensive simulation.</p>
 
       </section>

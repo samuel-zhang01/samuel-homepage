@@ -27,7 +27,7 @@ export function MicrorobotShowcase({ locale = "en-GB" }: { locale?: Locale }) {
       <div className={styles.showcase} lang={locale}>
         <section className={styles.projectPurpose} aria-labelledby="microrobot-purpose">
           <span>My microscope-image study</span>
-          <h3 id="microrobot-purpose">Which way is a microrobot pointing, and how deep is it?</h3>
+          <h2 id="microrobot-purpose">Which way is a microrobot pointing, and how deep is it?</h2>
           <p>I trained five image models to estimate a tiny robot’s tilt and depth from microscope images, towards tracking it during an experiment.</p>
 
         </section>

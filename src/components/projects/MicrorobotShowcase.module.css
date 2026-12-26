@@ -15,7 +15,7 @@
   color: var(--s7-muted);
 }
 
-.projectPurpose h3 {
+.projectPurpose h2 {
   margin: 5px 0 9px;
   font-family: var(--s7-font-ui);
   font-size: var(--s7-heading);

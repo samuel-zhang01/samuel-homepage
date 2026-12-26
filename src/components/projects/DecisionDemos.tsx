@@ -1151,7 +1151,7 @@ export function CausalOpeDemo() {
         <section className={styles.dagPanel} aria-labelledby="dag-title">
           <div className={styles.chartHeading}>
             <div>
-              <span>Clickable graph</span>
+              <span id="dag-kind">Clickable graph</span>
               <h3 id="dag-title">Backdoors & colliders</h3>
             </div>
             <MacButton
@@ -1164,7 +1164,7 @@ export function CausalOpeDemo() {
               Clear set
             </MacButton>
           </div>
-          <PlotPanHint /><div className={styles.dagViewport} role="region" aria-labelledby="dag-title" tabIndex={0}><div className={styles.dagCanvas}>
+          <PlotPanHint /><div className={styles.dagViewport} role="region" aria-labelledby="dag-title dag-kind" tabIndex={0}><div className={styles.dagCanvas}>
             <svg viewBox="0 0 480 240" aria-hidden="true" focusable="false">
               <defs>
                 <marker id={arrowId} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">

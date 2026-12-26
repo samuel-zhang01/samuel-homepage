@@ -463,7 +463,7 @@ function MetropolisLab() {
           </div>
           <div className={styles.historyCard}>
             <div><span>Accepted-state energy</span><strong>last {history.length}</strong></div>
-            <PlotPanHint /><div className={styles.plotScroll} role="region" aria-label="Scrollable plot" tabIndex={0}><svg viewBox="0 0 460 130" role="img" aria-label="Accepted configuration energy history">
+            <PlotPanHint /><div className={styles.plotScroll} role="region" aria-label="Accepted-state energy" tabIndex={0}><svg viewBox="0 0 460 130" role="img" aria-label="Accepted configuration energy history">
               <line x1="14" x2="446" y1="116" y2="116" />
               <path d={chartPath} />
             </svg></div>
@@ -670,7 +670,7 @@ function PolymerLab() {
             <strong>{modeDescription}</strong>
           </div>
           <PlotPanHint />
-          <div className={styles.plotScroll} role="region" aria-label="Scrollable plot" tabIndex={0}>
+          <div className={styles.plotScroll} role="region" aria-label="Conformation · orthographic projection" tabIndex={0}>
           <svg className={styles.polymerCanvas} viewBox="0 0 520 440" role="img" aria-label={`${length}-monomer ${modeDescription} projected in three dimensions`}>
             <defs>
               <linearGradient id="chem-polymer-gradient" x1="0" y1="0" x2="1" y2="1">
@@ -923,7 +923,7 @@ function DynamicsLab() {
             <span>Pair potential · reduced coordinates</span>
             <strong>r<sub>min</sub> = {equilibrium.toFixed(3)}</strong>
           </div>
-          <PlotPanHint /><div className={styles.plotScroll} role="region" aria-label="Scrollable plot" tabIndex={0}><svg viewBox="0 0 600 270" role="img" aria-label="Lennard-Jones potential and cutoff-shifted potential as a function of separation">
+          <PlotPanHint /><div className={styles.plotScroll} role="region" aria-label="Pair potential · reduced coordinates" tabIndex={0}><svg viewBox="0 0 600 270" role="img" aria-label="Lennard-Jones potential and cutoff-shifted potential as a function of separation">
             <g className={styles.chartGrid} aria-hidden="true">
               <line x1="42" x2="582" y1={chart.zeroY} y2={chart.zeroY} />
               <line x1="42" x2="42" y1="18" y2="232" />
@@ -980,7 +980,7 @@ function DynamicsLab() {
           </svg>
           <div className={styles.energyTrace}>
             <div><span>Total energy change</span><strong>E₀ {miniMd.initialEnergy.toFixed(6)} → Eₜ {miniMd.finalEnergy.toFixed(6)}</strong></div>
-            <PlotPanHint /><div className={styles.plotScroll} role="region" aria-label="Scrollable plot" tabIndex={0}><svg viewBox="0 0 600 180" role="img" aria-label={`Total energy trace over ${trajectorySteps} velocity-Verlet steps`}>
+            <PlotPanHint /><div className={styles.plotScroll} role="region" aria-label="Total energy change" tabIndex={0}><svg viewBox="0 0 600 180" role="img" aria-label={`Total energy trace over ${trajectorySteps} velocity-Verlet steps`}>
               <line x1="30" x2="580" y1="152" y2="152" />
               <path d={linePath(miniMd.energies, 600, 180, 30)} />
             </svg></div>
@@ -1106,7 +1106,7 @@ function QuantumLab() {
             <span>Normalised 1D 1s cross-section</span>
             <strong>φ(r)</strong>
           </div>
-          <PlotPanHint /><div className={styles.plotScroll} role="region" aria-label="Scrollable plot" tabIndex={0}><svg viewBox="0 0 600 270" role="img" aria-label="Slater-type and Gaussian-type 1s orbital functions">
+          <PlotPanHint /><div className={styles.plotScroll} role="region" aria-label="Normalised 1D 1s cross-section" tabIndex={0}><svg viewBox="0 0 600 270" role="img" aria-label="Slater-type and Gaussian-type 1s orbital functions">
             <g className={styles.chartGrid} aria-hidden="true">
               <line x1="38" x2="582" y1={orbitalChart.baselineY} y2={orbitalChart.baselineY} />
               <line x1={orbitalChart.zeroX} x2={orbitalChart.zeroX} y1="18" y2="238" />

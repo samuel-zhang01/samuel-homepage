@@ -41,7 +41,7 @@ export function CoverageShiftExperiment() {
       {saved && <p className={motion.checkpoint}>{projectText(locale,coverageShiftCopy,"Saved comparison: {0} / {1} covered at shift +{2}. Current batch: {3} / {1}.",{0:saved.covered,1:saved.total,2:baseline!.shift.toFixed(2),3:result.covered})} {baseline!.target === target ? "The calibrated interval is unchanged." : "The requested coverage changed, so the calibrated radius also changed."}</p>}
       <div className={styles.chartLegend}><span><MathEquation display={false} tex={String.raw`r=y-\widehat{y}`} label="Residual equals observed minus predicted" /></span><span>Circles: covered. Crosses: outside the interval.</span></div>
       <PlotPanHint />
-      <div className={styles.coveragePlot} role="region" tabIndex={0} aria-label="Coverage under distribution shift">
+      <div className={styles.coveragePlot} role="region" tabIndex={0} aria-label="Covered outcomes">
       <svg viewBox="0 0 620 160" role="img" aria-label={`${result.covered} of 40 synthetic residuals are within the fixed interval. Circles are covered; crosses fall outside.`}>
         <rect x={80 + (1 - result.radius) * 125} y="26" width={result.radius * 250} height="94" fill="#dbe4f7" />
         <line x1="80" x2="580" y1="120" y2="120" stroke="#555" />
