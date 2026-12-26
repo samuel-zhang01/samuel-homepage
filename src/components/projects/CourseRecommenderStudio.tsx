@@ -759,7 +759,7 @@ export function CourseRecommenderStudio() {
       </div>
 
 
-      <div className={styles.canvas} ref={canvasRef} tabIndex={-1} aria-label="Course recommender workspace">
+      <div className={styles.canvas} ref={canvasRef} tabIndex={-1} role="group" aria-label="Course recommender workspace">
         {view === "recommend" && <RecommendView preferences={preferences} setPreferences={setPreferences} mode={mode} seed={seed} setSeed={setSeed} weights={weights} setWeights={setWeights} ranking={ranking} selectedId={effectiveSelected} setSelectedId={inspectCourse} openExplain={() => inspectCourse()} comparison={comparison} />}
         {view === "explain" && <ExplainView preferences={preferences} weights={weights} mode={mode} seed={seed} selectedId={selectedId} setSelectedId={setSelectedId} />}
         {view === "counterfactual" && <CounterfactualView preferences={preferences} weights={weights} selectedId={selectedId} setSelectedId={setSelectedId} />}

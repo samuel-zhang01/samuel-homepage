@@ -286,7 +286,7 @@ export function AirQualityBudgetDemo() {
             </label>)}
           </fieldset>
           <div className={styles.actionStrip}><MacButton onClick={() => { setBudget(3500); setInterpretability(60); setOutage("none"); }}>Reset monitor</MacButton></div>
-          <div className={styles.availabilityMap} aria-label="Reported designs available under this outage">
+          <div className={styles.availabilityMap} role="group" aria-label="Reported designs available under this outage">
             {AIR_CONFIGURATIONS.map(configuration => <span key={configuration.id} data-available={!unavailable.includes(configuration)}>{!unavailable.includes(configuration) ? "✓" : "×"} {configuration.name}</span>)}
           </div>
           {selected ? <div className={styles.selectionCard} aria-live="polite">
