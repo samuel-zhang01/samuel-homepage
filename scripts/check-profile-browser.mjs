@@ -28,7 +28,16 @@ async function open(c, route, viewport = { width: 1440, height: 1000 }) {
     await p.goto(origin + route, { timeout: 60000 });
     await p.waitForFunction(() => document.documentElement.dataset.reduceEffects !== undefined);
     await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    if (route.startsWith('/en-gb/documents#')) {
+        await waitForDocument(p, decodeURIComponent(route.split('#')[1]));
+    }
     return p;
+}
+async function waitForDocument(p, id) {
+    // Switching an unfinished preview cancels its PDF and worker. Test the
+    // rendered selection here. The PDF suite separately covers cancellation.
+    await app(p, 'documents').locator(`button#${id}.is-active`).waitFor();
+    await app(p, 'documents').locator('[data-pdf-page="1"][aria-busy="false"] canvas').waitFor();
 }
 async function menuApp(p, label) {
     await p.locator('.apple-menu').click();
@@ -100,6 +109,7 @@ try {
     await challenge('View CV returns to the CV after a different document was selected', async (c, r) => {
         const p = await open(c, '/en-gb/documents#growmat-showcase');
         await p.locator('#italian-reading').click();
+        await waitForDocument(p, 'italian-reading');
         await menuApp(p, 'Career');
         await app(p, 'experience').getByRole('link', { name: 'View CV', exact: true }).click();
         // This window was already mounted behind Career. Its old library is
@@ -112,6 +122,7 @@ try {
     await challenge('Document-to-project link, browser back and forward preserve selected document', async (c, r) => {
         const p = await open(c, '/en-gb/documents#growmat-showcase');
         await p.locator('#italian-reading').click();
+        await waitForDocument(p, 'italian-reading');
         r.document = await state(p);
         await app(p, 'documents').getByRole('link', { name: /Open related project/ }).click();
         await app(p, 'project').waitFor();
