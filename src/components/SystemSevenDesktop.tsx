@@ -5,9 +5,8 @@ import { useDesktopPreferences } from "@/hooks/useDesktopPreferences";
 import { readDesktopPreferences, type DesktopPattern } from "@/lib/desktopPreferences";
 import { WindowErrorBoundary } from "./WindowErrorBoundary";
 import { System7Icon, type System7IconKind } from "./System7Icon";
-import { ScheduleCallLink } from "./ScheduleCallLink";
 import { arcadeIconKinds, contactIconKinds, getApplicationIcon, getProjectIcon, serviceIconKinds } from "@/lib/iconIdentity";
-import { projects } from "@/data/projects";
+import { projects, scheduleCallUrl } from "@/data/projects";
 import { focusDesktopFragment } from "@/lib/desktopNavigation";
 import { ProjectOpenContext, ProjectWindowContext } from "./projects/ProjectWindowContext";
 import { projectActivitySearch, resolveProjectActivity, type ProjectActivityRequest } from "@/lib/projectActivity";
@@ -820,7 +819,12 @@ function ContactApp({ openApp, locale }: { openApp: (id: AppId) => void; locale:
         <div className="contact-destination">
           <PixelIcon kind={contactIconKinds.call} />
           <div className="contact-destination-copy"><h4>30-minute call</h4><p>Book time with Samuel</p><p>Opens the booking page in a new tab.</p></div>
-          <div className="contact-actions s7-action-row"><ScheduleCallLink locale={locale} className="is-primary" compact /></div>
+          <div className="contact-actions s7-action-row">
+            <a className="s7-button is-primary" href={scheduleCallUrl} target="_blank" rel="noopener noreferrer"
+              title={translateText(locale, "Book a 30-minute call (opens in a new tab)")}>
+              {translateText(locale, "Schedule a call")}
+            </a>
+          </div>
         </div>
         <div className="contact-destination">
           <PixelIcon kind={contactIconKinds.email} />

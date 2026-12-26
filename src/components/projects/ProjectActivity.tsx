@@ -9,7 +9,6 @@ import { projectText, type ProjectCopyTable } from "@/lib/projectCopy";
 import { projectMenuCopy } from "../projectMenuCopy";
 import { ProjectDemoRouter } from "./ProjectDemoRouter";
 import { ProjectLocaleProvider, useProjectLocale } from "./ProjectTranslationBoundary";
-import { ScheduleCallLink } from "../ScheduleCallLink";
 import styles from "./ProjectActivity.module.css";
 
 const copy = {
@@ -57,7 +56,8 @@ export default function ProjectActivity({ slug, locale, kind, artifactHref, acti
   const project = projects.find((item) => item.slug === slug);
   // A shared URL may only select a PDF authored in this project's catalogue.
   const artifact = kind === "pdf" ? project?.artifacts?.find((item) => item.kind === "PDF" && (!artifactHref || item.href === artifactHref)) : undefined;
-  const valid = Boolean(project && (kind === "demo" ? hasEmbeddedProjectDemo(project) : artifact));
+  const demoId = kind === "demo" && project && hasEmbeddedProjectDemo(project) ? project.demo : undefined;
+  const valid = project && Boolean(demoId || artifact);
   const [copied, setCopied] = useState(false);
   const [fallbackUrl, setFallbackUrl] = useState("");
   const fallbackRef = useRef<HTMLInputElement>(null);
@@ -94,12 +94,11 @@ export default function ProjectActivity({ slug, locale, kind, artifactHref, acti
         <span className={styles.shortBackLabel}>{t("Project")}</span>
       </button>
       {valid && <>
-        <h1 className={styles.title}>{artifact ? documentTitle : `${projectText(locale, projectMenuCopy, project!.title)} · ${t("Interactive demo")}`}</h1>
+        <h1 className={styles.title}>{artifact ? documentTitle : `${projectText(locale, projectMenuCopy, project.title)} · ${t("Interactive demo")}`}</h1>
         <button type="button" className={`s7-button is-share ${styles.shareButton}`} onClick={share}>
           {t(kind === "demo" ? "Share demo" : "Share PDF")}
           <svg className={styles.shareIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1" /><path d="M15 8V4H4v11h4" /></svg>
         </button>
-        {project!.slug === "coverd-yasa" && kind === "demo" && <ScheduleCallLink locale={locale} className={styles.scheduleButton} />}
         {artifact && <a className={`s7-button ${styles.downloadButton}`} href={artifact.href} download aria-label={t("Save PDF")} title={t("Save PDF")}>
           <span className={styles.downloadLabel}>{t("Save PDF")}</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>
@@ -112,7 +111,7 @@ export default function ProjectActivity({ slug, locale, kind, artifactHref, acti
       </div>}
     </nav>
     {!valid ? <p className={styles.loading} role="status">{t("This project activity is unavailable.")}</p>
-      : kind === "demo" && project && hasEmbeddedProjectDemo(project) ? <div className={styles.demo}><ProjectDemoRouter key={project.slug} demoId={project.demo} locale={locale} active={active} /></div>
+      : demoId ? <div className={styles.demo}><ProjectDemoRouter key={slug} demoId={demoId} locale={locale} active={active} /></div>
         : artifact && <div className={styles.reader}><PdfPreview key={artifact.href} src={artifact.href} title={documentTitle} locale={locale} /></div>}
   </article></ProjectLocaleProvider>;
 }

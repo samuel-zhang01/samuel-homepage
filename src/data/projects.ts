@@ -97,6 +97,8 @@ export const retiredProjectSlugs: Readonly<Partial<Record<string, string | null>
   "deep-learning-environment-resolver": null,
 };
 
+export const scheduleCallUrl = "https://schedule.coverd.ai/book/samuel/30mins-chat";
+
 export const projects: Project[] = [
 {
   "slug": "browser-view",
@@ -393,7 +395,7 @@ export const projects: Project[] = [
     area: "Systems",
     access: "proprietary",
     sourceVisibility: "private",
-    websiteUrl: "https://schedule.coverd.ai/book/samuel/30mins-chat",
+    websiteUrl: scheduleCallUrl,
     status: "Shipped",
     featured: true,
     eyebrow: "TEAM SCHEDULING AND BOOKING",
