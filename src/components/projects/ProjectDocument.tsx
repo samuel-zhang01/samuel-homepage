@@ -2,7 +2,6 @@
 
 import { getProjectText } from "@/lib/projectNarrative";
 
-import dynamic from "next/dynamic";
 import { useContext, useState, type MouseEvent } from "react";
 import { projects, hasEmbeddedProjectDemo, type Project } from "@/data/projects";
 import { localeSlug, type Locale } from "@/lib/i18n";
@@ -11,10 +10,9 @@ import { ProjectLocaleProvider } from "./ProjectTranslationBoundary";
 import { ProjectCaseBrief, ProjectStoryIntro } from "./ProjectCaseBrief";
 import { ProjectWindowContext } from "./ProjectWindowContext";
 import { ProjectArtwork } from "./ProjectArtwork";
+import ProjectVisualShowcase from "./ProjectVisualShowcase";
 
 import styles from "./ProjectDocument.module.css";
-
-const ProjectVisualShowcase = dynamic(() => import("./ProjectVisualShowcase"));
 
 const copy = {
   "Ongoing": ["持续进行", "持續進行"],

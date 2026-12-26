@@ -67,8 +67,20 @@ check("Direct demo downloads only its foreground content, then reveals both back
       .filter(entry => entry.name.endsWith(".js")).reduce((sum, entry) => sum + entry.encodedBodySize, 0));
     assert.ok(scripts > 0 && scripts < 440 * 1024, `Direct demo scripts: ${scripts} bytes`);
   }
+  await page.evaluate(() => performance.clearResourceTimings());
   await page.locator(`${activity} .window-close`).click();
   await page.locator(`${project}.is-active article h1`).waitFor();
+  if (engine === "chromium") {
+    // A second wave of article scripts would queue behind several MiB of
+    // desktop artwork on a limited connection. Compare request order so the
+    // check does not depend on the speed of the machine running the test.
+    const lateScripts = await page.evaluate(() => {
+      const resources = performance.getEntriesByType("resource");
+      const firstIcon = Math.min(...resources.filter(r => r.name.includes("/system7-icons/")).map(r => r.startTime));
+      return resources.filter(r => r.name.endsWith(".js") && r.startTime > firstIcon).map(r => r.name);
+    });
+    assert.deepEqual(lateScripts, [], "Article scripts start before newly exposed desktop artwork");
+  }
   await page.locator(`${archive} [data-project-slug]`).first().waitFor();
   await page.locator(`${project} .window-close`).click();
   await page.locator(`${archive}.is-active input[type="search"]`).waitFor();
