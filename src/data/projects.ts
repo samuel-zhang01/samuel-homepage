@@ -12,14 +12,11 @@ export type ProjectArea =
   | "Systems"
   | "Education";
 
-export type ProjectDemoId =
+export type EmbeddedProjectDemoId =
   | "videomate"
   | "ultra-convert"
-  | "cv-keywords"
   | "finance"
   | "bandits"
-  | "scheduling"
-  | "rl-atlas"
   | "microrobot-vision"
   | "mri-trust"
   | "cfd-surrogates"
@@ -30,7 +27,6 @@ export type ProjectDemoId =
   | "causal-ope"
   | "deferral-risk"
   | "insurance-matching"
-  | "italian-learning"
   | "course-recommender"
   | "spectroscopy"
   | "thermodynamics"
@@ -47,7 +43,14 @@ export type ProjectArtifact = {
   kind: "PDF" | "NOTEBOOK" | "CASE STUDY" | "SOURCE";
 };
 
-export type Project = {
+// Published websites still have project stories and searchable examples.
+export type ProjectDemoId = EmbeddedProjectDemoId | "cv-keywords" | "scheduling" | "rl-atlas" | "italian-learning";
+
+type ProjectDestination =
+  | { websiteUrl: string; demo?: ProjectDemoId }
+  | { websiteUrl?: never; demo?: EmbeddedProjectDemoId };
+
+export type Project = ProjectDestination & {
   slug: string;
   title: string;
   shortTitle?: string;
@@ -67,10 +70,8 @@ export type Project = {
   /** Stable concept IDs from the knowledge graph; first ID determines its home cluster. */
   concepts?: string[];
   highlights: string[];
-  demo?: ProjectDemoId;
   sourceUrl?: string;
   sourceLicence?: "explicit-open-source" | "source-available" | "none-declared";
-  websiteUrl?: string;
   downloadUrl?: string;
   downloadLabel?: string;
   artifacts?: ProjectArtifact[];
@@ -86,7 +87,7 @@ export function isInteractiveProject(project: Pick<Project, "demo" | "systemApp"
 }
 
 /** A published website is the visitor destination; do not offer a reduced copy. */
-export function hasEmbeddedProjectDemo(project: Pick<Project, "demo" | "websiteUrl">) {
+export function hasEmbeddedProjectDemo(project: ProjectDestination): project is { demo: EmbeddedProjectDemoId; websiteUrl?: never } {
   return Boolean(project.demo && !project.websiteUrl);
 }
 

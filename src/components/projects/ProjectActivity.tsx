@@ -112,7 +112,7 @@ export default function ProjectActivity({ slug, locale, kind, artifactHref, acti
       </div>}
     </nav>
     {!valid ? <p className={styles.loading} role="status">{t("This project activity is unavailable.")}</p>
-      : kind === "demo" && project?.demo && hasEmbeddedProjectDemo(project) ? <div className={styles.demo}><ProjectDemoRouter key={project.slug} demoId={project.demo} locale={locale} active={active} /></div>
+      : kind === "demo" && project && hasEmbeddedProjectDemo(project) ? <div className={styles.demo}><ProjectDemoRouter key={project.slug} demoId={project.demo} locale={locale} active={active} /></div>
         : artifact && <div className={styles.reader}><PdfPreview key={artifact.href} src={artifact.href} title={documentTitle} locale={locale} /></div>}
   </article></ProjectLocaleProvider>;
 }

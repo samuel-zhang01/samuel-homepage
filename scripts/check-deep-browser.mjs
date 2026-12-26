@@ -46,7 +46,7 @@ function arrayIdsFromSource(file, name) {
   assert.ok(ts.isArrayLiteralExpression(array), `${file}:${name} is an inspectable array inventory`);
   return array.elements.map(element => { const property = element.properties.find(property => property.name.getText(source) === "id"); assert.ok(ts.isStringLiteral(property.initializer)); return property.initializer.text; });
 }
-const { projects } = load("src/data/projects.ts");
+const { projects, hasEmbeddedProjectDemo } = load("src/data/projects.ts");
 const { localeOptions, localeCvAssets, translateText } = load("src/lib/i18n.ts");
 const { getProjectText } = load("src/lib/projectNarrative.ts");
 const { getProjectStory } = load("src/components/projects/projectStories.ts");
@@ -57,7 +57,7 @@ const sections = { "": "about", projects: "projects", ...objectFromSource("src/a
 const demoRegistry = objectFromSource("src/components/projects/ProjectDemoRouter.tsx", "demoComponents");
 const gameIds = arrayIdsFromSource("src/components/SystemSevenDesktop.tsx", "ARCADE_GAMES");
 const systemProjects = [...new Map(projects.filter(project => project.systemApp).map(project => [project.systemApp, project])).values()];
-assert.deepEqual([...new Set(projects.filter(p => p.demo).map(p => p.demo))].sort(), Object.keys(demoRegistry).sort(), "Catalogue and lazy demo registry agree");
+assert.deepEqual([...new Set(projects.filter(hasEmbeddedProjectDemo).map(p => p.demo))].sort(), Object.keys(demoRegistry).sort(), "Only embedded projects register browser components");
 const localeFilter = process.env.DEEP_LOCALES?.split(",");
 const selectedLocales = localeOptions.filter(item => !localeFilter || localeFilter.includes(item.slug));
 assert.ok(selectedLocales.length > 0);

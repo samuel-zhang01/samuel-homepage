@@ -222,7 +222,15 @@ async function componentText(path, name, output, visited, provenance) {
   }
 }
 
-async function demoRoots() {
+// These examples supply search text, but visitors open the published sites.
+const websiteSearchSources = {
+  "cv-keywords": ["src/components/projects/CvKeywordStudio.tsx", "CvKeywordStudio"],
+  "scheduling": ["src/components/projects/SchedulingStudio.tsx", "SchedulingStudio"],
+  "rl-atlas": ["src/components/projects/RlAtlasDemo.tsx", "RlAtlasDemo"],
+  "italian-learning": ["src/components/projects/ItalianLearningStudio.tsx", "ItalianLearningStudio"],
+};
+
+async function demoRoots(projects) {
   const path = "src/components/projects/ProjectDemoRouter.tsx";
   const { declarations } = await sourceModule(path);
   const dynamic = new Map();
@@ -248,6 +256,12 @@ async function demoRoots() {
     if (result.has(entry.name.text)) throw new Error(`Duplicate demo search mapping: ${entry.name.text}`);
     result.set(entry.name.text, dynamic.get(component));
   }
+  for (const [id, source] of Object.entries(websiteSearchSources)) {
+    if (result.has(id) || !projects.some(project => project.websiteUrl && project.demo === id)) {
+      throw new Error(`Expected a website-only search source: ${id}`);
+    }
+    result.set(id, source);
+  }
   return result;
 }
 
@@ -261,7 +275,7 @@ export async function buildProjectSearch() {
   const projectCopy = Object.assign({}, ...tables.flatMap(module => Object.values(module).filter(value => value && typeof value === "object")));
   const localise = (locale, value) => projectCopy[value]?.[locale === "zh-CN" ? 0 : 1] && locale.startsWith("zh-")
     ? projectCopy[value][locale === "zh-CN" ? 0 : 1] : translateText(locale, value);
-  const demos = await demoRoots();
+  const demos = await demoRoots(projects);
   const records = [];
   for (const project of projects) {
     const text = new Set(values(project).map(normalise));

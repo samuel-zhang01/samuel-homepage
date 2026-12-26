@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { Component, type ComponentType, type ReactNode } from "react";
 
-import type { ProjectDemoId } from "@/data/projects";
+import type { EmbeddedProjectDemoId } from "@/data/projects";
 import { translateText, type Locale } from "@/lib/i18n";
 import styles from "./ProjectDemoRouter.module.css";
 import { ProjectTranslationBoundary, useProjectLocale } from "./ProjectTranslationBoundary";
@@ -63,10 +63,6 @@ const FinanceStudio = dynamic(
   () => import("./FinanceStudio").then((module) => module.FinanceStudio),
   { loading: DemoLoading },
 );
-const RlAtlasDemo = dynamic(
-  () => import("./RlAtlasDemo").then((module) => module.RlAtlasDemo),
-  { loading: DemoLoading },
-);
 const CfdShowcase = dynamic(
   () => import("./CfdShowcase").then((module) => module.CfdShowcase),
   { loading: DemoLoading },
@@ -103,20 +99,8 @@ const CausalOpeDemo = dynamic(
   () => import("./DecisionDemos").then((module) => module.CausalOpeDemo),
   { loading: DemoLoading },
 );
-const SchedulingStudio = dynamic(
-  () => import("./SchedulingStudio").then((module) => module.SchedulingStudio),
-  { loading: DemoLoading },
-);
-const CvKeywordStudio = dynamic(
-  () => import("./CvKeywordStudio").then((module) => module.CvKeywordStudio),
-  { loading: DemoLoading },
-);
 const InsuranceMatchingDemo = dynamic(
   () => import("./InsuranceMatchingDemo").then((module) => module.InsuranceMatchingDemo),
-  { loading: DemoLoading },
-);
-const ItalianLearningStudio = dynamic(
-  () => import("./ItalianLearningStudio").then((module) => module.ItalianLearningStudio),
   { loading: DemoLoading },
 );
 const CourseRecommenderStudio = dynamic(
@@ -164,18 +148,13 @@ const UltraConvertStudio = dynamic(
   { loading: DemoLoading },
 );
 
-// Keep selection declarative and exhaustive while preserving each lazy import.
-// Search indexing reads this same registry, so routing and search cannot drift.
-
-const demoComponents: Record<ProjectDemoId, ComponentType<{ locale?: Locale }>> = {
+// Search reads this registry for embedded demos. Website examples stay build-only.
+const demoComponents: Record<EmbeddedProjectDemoId, ComponentType<{ locale?: Locale }>> = {
   "videomate": VideoMateStudio,
   "ultra-convert": UltraConvertStudio,
   "bandits": BanditStudio,
   "finance": FinanceStudio,
-  "cv-keywords": CvKeywordStudio,
-  "scheduling": SchedulingStudio,
   "insurance-matching": InsuranceMatchingDemo,
-  "italian-learning": ItalianLearningStudio,
   "course-recommender": CourseRecommenderStudio,
   "spectroscopy": SpectroscopyStudio,
   "thermodynamics": ThermodynamicsStudio,
@@ -185,7 +164,6 @@ const demoComponents: Record<ProjectDemoId, ComponentType<{ locale?: Locale }>> 
   "innovation-models": InnovationModelsStudio,
   "molecular-recognition": MolecularRecognitionStudio,
   "solubility-workflow": DrugSolubilityStudio,
-  "rl-atlas": RlAtlasDemo,
   "microrobot-vision": MicrorobotShowcase,
   "mri-trust": MriTrustStudio,
   "cfd-surrogates": CfdShowcase,
@@ -197,7 +175,7 @@ const demoComponents: Record<ProjectDemoId, ComponentType<{ locale?: Locale }>> 
   "causal-ope": CausalOpeDemo,
 };
 
-export function ProjectDemoRouter({ demoId, locale = "en-GB", active = true }: { demoId: ProjectDemoId; locale?: Locale; active?: boolean }) {
+export function ProjectDemoRouter({ demoId, locale = "en-GB", active = true }: { demoId: EmbeddedProjectDemoId; locale?: Locale; active?: boolean }) {
   const Demo = demoComponents[demoId];
   return <ProjectTranslationBoundary locale={locale}><DemoErrorBoundary key={demoId} locale={locale}><ProjectDemoActivityProvider active={active}><Demo locale={locale} /></ProjectDemoActivityProvider></DemoErrorBoundary></ProjectTranslationBoundary>;
 }

@@ -63,6 +63,17 @@ check("Deep demo copy covers inactive views and alternative control states", () 
   for (const phrase of ["Import row decisions", "No pairs pass this configuration.", "PENNY-CLOSE CONTROL"]) assert.ok(finance.includes(phrase), phrase);
   assert.ok(document("en-GB", "desk-colour-studio").includes("Colour Studio holds 12 swatches. Remove one before saving another."));
 });
+check("Website destinations retain searchable examples from their original project sources", () => {
+  for (const [slug, phrase] of [
+    ["cv-keyword-automator", "Lead with engineering ownership"],
+    ["coverd-yasa", "Confirm example booking"],
+    ["parliamo-italian-learning", "Correct. Your first attempt is kept."],
+    ["study-rl", "Loss after each learning step"],
+  ]) {
+    assert.ok(records.find(({ project }) => project.slug === slug)?.project.websiteUrl, slug);
+    for (const locale of searchLocales) assert.ok(document(locale, slug).includes(phrase), `${locale} ${slug}`);
+  }
+});
 check("Editorial case briefs are searchable", () => {
   assert.ok(records.find(({ project }) => project.slug === "ocean-depths-finance").provenance.some((path) => path.endsWith("/FinanceImportExperiment.tsx")));
   assert.ok(document("en-GB", "growmat").includes("Pfizer"));
