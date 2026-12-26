@@ -42,9 +42,11 @@ try {
       const profile = { locale,width,height,checks:[],games:[],errors }; report.profiles.push(profile);
       await page.goto(`${origin}/${locale}/projects`, {waitUntil:'networkidle'});
       await page.waitForFunction(() => document.documentElement.dataset.reduceEffects !== undefined);
-      await page.locator('.classic-module-loading').waitFor({state:'hidden'});
       const app = page.locator('[data-app-id="projects"]');
-      const search = app.locator('input[type="search"]').first();
+      // WebKit can replace the server field with a loading state after network idle.
+      // Wait for the editable control that receives the keyboard events below.
+      const search = app.locator('input[type="search"]:enabled:not([readonly])').first();
+      await search.waitFor({state:'visible'});
       const filters = app.locator('[class*="ProjectLibrary_filtersToggle"]');
       const discipline = app.locator('[class*="ProjectLibrary_secondaryFilters"] [data-classic-select]');
       assert.ok(await search.isVisible(), 'Search remains visible while secondary filters are collapsed.');
@@ -76,7 +78,7 @@ try {
       assert.ok(await app.locator('[class*="ProjectLibrary_detailPane"]').isVisible(), 'Keyboard search result opens its document.');
       profile.checks.push('visible16pxsearch','twoinitialrowswhereportrait','keyboardfilterdisclosure','filterURLandactivebadge','clearrestoresunfilteredURL','keyboardsearchopensproject');
       await page.goto(`${origin}/${locale}/projects`, {waitUntil:'networkidle'});
-      await page.locator('.classic-module-loading').waitFor({state:'hidden'});
+      await search.waitFor({state:'visible'});
       await page.screenshot({path:resolve(output,`${engine}-${locale}-${width}x${height}-projects.png`)});
       const graphTab = app.locator('[class*="ProjectLibrary_tabs"] [role="tab"]').last();
       await graphTab.focus(); await page.keyboard.press('Enter');
