@@ -1,5 +1,252 @@
 # Verification and maintenance
 
+## Desktop performance and project delivery — 26 December 2026
+
+| Deployment | Verified UTC | Running revision | Rollback image |
+| --- | --- | --- | --- |
+| [Desktop, graph and search](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/51888994398) | 03:30 | `0836f15742cb365fae89bdec5de42a0f4618e0ca` | `2fbee7b` |
+| [Project packaging and search readiness](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/51900583459) | 05:24 | `fa86fcd01ecf7725a9a10ec91676a9288c381ea0` | `0836f15` |
+
+Both protected workflows passed. The release record and running image agreed
+on each revision. Each deployment passed seven canary and seven active
+checks. The previous image was present after each switch.
+
+### Downloads and responsiveness
+
+Chromium 156 alternated between production builds of `4eeddac` and `fa86fcd`
+in fresh browser contexts. The table shows UK English at 1440 × 1000. Sizes
+are medians of five cold visits per build and count encoded response bodies
+for the page and its same-origin resources. Times mark the last resource
+download, which can finish after a page becomes usable. Each time is the
+median of three visits per build at 10 Mbps, 35 ms latency and 3× CPU
+slowdown.
+
+| Direct view | Original KiB | Release KiB | Original time | Release time |
+| --- | ---: | ---: | ---: | ---: |
+| About | 4,418 | 4,404 | 4.18 s | 4.15 s |
+| Project list | 6,221 | 2,926 | 5.57 s | 2.89 s |
+| Am I Broke? article | 5,891 | 997 | 5.24 s | 1.25 s |
+| Am I Broke? demo | 6,281 | 1,018 | 5.57 s | 1.39 s |
+| Knowledge graph | 4,358 | 1,064 | 4.05 s | 1.38 s |
+
+A second sweep covered all 41 articles and 23 embedded demos with one cold
+visit per build at 1440 and 320 px. All 256 visits succeeded. The release
+transferred fewer bytes in every one of the 128 comparisons. The median
+reductions across routes were 85.2% for articles and 86.5% for demos on
+desktop, and 2.8% and 16.3% at 320 px. The four external destinations were
+tested as links.
+
+The demo mounted in 744 ms under throttling, down from 961 ms. Without
+throttling, it mounted in 169 ms, down from 218 ms, while the last response
+took 500 ms, up from 458 ms. The unthrottled largest contentful paint for
+About rose from 96 to 132 ms.
+
+Closing a directly opened demo now loads the article on demand. On the
+throttled connection, the median time from close to the first frame showing
+the article changed from 56 to 689 ms. The next transition to the project
+list changed from 56 to 60 ms. The release keeps figures in the article
+bundle. In an intermediate build, the figures queued behind the desktop icons
+and the article took 3,295 ms to appear. A browser check guards request
+order.
+
+Warm project search used 144 matched inputs per build per language. Median
+time from input through layout fell by 58–62% across the four locales.
+
+| Locale | Original | Release |
+| --- | ---: | ---: |
+| UK English | 27.0 ms | 11.3 ms |
+| US English | 34.3 ms | 13.1 ms |
+| Simplified Chinese | 34.2 ms | 13.1 ms |
+| Traditional Chinese | 34.6 ms | 13.1 ms |
+
+The queries and result counts matched. A seeded comparison of 300 frames with
+80 graph markers returned identical caption positions. The placement routine
+took 128 ms in place of 1,000 ms. These synthetic measurements use a shared
+host. Timings vary with CPU and network contention.
+
+### Changes and limits
+
+A maximised window defers covered artwork and the contents of unseen windows.
+Windows retain state after their first appearance. About keeps the visible
+desktop artwork. Games and profiles load on demand. The initial JavaScript
+budget fell from 270 to 260 KiB gzip. Measured startup JavaScript went from
+267.9 to 253.8 KiB on `0836f15` and 253.5 KiB on the final release.
+
+The first release increased the browser file count from 125 to 130. The
+second removed four unreachable demo imports. The remaining 23 embedded demos
+have a typed registry. The four website examples still supply search text at
+build time. Browser output fell by 431,585 bytes to 123 files (5.15 MiB).
+Traced application output fell by 315,950 bytes. A cold visit already skipped
+those four demos. The second release alone saved 650 bytes on the sample
+article and 6,316 bytes on its demo at both widths. Request counts stayed the
+same. In this separate three-run comparison the desktop demo mounted in 788
+ms, up from 753 ms. The article appeared after closing it in 720 ms, up from
+719 ms. The application still enforces the 130-file limit.
+
+The repository inventory found 240 application sources and 28 further sources
+used by indexing or checks. The audit identified a consumer for every managed
+source, public asset and script within its scope. Retired demo sources still
+support localisation checks. The three pairs of matching microrobot images
+keep their distinct public addresses.
+
+Projects and Find share a validated index per language. The four search files
+matched the original build byte for byte. Each window keeps its own query.
+Project filters remain shareable. With scripts held back, all three browsers
+let visitors type into the original server-rendered field, then discarded the
+edit when the app took over. The field now stays read-only until the shared
+URL is applied. The first accepted edit updates results and the URL.
+
+### Verification
+
+Both releases passed the profile, graph, locale, catalogue, icon, search,
+security and production build gates. Upgrading three transitive `semver`
+entries cleared the one moderate audit finding. The final dependency check
+verified 306 signatures and 60 attestations. Each local HTTP sweep passed 285
+route groups, 300 asset groups and 136 challenge groups.
+
+Chromium, Firefox and WebKit each passed 942 journeys per release. Per engine
+these covered 328 articles, 136 sections, 216 demos or website destinations,
+40 PDFs, 56 games, 96 system apps, eight no-JavaScript pages, 56 missing
+routes and six themes. The release passed ten loading checks per engine plus
+the recovery, resize, phone layout, arcade, mobile navigation, profile,
+history, Finder and locale suites. Some supplemental checks used the same
+application source before the last two test edits. The PDF and maths checks
+passed 24 reader cases and 27 equation and CV cases. Four PDF fault-injection
+cases recorded expected worker errors. Retry restored the real worker without
+additional page errors.
+
+After fixes to headings and landmark names, axe 4.14.1 reported no violations
+or incomplete results in 162 Chromium audits. These cover the automated rules
+and tested states. The compiled icon check passed 720 checks across eight
+profiles, with 7,786 image observations, 7,046 visible decodes, no failed
+images and no page errors.
+
+#### Visual comparisons
+
+Of 62 fixed-time screenshots at 320–1440 px, 61 matched the first release
+pixel for pixel. One pixel in the 1440 px Traditional Chinese Experience view
+differed by one level per colour channel. Against the original build, all 62
+matched active window, text and geometry, and 57 matched every pixel. Two
+About views had six different button-edge pixels each. Two views at 1024 px
+differed by one or two colour levels in their outer shadows. The review
+included real narrow-screen captures in UK English and both Chinese editions.
+All 46 full demo comparisons at 320 and 1440 px matched on text, styles and
+geometry across 13,917 rendered elements. An intermediate stylesheet order
+changed the coverage experiment's height by 4.75 px on desktop and 23.75 px
+on phones. Restoring the base styles before shared controls corrected the
+change. The loading suite now checks control spacing. Ten additional demo
+pairs matched text, font and geometry. The desktop CFD view differed at one
+edge pixel.
+
+Contact and YASA share a booking URL. The unused YASA toolbar action was
+removed because YASA opens its own website. All 24 Contact screenshot pairs
+matched the first release exactly. Keyboard checks used a local response at
+the published address and confirmed a separate tab with no access to the
+opener. No bookings were made.
+
+#### Council review and failure recovery
+
+Two three-stage councils each used three independent OpenAI reviewers from
+one model family, anonymous rankings and a chair's synthesis. Their reviews
+guided the loading, focus, retry and packaging checks. In an early build,
+retrying from Find left Projects showing an error. Another test found
+keyboard focus on a launcher behind a maximised window. Shared search state
+and inert hidden launchers fixed both. Synthetic tests covered delayed and
+missing scripts, locale switches, last-reader cancellation, timeouts and
+shared recovery. A tab left open across releases may request an obsolete
+script. In a simulated switch from the original build, Chromium and Firefox
+recorded two browser error events each and WebKit recorded one when that
+script returned 404. Other windows remained usable. Reloading restored the
+affected view in all three browsers.
+
+#### Test stability and repeatability
+
+The two commits after `a438a35` changed tests only. When a profile test
+selected a new document before the first page had rendered, WebKit cancelled
+the previous PDF and its worker. The test now waits for the selected page.
+Five consecutive runs passed 55 interactions with no failed requests. In
+three of 20 starts on a 390 px WebKit screen, the initial filter check ran
+while Projects still displayed its loading state. All 20 visits accepted a
+search once the field appeared. The same race appeared in an intermediate US
+English landscape run. The final mobile test waits for the editable field and
+checks the same keyboard and size requirements. The full 12-case set passed
+twice in WebKit and Firefox.
+
+One intermediate WebKit run failed to detect the close button outline after
+programmatic focus at 320 px. Keyboard navigation away from the button and
+back showed the 2 px outline on all 32 repeats, including 20 in WebKit, with
+and without the phone guide. A Firefox run timed out opening Quick List after
+the guide. The same 320 px keyboard journey passed 24 repeats in Firefox and
+six each in the other browsers. Event traces showed that Enter activated the
+correct button in every repeat. The cause of the timeout remains unconfirmed.
+The superseded Firefox run was stopped after that failure and recorded two
+additional page closures during shutdown. A fresh full crawl on `fa86fcd`
+passed in all three engines.
+
+Two builds from different directories shared all 300 public files. A strict
+filename comparison failed on 25 generated JavaScript chunks. The only
+differences were four generated entry IDs, factory order and four local
+variable names. Static scope checks confirmed that references still resolved
+to the same declarations. Rebuilding the final revision in the same directory
+reproduced all 123 browser files and all 300 public files after accounting
+for the build ID in the manifest paths.
+
+The archive retains failed and interrupted attempts. Some preview processes
+stopped after termination signals. This interrupted recovery, CI, visual and
+browser runs. One intermediate CI process finished the checks but stopped
+while archiving its results. The final CI archive passed a full readback.
+Browser reruns used isolated loopback previews. The test fixes cover PDF
+selection by name, visible equations, CV destinations, the phone guide and
+timed game controls. A search probe initially required a unique result for
+terms that occur in five projects. Adding “SARSA” isolated the Study RL
+example.
+
+#### Public checks
+
+After the second release the public checks passed on `me.samuelzhang.co.uk`,
+`samuelzhang.dev` and `www.samuelzhang.dev`. The 75 HTTP checks covered
+language and security headers, regional CVs, search indexes and static
+assets. Desktop Chromium and 320 px WebKit passed 45 browser assertions and
+72 destination and search checks. All ten sampled production visits
+transferred less data than before the first release. On desktop the sample
+article went from 5,891 to 996 KiB and its demo from 6,280 to 1,017 KiB.
+These were single visits per URL and width.
+
+The first public probe navigated away as soon as a PDF button received focus.
+Two of the three WebKit profiles reported a cancelled worker and PDF fetch.
+The final run required a rendered first page on each host and recorded no
+page errors. In 12 separate 320 px WebKit visits to the public sites, one of
+six immediate departures reported these errors during navigation. All six
+that waited for the first page were clean. All 12 reached Skills without an
+HTTP error. On loopback, 20 visits per build covered both ordinary and
+deliberately delayed downloads. Each visit reached Skills and reopened the
+PDF successfully. The intermittent public cancellation remains a limitation
+of rapid navigation.
+
+### Recovery and evidence
+
+The application container had no mounted data volumes. No live rollback was
+performed. Simulated rollback checks passed. The source archive for `2fbee7b`
+matched all 714 Git blobs. A second export of `0836f15` matched its source
+archive byte for byte. Both runtime archives matched their stream digests.
+Desk data stays in each browser. Each engine exported a synthetic bilingual
+note, imported it in a fresh profile on the release build, reloaded and
+reopened it. No visitor data was copied.
+
+| Private recovery file | SHA-256 |
+| --- | --- |
+| `2fbee7b` source | `40bc4b86044e7dc630601d73d032f627e03d5e32e4e71a9a3063459e441fd159` |
+| `2fbee7b` runtime | `e9547bcc0fb67f1963ea298f8224003b1448e008b0582927e4c68c74bd3e3fe8` |
+| `0836f15` source | `b4bb0d03492f7a8a9b8a66f143720554e44078f111e03159a9de434ff2cb6cf2` |
+| `0836f15` runtime | `25cc80024ff8a7adceb2e2f6cb6c30e643364ae11a7c0d0751f16b91161fdc1b` |
+| `0836f15` local CI, 435 files | `693ea59f2bcec0132b75a0aa1e7974d065411e90f28e018ebc40834d9ea4a42e` |
+| `fa86fcd` local CI, 435 files | `9df5b6390f8e5daa7a1be3ebb948d73146952123ab7d0d6dfb99f3c8237809f7` |
+
+The private QA archive is
+`~/.local/share/samuel-homepage/review-archive/desktop-performance-20261226-fa86fcd.tar.gz`.
+All 7,240 files matched their manifest on readback. Its SHA-256 is
+`7f5af9e89ad18df8ba8fdae3f3a6cdfce34c82126c7679b2193ba3bce5ca78e8`.
+
 ## Project article layout production release — 14 December 2026
 
 The protected workflow deployed `2fbee7b5a3449bc7a1d5284eb2ee6b72ea8136a5`

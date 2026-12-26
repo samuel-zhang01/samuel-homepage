@@ -1,6 +1,36 @@
 # Continue here
 
-The project article layout is live on `me.samuelzhang.co.uk`,
+The protected release of `fa86fcd` is live on
+[me.samuelzhang.co.uk](https://me.samuelzhang.co.uk), `samuelzhang.dev`
+and `www.samuelzhang.dev`. The production check at 05:24 UTC on
+26 December 2026 matched the running image to the release. The rollback
+image is `0836f15`. The application has no mounted data volumes.
+Desk saves its data in the visitor’s browser.
+
+On desktop, the median download reduction across 41 project articles
+was 85.2%. Across 23 embedded demos it was 86.5%.
+The corresponding phone figures were 2.8% and 16.3%.
+When someone opens a demo directly and closes it, the article now loads
+on first use. At 10 Mbps it took 689 ms to appear, up from 56 ms.
+Keep the figure code with the article so desktop icons do not delay it.
+Preserve the original System 7 window chrome.
+
+The typed demo registry contains the 23 embedded views. Four websites
+still contribute text to the search indexes through
+`scripts/prepare-project-search.mjs`. Their former browser entries and
+an unreachable booking control are gone. The final build uses 123 of
+130 permitted files and 253.5 of 260 KiB of initial compressed JavaScript.
+The inventory distinguishes application imports from checks and indexing.
+Run `npm run audit:repository` before removing a source that appears unused.
+
+Chromium, Firefox and WebKit passed 942 journeys each. The public sweep
+passed 75 HTTP checks, 45 browser assertions and 72 destination and search
+checks. A tab kept open through an update can need a reload for a
+script from the old release. In WebKit, leaving while a PDF is loading
+can report a cancelled download. The next page opened in all 12 checks.
+[Measurements, visual comparisons and recovery records](docs/VERIFICATION.md#desktop-performance-and-project-delivery--26-december-2026)
+
+The 14 December project article layout was deployed on `me.samuelzhang.co.uk`,
 `samuelzhang.dev` and `www.samuelzhang.dev` as application revision
 `2fbee7b`. The protected workflow and VPS checks passed at 19:22 UTC
 on 14 December. The public sweep passed 36 HTTP checks and 42 browser
@@ -14,7 +44,7 @@ text links, and the concept steps appear alongside their interactive
 diagram. The System 7 toolbar retains the main launch action.
 [Article layout verification](docs/VERIFICATION.md#project-article-and-figure-layout--14-december-2026)
 
-The 14 December project story and questionnaire updates are live on
+The 14 December project story and questionnaire updates were deployed on
 `me.samuelzhang.co.uk`, `samuelzhang.dev` and `www.samuelzhang.dev`
 as application revision `9f31c49`. The protected workflow completed
 at 17:15 UTC, and the VPS accepted the same revision. All 54 HTTP checks
