@@ -65,20 +65,39 @@ for (const filename of sources) {
 const entries = sources.filter((filename) =>
   (filename.startsWith("src/app/") && /(?:^|\/)(?:page|layout|template|loading|error|global-error|not-found|route|manifest|robots|sitemap)\.[jt]sx?$/.test(filename)) ||
   filename === "src/middleware.ts" || filename.endsWith(".d.ts"));
-const reached = new Set();
-function walk(filename) {
-  if (reached.has(filename)) return;
-  reached.add(filename);
-  for (const target of edges.get(filename) ?? []) walk(target);
+function reachableFrom(roots) {
+  const reached = new Set();
+  function walk(filename) {
+    if (reached.has(filename)) return;
+    reached.add(filename);
+    for (const target of edges.get(filename) ?? []) walk(target);
+  }
+  roots.forEach(walk);
+  return reached;
 }
-entries.forEach(walk);
+const reached = reachableFrom(entries);
 const nonRuntime = sources.filter((filename) => !reached.has(filename));
 const checkOnlyTranslationReceipts = managed.filter((filename) => filename.startsWith("scripts/fixtures/project-copy-audits/") && filename.endsWith(".audit.json"));
 const reviewedSourceFixtures = nonRuntime.filter((filename) => filename.startsWith("src/data/project-fixtures/"));
-const unresolvedOwnership = nonRuntime.filter((filename) => !reviewedSourceFixtures.includes(filename));
+const texts = new Map(managed.filter((filename) => /\.(?:tsx?|mjs|py|css|json|md)$/.test(filename)).map((filename) => [filename, readFileSync(filename, "utf8")]));
+
+// Search indexing and localisation checks also load source files directly.
+// Keep this evidence separate from the application's import graph.
+const scriptEntries = [];
+for (const [script, text] of texts) {
+  if (!/^scripts\/.*\.(?:mjs|py)$/.test(script)) continue;
+  const loadsByName = text.includes('load(`src/components/projects/${name}.tsx`)');
+  for (const filename of nonRuntime) {
+    const component = filename.match(/^src\/components\/projects\/(\w+)\.tsx$/);
+    const namedLoad = loadsByName && component && text.includes(`"${component[1]}"`);
+    if (text.includes(`"${filename}"`) || namedLoad) scriptEntries.push({ script, filename });
+  }
+}
+const scriptReached = reachableFrom(scriptEntries.map(entry => entry.filename));
+const scriptOnlySources = nonRuntime.filter(filename => scriptReached.has(filename));
+const unresolvedOwnership = nonRuntime.filter(filename => !reviewedSourceFixtures.includes(filename) && !scriptReached.has(filename));
 
 const publicFiles = managed.filter((filename) => filename.startsWith("public/"));
-const texts = new Map(managed.filter((filename) => /\.(?:tsx?|mjs|css|json|md)$/.test(filename)).map((filename) => [filename, readFileSync(filename, "utf8")]));
 const iconSource = ts.createSourceFile("system7Icons.ts", readFileSync("src/lib/system7Icons.ts", "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 const iconKinds = new Set();
 function findIconPaths(node) {
@@ -117,11 +136,21 @@ const scriptCandidates = scriptFiles.filter((filename) => {
   return ![...texts].some(([owner, text]) => owner !== filename && (text.includes(filename) || text.includes(basename)));
 });
 const report = {
-  method: "Git-managed inventory; TypeScript module resolution plus static/dynamic imports, worker URLs and CSS imports; Next convention entries; computed icon and translation-fixture consumers; literal asset/script owner candidates need human review.",
+  method: "Git-managed inventory; TypeScript module resolution plus static/dynamic imports, worker URLs and CSS imports; Next convention entries; script source references and dependencies; computed icon and translation-fixture consumers; literal asset/script owner candidates need human review.",
   tracked: { files: tracked.length, groups: totals(tracked) },
   untracked: { files: untracked.length, groups: totals(untracked) },
   ignored: { files: ignored.length, groups: totals(ignored) },
-  reachability: { entries: entries.length, managedSources: sources.length, reachableManagedSources: sources.filter((filename) => reached.has(filename)).length, unresolvedImports: unresolved, checkOnlyTranslationReceipts, reviewedSourceFixtures, unresolvedOwnership },
+  reachability: {
+    entries: entries.length,
+    managedSources: sources.length,
+    reachableManagedSources: sources.filter((filename) => reached.has(filename)).length,
+    unresolvedImports: unresolved,
+    checkOnlyTranslationReceipts,
+    reviewedSourceFixtures,
+    scriptEntries,
+    scriptOnlySources,
+    unresolvedOwnership,
+  },
   assets: { managedPublicFiles: publicFiles.length, computedIconFiles: computedIcons.length, withoutLiteralOrComputedOwner: assetCandidates },
   scripts: { files: scriptFiles.length, directoryFixtureConsumer: { file: copyFixtureConsumer, fixtures: [...computedCopyFixtures] }, withoutLiteralOwner: scriptCandidates },
   byteIdenticalGroups: [...digests.values()].filter((group) => group.length > 1),
