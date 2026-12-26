@@ -1,6 +1,6 @@
 "use client";
 
-import { parseProjectSearchIndex } from "@/lib/projectSearch";
+import { useProjectSearchIndex } from "@/hooks/useProjectSearchIndex";
 import { getProjectText } from "@/lib/projectNarrative";
 import { getProfileText } from "@/lib/profileCopy";
 import dynamic from "next/dynamic";
@@ -11,6 +11,7 @@ import { projectAreas, projects, type Project } from "@/data/projects";
 import { getProfileProjectOrigins as getProjectOrigins } from "@/data/profileProjectOrigins";
 import type { Locale } from "@/lib/i18n";
 import { projectText, type ProjectCopyTable } from "@/lib/projectCopy";
+import { foldSearch } from "@/lib/projectSearch";
 import { ProjectLocaleProvider, useProjectLocale } from "./ProjectTranslationBoundary";
 import { getProjectArchiveCopy } from "./projectArchiveI18n";
 import { ProjectArtwork } from "./ProjectArtwork";
@@ -50,7 +51,18 @@ function GraphLoading() {
   return <div className="classic-module-loading" role="status"><strong>{projectText(locale, copy, "Opening knowledge graph…")}</strong></div>;
 }
 
-const fold = (text: string) => text.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase();
+function searchableDescription(project: Project, locale: Locale): string {
+  const origins = getProjectOrigins(project.slug).flatMap(({ label, context }) => [
+    label, context, getProjectText(locale, label), getProjectText(locale, context),
+    getProfileText(locale, label), getProfileText(locale, context),
+  ]);
+  return foldSearch([
+    project.title, project.shortTitle, project.summary, getProjectText(locale, project.title),
+    getProjectText(locale, project.summary), project.detail, getProjectText(locale, project.detail),
+    project.year, ...project.tools, ...project.tools.map(tool => getProjectText(locale, tool)), ...origins,
+  ].join(" "));
+}
+
 function viewFromAddress(): View {
   const params = new URL(window.location.href).searchParams;
   const view = params.get("view");
@@ -69,25 +81,8 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("all");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
-  const [searchIndexes, setSearchIndexes] = useState<Partial<Record<Locale, Record<string, string>>>>({});
-  const [indexLoading, setIndexLoading] = useState(false);
-  const [indexError, setIndexError] = useState(false);
-  const needIndex = query.trim().length > 0 && !searchIndexes[locale];
-  useEffect(() => {
-    if (!needIndex) { setIndexLoading(false); return; }
-    const controller = new AbortController();
-    setIndexLoading(true); setIndexError(false);
-    fetch(`/search/project-text-${locale.toLowerCase()}.json`, { signal: controller.signal })
-      .then(response => { if (!response.ok) throw new Error("Search unavailable"); return response.json(); })
-      .then((index: unknown) => {
-        const parsed = parseProjectSearchIndex(index, projects.map(project => project.slug));
-        const documents = Object.fromEntries([...parsed].map(([slug, document]) => [slug, document.search]));
-        setSearchIndexes(current => ({ ...current, [locale]: documents }));
-      })
-      .catch(() => { if (!controller.signal.aborted) setIndexError(true); })
-      .finally(() => { if (!controller.signal.aborted) setIndexLoading(false); });
-    return () => controller.abort();
-  }, [locale, needIndex]);
+  const searching = query.trim().length > 0;
+  const { index, loading: indexLoading, error: indexError } = useProjectSearchIndex(locale, searching);
   const [mapVisited, setMapVisited] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -159,13 +154,22 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
     return () => window.removeEventListener("keydown", shortcut);
   }, []);
 
+  const descriptions = useMemo(() => {
+    if (!searching) return null;
+    return new Map(projects.map(project => [project.slug, searchableDescription(project, locale)]));
+  }, [locale, searching]);
+
   const filtered = useMemo(() => {
-    const words = fold(query).split(/\s+/).filter(Boolean);
-    return projects.filter(project => (!project.parentSlug || words.length > 0) && (view !== "guided" || project.featured) && (area === "all" || project.area === area) && words.every(word => fold([
-      project.title, project.shortTitle, project.summary, getProjectText(locale, project.title), getProjectText(locale, project.summary),
-      searchIndexes[locale]?.[project.slug] ?? "", project.detail, getProjectText(locale, project.detail), project.year, ...project.tools, ...project.tools.map(tool => getProjectText(locale, tool)), ...getProjectOrigins(project.slug).flatMap(origin => [origin.label, origin.context, getProjectText(locale, origin.label), getProjectText(locale, origin.context), getProfileText(locale, origin.label), getProfileText(locale, origin.context)]),
-    ].join(" ")).includes(word)));
-  }, [query, area, locale, searchIndexes, view]);
+    const words = foldSearch(query).split(/\s+/).filter(Boolean);
+    return projects.filter(project => {
+      if (project.parentSlug && !words.length) return false;
+      if (view === "guided" && !project.featured) return false;
+      if (area !== "all" && project.area !== area) return false;
+      const description = descriptions?.get(project.slug) ?? "";
+      const detail = index?.get(project.slug)?.search ?? "";
+      return words.every(word => description.includes(word) || detail.includes(word));
+    });
+  }, [query, area, descriptions, index, view]);
   const orderedProjects = view === "guided" ? filtered : projectAreas.flatMap(value => filtered.filter(project => project.area === value));
   const selectedChapter = !query.trim() && area === "all" && view === "files"
     ? projects.find(project => project.slug === selectedSlug && project.parentSlug)

@@ -11,7 +11,6 @@ import { ProjectLocaleProvider } from "./ProjectTranslationBoundary";
 import { ProjectCaseBrief, ProjectStoryIntro } from "./ProjectCaseBrief";
 import { ProjectWindowContext } from "./ProjectWindowContext";
 import { ProjectArtwork } from "./ProjectArtwork";
-export { default as ProjectActivity } from "./ProjectActivity";
 
 import styles from "./ProjectDocument.module.css";
 

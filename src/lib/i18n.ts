@@ -2261,20 +2261,36 @@ function preserveWhitespace(source: string, translated: string): string {
   return `${leading}${translated}${trailing}`;
 }
 
+// The catalogue bounds both caches. Never retain arbitrary user-entered text,
+// dynamically composed labels or whitespace variants across renders.
+const americanCatalogue = new Map<string, string>();
+const traditionalCatalogue = new Map<string, string>();
+
 export function translateText(locale: Locale, source: string): string {
+  if (locale === "en-GB") return source;
   const compact = source.replace(/\s+/g, " ").trim();
-  if (!compact || locale === "en-GB") return source;
+  if (!compact) return source;
+  const known = Object.hasOwn(zhCN, compact);
   if (locale === "en-US") {
-    return preserveWhitespace(source, Object.hasOwn(usOverrides, compact) ? usOverrides[compact] : toAmericanEnglish(compact));
+    if (Object.hasOwn(usOverrides, compact)) return preserveWhitespace(source, usOverrides[compact]);
+    let translated = americanCatalogue.get(compact);
+    if (translated === undefined) {
+      translated = toAmericanEnglish(compact);
+      if (known) americanCatalogue.set(compact, translated);
+    }
+    return preserveWhitespace(source, translated);
   }
-  const simplified = Object.hasOwn(zhCN, compact) ? zhCN[compact] : undefined;
-  // Translation boundaries can nest, and several accessibility labels are
-  // assembled from already-localised pieces. Treat non-source strings as final
-  // copy so a second pass cannot reinterpret valid Taiwan terminology.
-  if (simplified === undefined) return source;
-  const translated = locale === "zh-TW"
-    ? Object.hasOwn(zhTWOverrides, compact) ? zhTWOverrides[compact] : toTraditionalMandarin(simplified)
-    : simplified;
+
+  // Nested boundaries can receive already-localised text. Only translate
+  // known source strings so Taiwan terminology survives a second pass.
+  if (!known) return source;
+  if (locale === "zh-CN") return preserveWhitespace(source, zhCN[compact]);
+  if (Object.hasOwn(zhTWOverrides, compact)) return preserveWhitespace(source, zhTWOverrides[compact]);
+  let translated = traditionalCatalogue.get(compact);
+  if (translated === undefined) {
+    translated = toTraditionalMandarin(zhCN[compact]);
+    traditionalCatalogue.set(compact, translated);
+  }
   return preserveWhitespace(source, translated);
 }
 

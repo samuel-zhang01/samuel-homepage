@@ -132,6 +132,10 @@ try {
         await source.waitFor();
         await source.click();
         await p.waitForFunction(() => document.querySelector('.mac-window.is-active')?.dataset.appId === 'documents');
+        // The window chrome can arrive before the document library. Verify the
+        // selected record and keyboard destination once its controls mount.
+        await p.waitForFunction(() => document.activeElement?.id === 'growmat-showcase'
+            && document.activeElement.classList.contains('is-active'));
         r.document = await state(p);
         assert.equal(r.document.document, 'growmat-showcase');
         assert.equal(r.document.url, '/en-gb/documents#growmat-showcase');

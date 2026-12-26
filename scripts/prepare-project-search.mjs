@@ -35,9 +35,9 @@ const appRoots = {
   converter: ["src/components/ProductivityExtras.tsx", "UnitConverter"],
   palette: ["src/components/ProductivityExtras.tsx", "ColourStudio"],
   coverd: ["src/components/SystemSevenDesktop.tsx", "CoverdApp"],
-  documents: ["src/components/SystemSevenDesktop.tsx", "DocumentsApp"],
+  documents: ["src/components/ProfileWindow.tsx", "DocumentsApp"],
   lab: ["src/components/SystemSevenDesktop.tsx", "LabApp"],
-  experience: ["src/components/SystemSevenDesktop.tsx", "ExperienceApp"],
+  experience: ["src/components/ProfileWindow.tsx", "ExperienceApp"],
 };
 
 async function dataModule(path) {

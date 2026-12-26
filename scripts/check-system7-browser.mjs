@@ -210,8 +210,16 @@ try {
       if (width === 320) await page.getByRole("button", { name: /^(Got it|知道了|明白了|了解了)$/ }).click();
       await page.locator('[data-app-id="projects"] [data-project-slug]').first().waitFor();
       assert.equal(await page.locator("html").getAttribute("lang"), option.locale);
-      const desktop = await page.locator(".desktop-icon__graphic [data-system7-frame]").evaluateAll(nodes => nodes.map(frame => frame.dataset.system7Frame));
-      assert.deepEqual(desktop, width === 320 ? [] : desktopIds.map(id => applicationIconKinds[id]), "Desktop identities mount when the desktop is exposed");
+      const frames = page.locator(".desktop-icon__graphic [data-system7-frame]");
+      assert.equal(await frames.count(), 0, "Covered launchers defer artwork on phones and maximized desktops");
+      if (width === 1440) {
+        const zoom = page.locator('[data-app-id="projects"] .window-zoom');
+        await zoom.click();
+        assert.deepEqual(await frames.evaluateAll(nodes => nodes.map(frame => frame.dataset.system7Frame)), desktopIds.map(id => applicationIconKinds[id]), "Restore reveals every desktop identity");
+        await inspectIcons(page, profile);
+        await zoom.click();
+        assert.equal(await frames.count(), 0, "Maximizing covers the launchers again");
+      }
       await page.locator(".apple-menu").click();
       const menu = await page.locator(".apple-dropdown [data-system7-frame]").evaluateAll(nodes => nodes.map(frame => frame.dataset.system7Frame));
       assert.ok(menu.includes("orbital") && menu.includes("finder") && menu.includes("coverd"), "Menu includes canonical Orbital, Find and COVERD identities");
@@ -221,7 +229,7 @@ try {
       await inspectIcons(page, profile); await geometry(page, "projects");
       profile.checks.push({ group: "desktop-menu-archive" });
       await closeWindow(page, "projects");
-      assert.deepEqual(await page.locator(".desktop-icon__graphic [data-system7-frame]").evaluateAll(nodes => nodes.map(frame => frame.dataset.system7Frame)), desktopIds.map(id => applicationIconKinds[id]), "Closing the phone window reveals the complete canonical desktop");
+      assert.deepEqual(await page.locator(".desktop-icon__graphic [data-system7-frame]").evaluateAll(nodes => nodes.map(frame => frame.dataset.system7Frame)), desktopIds.map(id => applicationIconKinds[id]), "Closing the window reveals the complete canonical desktop");
       await inspectIcons(page, profile);
       await openFinder(page);
       assert.equal(await page.locator("#finder-results [role=option]").count(), finderIds.length + projects.length, "Find exposes the complete catalogue");

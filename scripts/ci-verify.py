@@ -135,6 +135,7 @@ def main():
                 check("http", ["npm", "run", "check:deep:http"])
                 for engine in engines:
                     env.update({"BROWSER_ENGINE": engine, "BROWSER_ENGINES": engine, "DEEP_REPORT_DIR": str(reports / engine), "REVIEW_SCREENSHOT_DIR": str(reports / engine / "screenshots"), "PHONE_SPACE_REPORT_DIR": str(reports / engine / "phone"), "PROJECT_RESIZE_REPORT_DIR": str(reports / engine / "resize"), "PROJECT_RESIZE_ENGINES": engine, "GAMES_REPORT_DIR": str(reports / engine / "games"), "MOBILE_UI_REPORT_DIR": str(reports / engine / "mobile-ui"), "MOBILE_NAV_REPORT_DIR": str(reports / engine / "mobile-navigation")})
+                    check(engine + "-desktop-loading", ["node", "scripts/check-desktop-loading.mjs"])
                     for name in ["check:deep:browser", "check:deep:recovery", "check:resize", "check:phone-space", "check:games:browser", "check:mobile-ui", "check:mobile-navigation"]:
                         check(engine + "-" + name.replace(":", "-"), ["npm", "run", name])
                 server.terminate()

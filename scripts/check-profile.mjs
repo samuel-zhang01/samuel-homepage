@@ -59,7 +59,7 @@ const conceptIds = new Set([...knowledgeTopics, ...knowledgeMethods].map(concept
 const groupIds = new Set(profile.profileSkillGroups.map(group => group.id));
 const baselineDocuments = documents.getDocumentLibrary("en-GB");
 const nodeById = new Map(portfolioKnowledgeGraph.nodes.map(node => [node.id, node]));
-const desktopFile = ts.createSourceFile("SystemSevenDesktop.tsx", readFileSync(resolve(root, "src/components/SystemSevenDesktop.tsx"), "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+const profileFile = ts.createSourceFile("ProfileWindow.tsx", readFileSync(resolve(root, "src/components/ProfileWindow.tsx"), "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 let checks = 0;
 function check(name, action) { action(); checks++; console.log(`PASS ${name}`); }
 function nonempty(value, context) { assert.ok(typeof value === "string" && value.trim(), `${context} needs nonempty text`); }
@@ -85,11 +85,11 @@ function localFile(href) {
   return target;
 }
 
-function executeDesktopDeclarations(names, bindings = {}) {
+function executeProfileDeclarations(names, bindings = {}) {
   const declarations = names.map(name => {
-    const declaration = desktopFile.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
+    const declaration = profileFile.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
     assert.ok(declaration, `Missing desktop declaration ${name}`);
-    return declaration.getText(desktopFile);
+    return declaration.getText(profileFile);
   });
   const compiled = ts.transpileModule(`${declarations.join("\n")}\nexport { ${names.join(", ")} };`, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
@@ -296,7 +296,7 @@ check("Actual document renderer supports PDFs without projects and CV actions se
     useEffect: () => {},
     getDocumentLibrary: documents.getDocumentLibrary,
   };
-  const { DocumentsApp, ExperienceApp, EducationApp } = executeDesktopDeclarations(["DocumentsApp", "ExperienceApp", "EducationApp"], bindings);
+  const { DocumentsApp, ExperienceApp, EducationApp } = executeProfileDeclarations(["DocumentsApp", "ExperienceApp", "EducationApp"], bindings);
   documents.supportingDocuments.push({ id: "standalone-document-fixture", title: "Synthetic standalone PDF", meta: "Fixture", description: "No project association", src: "/projects/study-rl/syllabus.pdf", sourceIds: ["archive:study-rl"], originIds: [] });
   try {
     const html = renderToStaticMarkup(React.createElement(DocumentsApp, { locale: "en-GB" }));
@@ -313,7 +313,7 @@ check("Actual document renderer supports PDFs without projects and CV actions se
 });
 
 check("Actual fragment decoder accepts encoded anchors and preserves malformed fragments without throwing", () => {
-  const { desktopFragmentId } = executeDesktopDeclarations(["desktopFragmentId"]);
+  const { desktopFragmentId } = load("src/lib/desktopNavigation.ts");
   for (const [input, expected] of [["#recovery", "recovery"], ["#%72ecovery", "recovery"], ["#growmat%2Dshowcase", "growmat-showcase"], ["#%", "%"], ["#%E0%A4%A", "%E0%A4%A"], ["", ""]]) {
     assert.equal(desktopFragmentId(input), expected);
   }
@@ -345,7 +345,7 @@ check("A new record, role-backed skill and PDF reach the actual adapter without 
   assert.ok(graph.edges.some(edge => edge.source === "document:fixture-document" && edge.target === `experience:${fixtureId}` && edge.relation === "supports-record"));
   const expectedCollections = new Map([["ExperienceApp", "profileExperiences"], ["EducationApp", "profileEducation"], ["SkillsApp", "profileSkillGroups"], ["DocumentsApp", "documentLibrary"]]);
   for (const [app, collection] of expectedCollections) {
-    const renderer = desktopFile.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === app);
+    const renderer = profileFile.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === app);
     assert.ok(renderer?.body, `Missing ${app} renderer`);
     let iteratesRecords = false;
     const visit = node => {

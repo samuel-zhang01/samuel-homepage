@@ -30,9 +30,9 @@ function patterns(copy: ProjectCopyTable) {
 
 /** Translate authored text or an explicitly registered interpolation template. */
 export function projectText(locale: Locale, copy: ProjectCopyTable, source: string, values?: ProjectCopyValues): string {
-  const compact = source.replace(/\s+/g, " ").trim();
   const fill = (value: string) => values ? value.replace(placeholder, (match, key: string) => String(Object.hasOwn(values, key) ? values[key] ?? match : match)) : value;
   if (locale === "en-GB" || locale === "en-US") return translateText(locale, fill(source));
+  const compact = source.replace(/\s+/g, " ").trim();
   const index = locale === "zh-CN" ? 0 : 1;
   const direct = Object.hasOwn(copy, compact) ? copy[compact] : undefined;
   let translated = direct ? fill(direct[index]) : undefined;

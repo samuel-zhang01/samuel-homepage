@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { projects } from "@/data/projects";
 import { translateText, type Locale } from "@/lib/i18n";
 import { projectText } from "@/lib/projectCopy";
-import { foldSearch, parseProjectSearchIndex, searchExcerpt, type ProjectSearchIndex } from "@/lib/projectSearch";
+import { useProjectSearchIndex } from "@/hooks/useProjectSearchIndex";
+import { foldSearch, searchExcerpt } from "@/lib/projectSearch";
 import type { AppId } from "./SystemSevenDesktop";
 import { System7Icon, type System7IconKind } from "./System7Icon";
 import { getApplicationIcon, getProjectIcon } from "@/lib/iconIdentity";
@@ -30,8 +31,6 @@ type FinderResult = {
   excerpt?: string;
 };
 
-const indexCache = new Map<Locale, ProjectSearchIndex>();
-
 export default function DesktopFinder({
   applications,
   locale,
@@ -53,33 +52,8 @@ export default function DesktopFinder({
   const [query, setQuery] = useState("");
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [detailed, setDetailed] = useState(false);
-  const [loadedIndex, setLoadedIndex] = useState<{ locale: Locale; index: ProjectSearchIndex } | null>(null);
-  const [indexError, setIndexError] = useState(false);
-  const [retry, setRetry] = useState(0);
-  const detailIndex = loadedIndex?.locale === locale ? loadedIndex.index : null;
-  const loading = detailed && !detailIndex && !indexError;
+  const { index: detailIndex, error: indexError, loading, retry } = useProjectSearchIndex(locale, detailed);
   onCloseRef.current = onClose;
-
-  useEffect(() => {
-    if (!detailed) return;
-    setIndexError(false);
-    const cached = indexCache.get(locale);
-    if (cached) { setLoadedIndex({ locale, index: cached }); return; }
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 15_000);
-    let active = true;
-    fetch(`/search/project-text-${locale.toLowerCase()}.json`, { signal: controller.signal, credentials: "same-origin" })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Search index unavailable");
-        const index = parseProjectSearchIndex(await response.json(), projects.map((project) => project.slug));
-        if (!active) return;
-        indexCache.set(locale, index);
-        setLoadedIndex({ locale, index });
-      })
-      .catch(() => { if (active) setIndexError(true); })
-      .finally(() => window.clearTimeout(timeout));
-    return () => { active = false; controller.abort(); window.clearTimeout(timeout); };
-  }, [detailed, locale, retry]);
 
   // Native modal behavior supplies focus containment and makes the desktop
   // inert, including pointer and screen-reader navigation behind the dialog.
@@ -229,7 +203,7 @@ export default function DesktopFinder({
         {loading && <p className={styles.indexStatus} role="status">{t("Loading the project text index…")}</p>}
         {detailed && indexError && <div className={styles.indexStatus} role="status">
           <span>{t("Detailed search is unavailable. Name and keyword search still works.")}</span>
-          <button type="button" onClick={() => { setIndexError(false); setRetry((value) => value + 1); }}>{t("Try again")}</button>
+          <button type="button" onClick={retry}>{t("Try again")}</button>
         </div>}
         <div className={styles.listHeader}>
           <span>{t("On Samuel HD")}</span>

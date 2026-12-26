@@ -25,7 +25,7 @@ export const arcade = sourceFunctions("src/components/ArcadeClassicGames.tsx", [
   "BRICK_PADDLE_Y", "BRICK_PADDLE_SPEED", "initialBricks", "initialBrickState", "brickReducer",
 ]);
 
-export const deskArcade = sourceFunctions("src/components/SystemSevenDesktop.tsx", [
+export const deskArcade = sourceFunctions("src/components/DeskArcade.tsx", [
   "seededRandom", "MINEFIELD_SIZE", "MINE_COUNT", "mineNeighbours", "createMineRound", "createMinefield", "revealMineCell",
   "createPuzzle", "scoreWordGuess", "SAM_WORDS", "MEMORY_PAIRS", "createMemoryDeck",
 ]);

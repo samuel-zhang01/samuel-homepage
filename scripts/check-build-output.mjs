@@ -15,7 +15,7 @@ const MAX_BROWSER_FILES = 130;
 // Full CN/TW copy and the requested interactive product/ML tasks live in lazy
 // project chunks. Bound that content separately from the unchanged initial load.
 const MAX_BROWSER_BYTES = 5.5 * 1024 * 1024;
-const MAX_INITIAL_JS_GZIP_BYTES = 270 * 1024;
+const MAX_INITIAL_JS_GZIP_BYTES = 260 * 1024;
 // LaTeX is an explicitly requested, demand-loaded feature. Keep the existing
 // aggregate application budget, and bound its single third-party parser independently.
 const MAX_MATH_RENDERER_BYTES = 300 * 1024;

@@ -337,8 +337,34 @@ function placeGraphCaptions(captions: GraphCaption[], width: number, height: num
   const required = captions.filter(({ point, priority }) => priority || point.node.kind === "topic");
   const optional = captions.filter(({ point, priority }) => !priority && point.node.kind !== "topic");
   const fits = (x: number, y: number, w: number) => !placed.some((box) => x < box.x + box.width + 4 && x + w + 4 > box.x && y < box.y + 27 && y + 27 > box.y);
-  const centerSafe = (caption: GraphCaption, x: number, y: number) => !pickable.some((other) => other.node.id !== caption.point.node.id && Math.hypot(other.x - x - caption.width / 2, other.y - y - 11.5) <= Math.max(other.radius + 7, 14));
-  const coveredMarkers = (caption: GraphCaption, x: number, y: number) => pickable.filter((other) => other.node.id !== caption.point.node.id && Math.hypot(other.x - clamp(other.x, x, x + caption.width), other.y - clamp(other.y, y, y + 23)) < other.radius + 1).length;
+  // Most markers are nowhere near a proposed label. Reject those on each
+  // axis before doing the exact circular hit test, including at tangencies.
+  function centerSafe(caption: GraphCaption, x: number, y: number): boolean {
+    for (const other of pickable) {
+      if (other.node.id === caption.point.node.id) continue;
+      const clearance = Math.max(other.radius + 7, 14);
+      const dx = other.x - x - caption.width / 2;
+      const dy = other.y - y - 11.5;
+      if (Math.abs(dx) > clearance || Math.abs(dy) > clearance) continue;
+      if (Math.hypot(dx, dy) <= clearance) return false;
+    }
+    return true;
+  }
+
+  function coveredMarkers(caption: GraphCaption, x: number, y: number): number {
+    let covered = 0;
+    for (const other of pickable) {
+      if (other.node.id === caption.point.node.id) continue;
+      const clearance = other.radius + 1;
+      const dx = other.x - clamp(other.x, x, x + caption.width);
+      if (Math.abs(dx) >= clearance) continue;
+      const dy = other.y - clamp(other.y, y, y + 23);
+      if (Math.abs(dy) >= clearance) continue;
+      if (Math.hypot(dx, dy) < clearance) covered++;
+    }
+    return covered;
+  }
+
   const locate = (caption: GraphCaption, expand: boolean) => {
     const { point, width: w } = caption;
     const constrain = (x: number, y: number) => ({ x: clamp(x, 6, width - w - 6), y: clamp(y, 28, height - 51) });
@@ -359,8 +385,11 @@ function placeGraphCaptions(captions: GraphCaption[], width: number, height: num
     let best: { x: number; y: number; score: number } | undefined;
     for (const y of rows) for (const column of columns) {
       const x = clamp(column, 6, width - w - 6);
-      if (!fits(x, y, w) || !centerSafe(caption, x, y)) continue;
-      const score = Math.hypot(x + w / 2 - point.x, y + 11.5 - point.y) + coveredMarkers(caption, x, y) * 35;
+      if (!fits(x, y, w)) continue;
+      const distance = Math.hypot(x + w / 2 - point.x, y + 11.5 - point.y);
+      if (best && distance >= best.score) continue;
+      if (!centerSafe(caption, x, y)) continue;
+      const score = distance + coveredMarkers(caption, x, y) * 35;
       if (!best || score < best.score) best = { x, y, score };
     }
     return best;

@@ -704,7 +704,16 @@ for (const statement of projectSuitesFile.statements) {
   }
 }
 
-visitSystem(systemFile, systemFile, systemPath);
+const desktopPaths = [
+  systemPath,
+  resolve(projectRoot, "src/components/DeskArcade.tsx"),
+  resolve(projectRoot, "src/components/DesktopPresentation.tsx"),
+  resolve(projectRoot, "src/components/ProfileWindow.tsx"),
+];
+for (const file of desktopPaths) {
+  const tree = file === systemPath ? systemFile : ts.createSourceFile(file, await readFile(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  visitSystem(tree, tree, file);
+}
 visitSystem(productivityFile, productivityFile, productivityPath);
 visitSystem(productivityExtrasFile, productivityExtrasFile, productivityExtrasPath);
 const finderFile = ts.createSourceFile(finderPath, finderSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -809,7 +818,7 @@ for (const [key, value] of Object.entries(archiveCopies["zh-TW"])) {
 }
 
 const missingCoreKeys = [...visibleStrings]
-  .filter(([value, location]) => !zhKeys.has(value) && !((location.path === systemPath || location.path === secretAppPath || profileDataPaths.includes(location.path)) && value in desktopCopy))
+  .filter(([value, location]) => !zhKeys.has(value) && !((desktopPaths.includes(location.path) || location.path === secretAppPath || profileDataPaths.includes(location.path)) && value in desktopCopy))
   .map(([value, location]) => `${location.path}:${location.line}: ${value}`);
 for (const [key, value] of Object.entries(orbitalModule.orbitalCopies["zh-TW"])) {
   const residual = findTraditionalResidue(value);
