@@ -2,6 +2,16 @@
 
 ## RegionSpoof UK — 29 December 2026
 
+The [project](https://me.samuelzhang.co.uk/en-gb/projects?project=regionspoof-uk)
+and [interactive comparison](https://me.samuelzhang.co.uk/en-gb/projects?project=regionspoof-uk&view=demo)
+went live in application revision `0973a3f`. The
+[protected workflow](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/52450276372)
+passed at 04:52 UTC. All four locales and the reviewed icon passed the
+27 public HTTPS checks across the three domains. The strict browser
+suite passed all 32 visits on the two `.dev` domains. On the UK site the
+review network refused an external Cloudflare analytics script on all
+16 visits. Site requests and interactions passed the follow-up check.
+
 The Systems shelf includes `regionspoof-uk`, the 42nd project and 24th
 embedded demo. The article explains why Samuel spoofed his Mac’s reported
 sales region to enable Apple Intelligence. Keep the two recorded M4 Pro

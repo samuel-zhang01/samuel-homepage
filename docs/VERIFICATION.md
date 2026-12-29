@@ -41,6 +41,51 @@ article explains the reduced kernel protections on the test machine.
   engines passed all 84 keyboard resize checks at 320 × 240 and 640 × 240.
   All eight local article and demo URLs served the expected project title.
   The delivered icon matched the [artwork manifest](SYSTEM7_ICON_PROMPTS.json).
+- The local HTTP crawl passed 290 route groups, 301 asset groups and 136
+  challenge groups. All 33 profile and navigation journeys passed across
+  the three engines without a page error or failed request.
+- In all four locales Chromium kept the two predictions readable in a
+  320 × 240 demo window and at 720 × 500 CSS pixels, the viewport equivalent
+  of 200% zoom on a 1440 × 1000 display. This tested reflow in the browser.
+  The first two attempts missed the phone guide or sent resize keys before
+  the previous frame had rendered. After dismissing the guide and waiting
+  for each frame, all eight cases reached the last disclosure and reset.
+
+### Public release
+
+The [protected workflow](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/52450276372)
+verified and deployed `0973a3fc040b357d041f1edc0fa0d76d77b696e1` at
+04:52 UTC. The [article](https://me.samuelzhang.co.uk/en-gb/projects?project=regionspoof-uk)
+and [comparison](https://me.samuelzhang.co.uk/en-gb/projects?project=regionspoof-uk&view=demo)
+returned the expected titles in all four locales on `me.samuelzhang.co.uk`,
+`samuelzhang.dev` and `www.samuelzhang.dev`. Each host served the reviewed
+icon with SHA-256 `40f48d0d139ab4dbfeae0b6b5750e798fefa8002eedc95120ef559c0d39e72c5`.
+All 27 HTTPS checks passed directly. Chromium opened the article and changed
+the comparison on every host. On the main site I inspected the live article
+and compared the changed readings at desktop and phone widths.
+
+Nine live layout journeys, four search and graph journeys and four GitHub
+destinations passed. The unmodified browser suite passed all 16 article
+and demo journeys on each of the two `.dev` domains. On the UK domain,
+the final network assertion failed on all 16 visits. The review network
+refused the external Cloudflare Insights script. The recorded checks,
+readings, links, image paths and layout measurements matched the passing
+local results for every visit.
+
+An independent repeat on the UK domain covered four locales at both
+1440 and 320 pixels. All eight sessions opened the article, changed the
+prediction and returned keyboard focus to the launcher. The site returned
+204 HTTP 200 responses and eight redirects, with no failed requests to
+the site or JavaScript errors. The external script remained unavailable
+to this client. The default Python HTTP client also received 403 on the
+article on each domain. The identified release client and real browsers
+received 200. An earlier probe stopped before sending a request because
+its wrapper dropped an argument.
+
+The private archive `regionspoof-uk-20261229-0973a3f.tar.gz` includes the
+failed and interrupted attempts. All 567 files matched their SHA-256
+hashes on readback. The archive SHA-256 is
+`6c9b7518dc9f5f0662d0833a42e05859df6c04108c970ce396e0f3f5f2b3727b`.
 
 ## Desktop performance and project delivery — 26 December 2026
 
