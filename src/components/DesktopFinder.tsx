@@ -195,7 +195,7 @@ export default function DesktopFinder({
           />
           <button type="button" disabled={!query} onClick={() => { setQuery(""); setSelectedKey(null); searchRef.current?.focus(); }}>{t("Clear")}</button>
         </div>
-        <label className={styles.detailToggle}>
+        <label className={`s7-choices ${styles.detailToggle}`}>
           <input type="checkbox" checked={detailed} onChange={(event) => { setDetailed(event.target.checked); setSelectedKey(null); }} aria-describedby="finder-detail-description" />
           {t("Detailed search")}
         </label>
@@ -209,7 +209,7 @@ export default function DesktopFinder({
           <span>{t("On Samuel HD")}</span>
           <span role="status">{t("Matches")}: {new Intl.NumberFormat(locale).format(results.length)}</span>
         </div>
-        <div ref={resultsRef} className={styles.results} id="finder-results" role="listbox" aria-label={t("Found items")} aria-busy={loading}>
+        <div ref={resultsRef} className={`s7-scroll ${styles.results}`} id="finder-results" role="listbox" aria-label={t("Found items")} aria-busy={loading}>
           {results.map((result) => (
             <button
               type="button"

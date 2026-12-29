@@ -78,11 +78,17 @@ fi
 
 homepage_bind_address="${HOMEPAGE_BIND_ADDRESS:-0.0.0.0}"
 homepage_port="${HOMEPAGE_PORT:-5174}"
-homepage_public_origin="${HOMEPAGE_PUBLIC_ORIGIN:-https://me.samuelzhang.co.uk}"
+public_host="samuelzhang.dev"
+homepage_public_origin="${HOMEPAGE_PUBLIC_ORIGIN:-https://$public_host}"
 homepage_public_origin="${homepage_public_origin%/}"
 
-if [[ "$homepage_public_origin" != "https://me.samuelzhang.co.uk" ]]; then
-  echo "HOMEPAGE_PUBLIC_ORIGIN must be the canonical HTTPS origin: https://me.samuelzhang.co.uk" >&2
+# Older installations can still have the original host in their private .env.
+legacy_host="me.samuelzhang.co.uk"
+if [[ "$homepage_public_origin" == "https://$legacy_host" ]]; then
+  homepage_public_origin="https://$public_host"
+fi
+if [[ "$homepage_public_origin" != "https://$public_host" ]]; then
+  echo "HOMEPAGE_PUBLIC_ORIGIN must be the canonical HTTPS origin: https://$public_host" >&2
   exit 1
 fi
 
@@ -99,8 +105,6 @@ if [[ "${VERIFY_PUBLIC_ORIGIN:-0}" == "1" ]] && ! command -v curl >/dev/null 2>&
   echo "curl is required when VERIFY_PUBLIC_ORIGIN=1." >&2
   exit 1
 fi
-
-public_host="me.samuelzhang.co.uk"
 
 if ! command -v docker >/dev/null 2>&1; then
   echo "Docker is required but was not found." >&2

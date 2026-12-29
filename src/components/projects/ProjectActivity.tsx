@@ -1,5 +1,6 @@
 "use client";
 
+import { portfolioOrigin } from "@/lib/siteOrigin";
 import dynamic from "next/dynamic";
 import { useEffect, useId, useRef, useState } from "react";
 import { projects, hasEmbeddedProjectDemo } from "@/data/projects";
@@ -75,7 +76,7 @@ export default function ProjectActivity({ slug, locale, kind, artifactHref, acti
   const share = async () => {
     if (!valid) return;
     const search = projectActivitySearch({ slug, kind, artifactHref: artifact?.href });
-    const url = new URL(`/${localeSlug(locale)}/projects${search}`, window.location.origin).href;
+    const url = new URL(`/${localeSlug(locale)}/projects${search}`, portfolioOrigin(window.location)).href;
     setCopied(false);
     setFallbackUrl("");
     try {
@@ -111,7 +112,7 @@ export default function ProjectActivity({ slug, locale, kind, artifactHref, acti
       </div>}
     </nav>
     {!valid ? <p className={styles.loading} role="status">{t("This project activity is unavailable.")}</p>
-      : demoId ? <div className={styles.demo}><ProjectDemoRouter key={slug} demoId={demoId} locale={locale} active={active} /></div>
+      : demoId ? <div className={`s7-choices ${styles.demo}`}><ProjectDemoRouter key={slug} demoId={demoId} locale={locale} active={active} /></div>
         : artifact && <div className={styles.reader}><PdfPreview key={artifact.href} src={artifact.href} title={documentTitle} locale={locale} /></div>}
   </article></ProjectLocaleProvider>;
 }

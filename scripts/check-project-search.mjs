@@ -65,6 +65,7 @@ check("Deep demo copy covers inactive views and alternative control states", () 
 });
 check("Website destinations retain searchable examples from their original project sources", () => {
   for (const [slug, phrase] of [
+    ["ultra-convert", "Folder rules"],
     ["cv-keyword-automator", "Lead with engineering ownership"],
     ["coverd-yasa", "Confirm example booking"],
     ["parliamo-italian-learning", "Correct. Your first attempt is kept."],

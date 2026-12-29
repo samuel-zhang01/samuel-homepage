@@ -1,6 +1,7 @@
 import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 export const desktopCopy = {
+  "Opens the project website in a new tab.": ["在新标签页打开项目网站。", "在新分頁開啟專案網站。"],
   "MAR–OCT 2026 · LONDON": ["2026 年 3–10 月 · 伦敦", "2026 年 3–10 月 · 倫敦"],
   "Read the COVERD story →": ["阅读 COVERD 的故事 →", "閱讀 COVERD 的故事 →"],
   "I wanted recruiters to see how an application made the shortlist.": ["我希望招聘人员能看清一份申请为什么入围。", "我希望招募人員能看清一份申請為什麼入圍。"],
@@ -16,6 +17,9 @@ export const desktopCopy = {
   "Desktop appearance, language and comfort settings.": ["桌面外观、语言与使用偏好设置。", "桌面外觀、語言與使用偏好設定。"],
   "Opening application…": ["正在打开应用…", "正在開啟應用程式…"],
   "Interactive demo": ["交互演示", "互動示範"],
+  "Demo": ["演示", "示範"],
+  "PDF": ["PDF 文件", "PDF 檔案"],
+  "FOUNDER’S NOTE / SAM": ["创始人手记 / SAM", "創辦人手記 / SAM"],
   "I built COVERD for recruiters, ran a small pilot and closed the startup in October 2026.": ["我为招聘人员做了 COVERD，进行了一次小规模试点，并在 2026 年 10 月结束了这次创业。", "我為招募人員做了 COVERD，跑過一次小規模試行，並在 2026 年 10 月結束了這次創業。"],
   "Learning atlas · English PDF": ["学习图谱 · 英文 PDF", "學習圖譜 · 英文 PDF"],
   "CV + VOICE": ["简历 + 语音", "履歷 + 語音"],

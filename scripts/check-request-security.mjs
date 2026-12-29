@@ -15,6 +15,7 @@ async function loadSource(relativePath, environment = "") {
   return import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}#${environment}`);
 }
 
+const { portfolioOrigin } = await loadSource("../src/lib/siteOrigin.ts");
 const { middleware, config } = await loadSource("../src/middleware.ts");
 const sectionSource = ts.createSourceFile("sections.tsx", await readFile(new URL("../src/app/[locale]/[section]/page.tsx", import.meta.url), "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 let sectionNames;
@@ -45,8 +46,8 @@ let checks = 0;
 function check(name, run) {
   try { run(); checks++; } catch (cause) { throw new Error(`Request security regression: ${name}`, { cause }); }
 }
-function request(path = "/", { host = "me.samuelzhang.co.uk", method = "GET", headers = {} } = {}) {
-  return new NextRequest(`https://me.samuelzhang.co.uk${path}`, { method, headers: { ...headers, ...(host === null ? {} : { host }) } });
+function request(path = "/", { host = "samuelzhang.dev", method = "GET", headers = {} } = {}) {
+  return new NextRequest(`https://samuelzhang.dev${path}`, { method, headers: { ...headers, ...(host === null ? {} : { host }) } });
 }
 
 try {
@@ -94,25 +95,31 @@ try {
     check(`locale alias ${alias} preserves its route and query`, () => {
       const response = middleware(request(`/${alias}/projects?project=finance&view=guided`));
       assert.equal(response.status, 308);
-      assert.equal(response.headers.get("location"), `https://me.samuelzhang.co.uk/${slug}/projects?project=finance&view=guided`);
+      assert.equal(response.headers.get("location"), `https://samuelzhang.dev/${slug}/projects?project=finance&view=guided`);
     });
   }
   for (const upstream of ["http://127.0.0.1:3000", "https://untrusted.invalid"]) {
     check(`locale redirect replaces unrelated upstream ${upstream}`, () => {
       const response = middleware(new NextRequest(`${upstream}/uk/settings?view=display`, {
-        headers: { host: "me.samuelzhang.co.uk", "x-forwarded-host": "untrusted.invalid" },
+        headers: { host: "samuelzhang.dev", "x-forwarded-host": "untrusted.invalid" },
       }));
       assert.equal(response.status, 308);
-      assert.equal(response.headers.get("location"), "https://me.samuelzhang.co.uk/en-gb/settings?view=display");
+      assert.equal(response.headers.get("location"), "https://samuelzhang.dev/en-gb/settings?view=display");
     });
   }
+  check("Local sharing keeps the preview port", () => {
+    assert.equal(portfolioOrigin(new URL("http://localhost:5180")), "http://localhost:5180");
+  });
   check("LAN locale redirect retains the validated authority and port", () => {
     const response = middleware(new NextRequest("http://127.0.0.1:3000/zh-hant/desk?view=notes", {
       headers: { host: "192.168.1.2:5174", "x-forwarded-host": "untrusted.invalid" },
     }));
     assert.equal(response.headers.get("location"), "http://192.168.1.2:5174/zh-tw/desk?view=notes");
   });
-  for (const host of ["samuelzhang.dev", "www.samuelzhang.dev"]) {
+  for (const host of ["samuelzhang.dev", "www.samuelzhang.dev", "me.samuelzhang.co.uk"]) {
+    check(`shared links on ${host} use the canonical origin`, () => {
+      assert.equal(portfolioOrigin(new URL(`https://${host}`)), "https://samuelzhang.dev");
+    });
     check(`public alias ${host} retains its HTTPS origin and transport headers`, () => {
       const response = middleware(new NextRequest("http://127.0.0.1:3000/uk/projects?view=map", {
         headers: { host, "x-forwarded-host": "evil.invalid" },
@@ -131,7 +138,7 @@ try {
     check(`encoded or uppercase locale ${segment} has a canonical redirect`, () => {
       const response = middleware(request(`/${segment}/settings?view=display`));
       assert.equal(response.status, 308);
-      assert.equal(response.headers.get("location"), `https://me.samuelzhang.co.uk/${canonical}/settings?view=display`);
+      assert.equal(response.headers.get("location"), `https://samuelzhang.dev/${canonical}/settings?view=display`);
     });
   }
   check("finite middleware page inventory matches the actual section router", () => {

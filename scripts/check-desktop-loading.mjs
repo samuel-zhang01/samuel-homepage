@@ -68,7 +68,8 @@ check("Maximized Projects defers covered launchers and restores all identities o
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => {
     const images = [...document.querySelectorAll(".desktop-icons img")];
-    return images.length === 13 && images.every(image => image.complete && image.naturalWidth > 0);
+    return images.length === document.querySelectorAll(".desktop-icon").length &&
+      images.some(image => image.dataset.system7Icon === "ultraconvert") && images.every(image => image.complete && image.naturalWidth > 0);
   });
   assert.ok(requests.includes("/system7-icons/mail.png"));
   await zoom.click();

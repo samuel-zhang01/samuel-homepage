@@ -7,9 +7,9 @@ Biography, experience, projects, COVERD, games, CVs and documents open in
 movable windows in one browser tab. There is no account, tracking API or
 server-side store of personal data.
 
-**[Open the live desktop](https://me.samuelzhang.co.uk)** ·
-**[Browse the project archive](https://me.samuelzhang.co.uk/projects)** ·
-**[Explore Orbital Lab](https://me.samuelzhang.co.uk/orbitals)**
+**[Open the live desktop](https://samuelzhang.dev)** ·
+**[Browse the project archive](https://samuelzhang.dev/projects)** ·
+**[Explore Orbital Lab](https://samuelzhang.dev/orbitals)**
 
 **43 project files · 30 routed demos · 9 desk apps · 4 languages · no account required**
 
@@ -133,14 +133,20 @@ The detailed evidence, viewport matrix and known boundaries live in the
 
 ## Project archive
 
+To add a desktop shortcut, set `desktopShortcut: true` on the project in
+[`src/data/projects.ts`](src/data/projects.ts). Shortcuts follow the apps in
+catalogue order and use the project’s registered 48px icon. A `websiteUrl`
+opens in a new tab. Projects without one open their article on the desktop.
+Use `shortTitle` when the full name is too long for a desktop caption.
+
 Small interactive evidence fixtures use reviewed local CSV files under
 `src/data/project-fixtures/`. The relevant lazy chunk embeds them at build time;
 third-party fetching and raw public downloads are disabled. `npm run check:data` pins their schema, size, row grain, domains,
 uniqueness and SHA-256 before every production build.
 
-The Projects folder opens in **Selected work**: products I use, questions I studied and experiments you can try. Ultra Convert and VideoMate have separate product walkthroughs and links to their Mac/source previews. The catalogue has 42 projects and 19 curated experiences across six shelves. **All projects** offers a folder tree, text filter and keyboard navigation. Press `/` while the archive is active to open that view and focus search.
+The Projects folder opens in **Selected work**: products I use, questions I studied and experiments you can try. [UltraConvert](https://ultraconvert.samuelzhang.dev/) opens its live product tour. Its project page also links to the Mac download and source code. VideoMate has a separate interactive walkthrough. The catalogue has 42 projects and 19 curated experiences across six shelves. **All projects** offers a folder tree, text filter and keyboard navigation. Press `/` while the archive is active to open that view and focus search.
 
-[RegionSpoof UK](https://me.samuelzhang.co.uk/en-gb/projects?project=regionspoof-uk) shows how I spoofed a Mac’s sales region to enable Apple Intelligence. Compare the original and UK readings, then choose which checks to trust. The browser uses recorded results and leaves the visitor’s Mac alone.
+[RegionSpoof UK](https://samuelzhang.dev/en-gb/projects?project=regionspoof-uk) shows how I spoofed a Mac’s sales region to enable Apple Intelligence. Compare the original and UK readings, then choose which checks to trust. The browser uses recorded results and leaves the visitor’s Mac alone.
 
 Browser View gives a headless Linux host a browser GUI inside VS Code or code-server. Agents can inspect websites, take screenshots and control Chromium; humans can view and interact with the same browser through the editor. The project page shows actual extension screenshots and links to the [VSIX and Linux-host setup](https://github.com/samuel-zhang01/browser-view#install).
 
@@ -162,7 +168,7 @@ Project documents and controls share `src/app/system7.css`: white and warm readi
 
 Future experiences are declared once in the shared profile records with stable evidence and project references. The resolver derives project provenance and graph edges, preserving direct work separately from related later projects. Capabilities and documents declare their supporting references in the same data model. [AGENTS.md](AGENTS.md) directs future agents to the [maintenance workflow](docs/KNOWLEDGE_GRAPH_WORKFLOW.md) for source review, translated copy and profile/graph validation.
 
-Desktop, Finder, app menus, project cards, accessories, arcade and Home Lab share 44 canonical subjects, including 42 native 1254px generated System 7 PNGs, COVERD's original owned logo and Ultra Convert's original app icon. Browser rendering uses crisp pixelated sampling for the generated artwork; favicon/PWA derivatives sample the native source directly. Measured artwork bounds keep their prominence consistent without stretching. The [artwork guide](docs/PROJECT_ARTWORK.md) links the complete family, generation records, identity mappings and unchanged scientific-media sources.
+Desktop, Finder, app menus, project cards, accessories, arcade and Home Lab share 44 canonical subjects, including 42 native 1254px generated System 7 PNGs, COVERD's original owned logo and UltraConvert's original app icon. Browser rendering uses crisp pixelated sampling for the generated artwork; favicon/PWA derivatives sample the native source directly. Measured artwork bounds keep their prominence consistent without stretching. The [artwork guide](docs/PROJECT_ARTWORK.md) links the complete family, generation records, identity mappings and unchanged scientific-media sources.
 
 Mathematical expressions across the project studios use the shared `MathEquation` component with KaTeX 0.18.7 and accessible MathML. Equations retain their source meaning and readable labels; code and pseudocode remain code. The renderer loads on demand, with local CSS and fonts and no CDN dependency. Wide equation panels and aligned long expressions preserve readable typesetting within the System 7 framing.
 
@@ -401,18 +407,18 @@ The pinned container base and native Next.js dependencies include `linux/arm64` 
 
 ### Canonical HTTPS route
 
-`https://me.samuelzhang.co.uk` is the production identity. Copy [`deploy.env.example`](deploy.env.example) to a private, ignored `.env` file on the deployment server, then run `./deploy.sh`. The script verifies that the container accepts the canonical host header; add `VERIFY_PUBLIC_ORIGIN=1` once DNS and the proxy are configured to also verify the external HTTPS response.
+`https://samuelzhang.dev` is the production identity. Copy [`deploy.env.example`](deploy.env.example) to a private, ignored `.env` file on the deployment server, then run `./deploy.sh`. The script verifies that the container accepts the canonical host header; add `VERIFY_PUBLIC_ORIGIN=1` once DNS and the proxy are configured to also verify the external HTTPS response.
 
 Configure the existing TLS reverse proxy / Nginx Proxy Manager host as follows:
 
-- Domain: `me.samuelzhang.co.uk`
+- Domain: `samuelzhang.dev`
 - Scheme: `http`
 - Forward host: the deployment server's LAN address
 - Forward port: `5174`
 - Preserve the original `Host` header; enable force-HTTPS and a valid certificate.
 - Do not use Cloudflare Flexible TLS. Use Full (strict) TLS or an equivalent end-to-end certificate configuration.
 
-The application accepts `me.samuelzhang.co.uk`, `samuelzhang.dev`, `www.samuelzhang.dev`, loopback health checks and RFC1918 LAN hosts in production. The two `.dev` names are additive aliases; SEO metadata retains the existing canonical URL. Locale redirects retain the hostname the visitor used. It sends CSP, no-sniff, same-origin isolation, permissions policy and HTTPS HSTS headers; the proxy remains responsible for TLS termination, certificate renewal, HTTP-to-HTTPS redirects and firewall exposure. The public portfolio uses same-origin assets and has no cross-origin API requirement, so these aliases do not add a general CORS grant.
+SEO metadata and shared portfolio links use `samuelzhang.dev`. The application also accepts `www.samuelzhang.dev`, the legacy host `me.samuelzhang.co.uk`, loopback health checks and RFC1918 LAN hosts in production. Locale redirects retain the hostname the visitor used. It sends CSP, no-sniff, same-origin isolation, permissions policy and HTTPS HSTS headers; the proxy remains responsible for TLS termination, certificate renewal, HTTP-to-HTTPS redirects and firewall exposure. The public portfolio uses same-origin assets and has no cross-origin API requirement, so these aliases do not add a general CORS grant.
 
 ## Browser support
 

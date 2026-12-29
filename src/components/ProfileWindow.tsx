@@ -121,13 +121,14 @@ function ProfileSkillEvidence({ skill, locale }: { skill: (typeof profileSkills)
 function ExperienceApp({ locale }: { locale: Locale }) {
   return (
     <TranslationBoundary locale={locale}><div className="experience-app">
-      <header className="document-header">
+      <header className="document-header s7-app-heading">
         <div>
           <span className="eyebrow">PROFESSIONAL HISTORY</span>
           <h3>Building useful intelligence.</h3>
           <p className="profile-intro">Career records from the CV, connected to public work and original showcases.</p>
         </div>
         <a className="mac-button" href={`/${localeSlug(locale)}/documents#ai-cv`}>View CV</a>
+        <PixelIcon kind={getApplicationIcon("experience")} />
       </header>
       <div className="career-list">
         {profileExperiences.map((item) => (
@@ -181,14 +182,14 @@ function SkillsApp({ locale }: { locale: Locale }) {
 
   return (
     <TranslationBoundary locale={locale}><div className="skills-app">
-      <div className="control-panel-intro">
-        <PixelIcon kind={getApplicationIcon("skills")} />
+      <header className="control-panel-intro s7-app-heading">
         <div><h3>Skills in practice.</h3><p>Open a capability to see the work, experience and sources behind it.</p></div>
-      </div>
+        <PixelIcon kind={getApplicationIcon("skills")} />
+      </header>
       <div className="control-groups">
         {profileSkillGroups.map((group) => (
-          <fieldset className="control-group" key={group.id}>
-            <legend>{group.title}</legend>
+          <section className="control-group" key={group.id} aria-labelledby={`skills-heading-${group.id}`}>
+            <h4 id={`skills-heading-${group.id}`}>{group.title}</h4>
             <p className="skill-summary">{group.summary}</p>
             <div className="skill-capabilities">
               {profileSkills.filter(skill => skill.group === group.id).map(skill => (
@@ -201,7 +202,7 @@ function SkillsApp({ locale }: { locale: Locale }) {
                 </details>
               ))}
             </div>
-          </fieldset>
+          </section>
         ))}
       </div>
     </div></TranslationBoundary>
@@ -211,9 +212,10 @@ function SkillsApp({ locale }: { locale: Locale }) {
 function EducationApp({ locale }: { locale: Locale }) {
   return (
     <TranslationBoundary locale={locale}><div className="education-app">
-      <header className="document-header">
+      <header className="document-header s7-app-heading">
         <div><span className="eyebrow">EDUCATION</span><h3>Science, computation &amp; enterprise.</h3></div>
         <a className="mac-button" href={`/${localeSlug(locale)}/documents#ai-cv`}>View CV</a>
+        <PixelIcon kind={getApplicationIcon("education")} />
       </header>
       {profileEducation.map(degree => (
         <section className="education-record" key={degree.id}>
@@ -278,10 +280,10 @@ function DocumentsApp({ locale }: { locale: Locale }) {
 
   return (
     <TranslationBoundary locale={locale}><div className="documents-app">
-      <aside className="documents-library" aria-label={translateText(locale, "Document library")}>
+      <aside className="documents-library s7-scroll" aria-label={translateText(locale, "Document library")}>
         <div className="documents-library__title">
-          <PixelIcon kind={getApplicationIcon("documents")} />
           <div><span>LIBRARY</span><strong>{documentLibrary.length} documents</strong></div>
+          <PixelIcon kind={getApplicationIcon("documents")} />
         </div>
         {documentLibrary.map((document) => (
           <button
@@ -302,12 +304,12 @@ function DocumentsApp({ locale }: { locale: Locale }) {
               window.history.replaceState(window.history.state, "", url);
             }}
           >
-            <PixelIcon kind="document" small />
+            <PixelIcon kind="document" />
             <span><strong>{document.title}</strong><small>{document.meta}</small></span>
           </button>
         ))}
       </aside>
-      <section className="documents-preview">
+      <section className="documents-preview s7-scroll">
         <div className="documents-toolbar">
           <span>{activeDocument.title}</span>
           <span className="documents-toolbar__hint">Scroll continuously to read every page; zoom when needed.</span>

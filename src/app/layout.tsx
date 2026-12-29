@@ -1,3 +1,4 @@
+import { siteOrigin } from "@/lib/siteOrigin";
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { localeCvAssets, localeOptions, type Locale } from "@/lib/i18n";
@@ -5,7 +6,7 @@ import { routeAlternates } from "@/lib/routeMetadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://me.samuelzhang.co.uk"),
+  metadataBase: new URL(siteOrigin),
   applicationName: "Samuel System 7",
   alternates: routeAlternates("/"),
   title: {

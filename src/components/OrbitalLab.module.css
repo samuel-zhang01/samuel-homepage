@@ -125,7 +125,16 @@
   .subshells, .inspector > .hint, .boxes, .nodes, .radial, .elementFacts, .tableShortcut { grid-column: 1 / -1; }
   .inspector > .elementPicker:not(:first-child) { grid-column: 1 / -1; }
 }
-@container (max-width: 380px) { .inspector { display: block; } .elementCard { margin-top: 12px; } .header h3 { font-size: 22px; font: 700 var(--s7-title)/1.25 var(--s7-font-ui); } }
+@container (max-width: 380px) {
+  .presets { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .app .presets button { min-height: 44px; padding-inline: 4px; }
+  .inspector { display: block; }
+  .elementCard { margin-top: 12px; }
+  .header h3 { font-size: 22px; font: 700 var(--s7-title)/1.25 var(--s7-font-ui); }
+}
+@container (max-width: 252px) {
+  .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 720px) { .app { padding: 10px; --ink: var(--s7-ink); font: var(--s7-text)/1.55 var(--s7-font-text); } }
 @media (pointer: coarse) {
   .opacityControl input { min-height: 44px; }

@@ -1,3 +1,4 @@
+import { siteOrigin } from "@/lib/siteOrigin";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://me.samuelzhang.co.uk/sitemap.xml",
-    host: "https://me.samuelzhang.co.uk",
+    sitemap: `${siteOrigin}/sitemap.xml`,
+    host: siteOrigin,
   };
 }

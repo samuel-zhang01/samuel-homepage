@@ -1,5 +1,254 @@
 # Verification and maintenance
 
+## Project shortcuts on the desktop — 29 December 2026
+
+The UltraConvert shortcut uses the existing 48px project artwork and the
+catalogue website URL. It appears after the built-in applications. A first
+layout placed it behind About at 1024 × 600. The revised grid keeps the last
+project at the right edge on desktop. Windows can still cover desktop items,
+including About at 721 × 540. Closing the window reveals the grid.
+
+Chromium, Firefox and WebKit opened the real site from a mouse click at
+1024 × 600, keyboard activation at 1440 × 900 and an emulated touch tap at
+320 × 568. The new tab had no opener. About stayed open after the mouse
+launch and the caption retained its navy selection. In each engine, seven
+viewport sizes fit 14 items and simulated counts of 15, 16 and 18 using
+copies of the same shortcut. Longer future labels still need visual review.
+An additional Chromium sweep checked 28 viewport sizes in all four locales,
+including both sides of the height breakpoints. All 112 cases passed
+without desktop scrolling or clipped captions.
+
+The local production build, prebuild, lint, desktop loading, mobile navigation
+and 264 System 7 design checks passed. The English Chromium icon audits at
+1440px and 320px covered 182 identity states with no failed images or page
+errors. UltraConvert is the only pinned project. A simulated local shortcut
+opened the VideoMate article in English and Traditional Chinese by changing
+the test link in the browser. The private evidence archive is
+`desktop-shortcuts-20261229.tar.gz`. No deployment was made.
+
+## UltraConvert and the portfolio domain — 29 December 2026
+
+The compiled portfolio opens the [UltraConvert product tour](https://ultraconvert.samuelzhang.dev/)
+from its primary link. Chromium reached the real site by keyboard and by
+following a bookmarked demo URL. Search found both spellings of the name.
+The overview keeps the Mac download, repository and screenshots. The old
+studio contributes examples to search without shipping as a demo.
+
+- Production build, lint, prebuild, project activity, 85 request checks
+  and 28 local deployment simulations passed. The HTTP crawl passed 290
+  route groups, 301 asset groups and 141 challenges. All five route forms
+  returned a 307 with the exact product URL for the former demo.
+- Chromium, Firefox and WebKit passed 48 overview and launch journeys across
+  four locales at 1440px and 320px. The automated new-tab checks used a
+  destination fixture. The separate real-site check above used Chromium.
+  The 248 System 7 checks, six Chromium history journeys and focused phone
+  checks passed before the final adjustment aligning the folder diagram
+  beside the second screenshot. The final build repeated the 48 journeys
+  and the HTTP crawl. We also inspected layouts at 390px and 1050px.
+- Chromium mapped all three public hostnames to the local build. Canonical
+  and Open Graph URLs and copied project, demo and graph links used
+  `samuelzhang.dev`. The repository scan found no explicit links to the
+  former host. All nine PDFs passed a text and link scan. Each rebuilt CV
+  retained its two pages, text and link destinations after normalising
+  whitespace and substituting the domain. File pins and cache versions match.
+- The private review archive `ultra-domain-20261229.tar.gz` retains initial
+  failures, including a malformed copy edit and an ambiguous test selector,
+  alongside passing reruns. Portfolio checks used local builds. No deployment
+  or infrastructure change was made.
+
+## System 7 desktop and projects — 29 December 2026
+
+The original compiled site at `ea56580` and the revised standalone builds ran
+on separate loopback ports. No deployment was made. The
+[design benchmark](SYSTEM7_DESIGN_BENCHMARK.md#desktop-and-menu-details)
+records the decisions. The review included Finder windows and menus in
+Infinite Mac, a MacEmu desktop and Apple's interface guidance. The Archive.org
+7.0.1 preview did not establish a successful boot.
+
+Nine local council rounds covered priorities, captions, project controls,
+menus, live website buttons, browser Back, the revised launcher layout,
+application interiors and desktop help. Each round used three independent
+OpenAI reviewers from the same model family, anonymised peer rankings and
+a chair's decision. No external model provider was used.
+
+The owner's review of the earlier preview changed the treatment of launcher
+names. The final build draws names directly on the wallpaper, keeps all
+13 launchers in view in the tested sizes and reserves help for an empty
+desktop. The new comparison includes the original, earlier and revised views
+at 1280 × 720 and 320 × 568. The offline viewer passed 720 state checks
+across Chromium, Firefox and WebKit. It uses 90 real screenshots from 15
+views. The shared browser size of 1439 × 799 was also checked separately.
+
+### Compiled checks
+
+Lint, TypeScript, whitespace, profile, graph, locale and icon checks passed.
+The full prebuild, optimised build and output gate passed with 125 browser
+files, 5.18 MiB in total and 254.6 KiB of initial gzipped JavaScript.
+The HTTP crawl passed 290 route, 301 asset and 136 challenge groups.
+The profile and graph checks cover 19 capabilities, six documents, 42
+projects, 110 nodes and 402 edges. Use `REVIEW_ORIGIN` for the compiled
+preview, `PLAYWRIGHT_CORE_PATH` for the external Playwright installation
+and `BROWSER_ENGINE` for each browser when running `npm run check:design`.
+
+- The design check passed 240 assertions per engine. All four locales ran
+  at 1280 and 320 CSS pixels with additional launcher sizes, the molecular
+  label at 768px and a narrow COVERD field check. Each engine also passed
+  24 groups of checkbox and radio interactions. Menu checks included 48
+  mixed keyboard and pointer cases across the engines, with forced colours
+  in Chromium. The 144 website button tests checked focus, press and
+  cancellation. External navigation was intercepted for the release tests.
+- The launcher grid passed 348 viewport, input and language cases. Each
+  checked the 13 icons, their labels and hit areas on an empty desktop.
+  Separate runs covered 72 help cases including two open windows, keyboard
+  return and the 721px boundary. Compact phones keep the balloon hidden.
+  Extreme zoom and exceptionally short viewports retain an overflow
+  fallback. Windows can still cover icons when dragged across them.
+- Across the three engines, 480 visits covered ten app layouts at 320, 390,
+  768 and 1280px. These verified heading and file icon sizes, the three
+  rows of accessories at the default desktop size and horizontal fit.
+  Another 36 grouped journeys covered COVERD, Home Lab, Desk Arcade, graph
+  reset and the compact demo switcher. Scientific controls passed 792
+  initial and interacted measurements. Screenshot review included English
+  and Chinese phones, desktop windows and real resized panes.
+- All 84 window resize journeys, 24 mobile navigation journeys, four
+  loading scenarios, 24 PDF reader cases and eight deferred Find loading
+  and recovery checks passed. The smallest reader still needs scrolling.
+  On phones the horizontally scrollable file strip takes the place of the
+  separate Library heading. The longer US English title can wrap at 640px.
+  The initial 320px COVERD sample grew from five to six visible lines
+  after a focused test exposed its hidden final line.
+
+The final phone review found a fixed 18ch cap on window-switcher text.
+The 154px COVERD name was truncated to 120px with 256px available at 320px.
+Removing the cap keeps the full title when there is space. When windows
+share the strip, long names can still use an ellipsis. The layout build
+passed 768 switcher combinations covering 16 routes in portrait and
+landscape across four locales and three engines. The earlier desktop,
+pop-up and caption checks below used the same desktop CSS and controls.
+
+### Accessibility and responsive layout
+
+The axe-core 4.10.3 scan ran the WCAG 2.0 and 2.1 A and AA rule tags on
+2,040 initial states, including Find and the language menu. It reported no
+violations. In 288 states axe marked `aria-valid-attr-value` incomplete.
+A focused rerun traced every one to `aria-controls` on a pop-up trigger.
+Direct checks of those states found 648 listbox references and 24 menu
+references, each with a single target of the correct role. Of these controls,
+24 were disabled. For the 648 enabled controls, opening with the keyboard,
+checking the active item and screen bounds, moving with the arrow key and
+using Escape to return focus all passed. This is automated coverage. It
+does not certify conformance or substitute for assistive technology testing.
+
+The layout checks covered 768 phone-space cases and 36 mobile UI journeys.
+A separate 960-visit check used ten viewport and pixel-density combinations
+from 320 to 1536 CSS pixels. It covered the 720/721px layout boundary,
+landscape phones, coarse pointers on tablets and fractional scale factors.
+The title positions, bounded 14px stripe bands, menus and pane widths passed.
+
+Caption contrast was calculated from rendered wallpaper pixels and the
+computed foreground colour in 72 combinations of theme, engine, language and
+screen size. The lowest ratios were 7.07 to 1 on Classic, 7.81 to 1 on Paper
+and 5.81 to 1 on Blue. All 936 keyboard destinations had visible white
+text on navy at 14.71 to 1 without scrolling the icon grid. The first run
+queried focus styling before Firefox and WebKit painted it. The repeated
+check waited for two animation frames after each key and kept the first
+measurements for comparison.
+
+### Project inventory and icon checks
+
+The original and revised builds each completed 3,984 visits. Every run
+covered 17 app or view routes, 42 project documents and 24 local demos in
+four locales, three engines and four viewports. The sizes were 320 × 568,
+390 × 844, 768 × 1024 and 1280 × 900. All active panes fit horizontally.
+The checks counted 1,176 visible phone checkbox or radio labels per build.
+The number shorter than 44px fell from 336 to zero.
+
+A separate check for child elements wider than their own boxes fell from
+222 observations to 184, with no new cases. Text-range measurements on
+the remaining timeline connectors, orbital arrows and range inputs found
+no label protruding by more than a pixel horizontally. These findings are
+specific to the routes and states tested. Internal reader scrolling, the
+phone file list and crowded switcher labels remain deliberate.
+
+The compiled `scripts/check-system7-browser.mjs` audit passed 736 icon
+checks per engine, with no failed images or page errors. Find checked 184
+application rows, 368 visible fields, 520 image decodes and 286 searches
+per engine. The final width adjustment left the accessibility findings
+unchanged across all 2,040 states.
+
+### Returning to a source document
+
+WebKit sometimes reached Projects when going back immediately from
+Parliamo to the Italian reading document. This occurred in 6 of 24 rapid
+trials on the original build and 2 of 24 before the navigation fix.
+A delayed title refresh wrote the outgoing path after the browser had
+exposed the destination and before it dispatched `popstate`.
+
+The scheduled frame and head observer now check that the original pathname
+still owns the refresh. Explicit window changes and same-path project updates
+still synchronise. The first corrected build passed 64 rapid and 20 paced
+WebKit Back and Forward trials. Separate frame and observer tests passed
+144 simulated transitions across engines, widths and locales. This guard
+only covers changes of pathname.
+
+The revised Documents journey exposed another timing issue in Firefox.
+After Forward from the graph, a pending focus restoration could override
+the next keyboard move and skip a file. The new regression failed on all
+three engines before the fix. Deferred focus now yields to a new destination
+or intervening focus move. The corrected preview passed 24 delayed and 36
+ordinary graph citation returns plus another 24 fast WebKit project returns.
+Those corrections passed 11 profile and five history journeys per engine,
+including source selection, focus, title and canonical address.
+
+### Window opening and long sessions
+
+The complete layout build passed 958 deep browser cases per engine,
+2,874 in all. This included sections, projects, demos, PDFs, games,
+system apps, fallback routes, themes and missing pages. The full inventory,
+icon, accessibility and deep runs above preceded one last change to keyboard
+focus. That change did not alter CSS, images, layouts or content.
+
+The first long session on the earlier preview passed 430 of 432 planned
+steps. One Chromium session timed out at step 35 of 36 after Space in Ultra
+Convert. The remaining step in that session did not run. Later timed runs
+passed 288, 216 and 72 steps on three revisions. A targeted trace on the complete
+layout build reproduced the close box taking focus from a newly selected
+checkbox in all 30 deliberately delayed openings and one of 30 ordinary
+openings. The new history regression failed in all three engines.
+
+The final opening callback now preserves an intervening focus move.
+All 144 delayed and ordinary opening checks passed, along with 48 default
+focus checks and 432 steps in repeated keyboard sequences. The last build
+also passed prebuild, the production output gate, lint, TypeScript, source
+checks, mobile navigation, the mixed-input tests, 240 design assertions,
+11 profile journeys and six history journeys per engine. The multi-hour
+runs were on earlier builds. The 432-step replay used short pauses. A
+further 12 sessions on the final build each held the launcher and a changed
+Ultra Convert checkbox for 65 seconds apiece. All retained focus, value,
+page and scroll position across clock updates and returned to the project
+using Back. The separately checksummed `final-focus` receipts sit beside
+the main archive.
+
+### Evidence and limits
+
+The local evidence includes the failed translation gates for the shortcut
+and PDF labels, earlier layout attempts, the interrupted comparison runs,
+the timed failure and the targeted reproductions. The final gallery reuses
+the original and first-pass images after their original capture had finished.
+It pairs them with 30 fresh screenshots from the last focus build. The
+earlier trial that attempted to reconnect to the stopped baseline is
+retained. The full gallery check passed on the refreshed file.
+
+Only the local production builds were exercised. Website links were checked
+for destination, input feedback and opening behaviour. No third-party
+application was tested or changed.
+
+The private archive `system7-tuning-20261229-ea56580.tar.gz` is kept outside
+the checkout in the local review archive. All 37,327 members, including
+34,785 screenshots, were read back and checked against the file manifest.
+Live preview output and process identifiers were excluded. The SHA-256 is
+`01a20429e3d6e78cc731d27a36b904ec7fa888c90ed09214964e5ff542acf6c4`.
+
 ## RegionSpoof UK — 29 December 2026
 
 The [source record](PROJECT_SOURCE_RECORD.md#regionspoof-uk--29-december-2026)
@@ -55,8 +304,8 @@ article explains the reduced kernel protections on the test machine.
 
 The [protected workflow](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/52450276372)
 verified and deployed `0973a3fc040b357d041f1edc0fa0d76d77b696e1` at
-04:52 UTC. The [article](https://me.samuelzhang.co.uk/en-gb/projects?project=regionspoof-uk)
-and [comparison](https://me.samuelzhang.co.uk/en-gb/projects?project=regionspoof-uk&view=demo)
+04:52 UTC. The [article](https://samuelzhang.dev/en-gb/projects?project=regionspoof-uk)
+and [comparison](https://samuelzhang.dev/en-gb/projects?project=regionspoof-uk&view=demo)
 returned the expected titles in all four locales on `me.samuelzhang.co.uk`,
 `samuelzhang.dev` and `www.samuelzhang.dev`. Each host served the reviewed
 icon with SHA-256 `40f48d0d139ab4dbfeae0b6b5750e798fefa8002eedc95120ef559c0d39e72c5`.
@@ -834,7 +1083,7 @@ The adjacent manifest records every file hash. Archive SHA-256 is
 ## Symmetric public-domain verification — 13 November 2026
 
 Fresh independent checks pass for both `https://samuelzhang.dev` and
-`https://me.samuelzhang.co.uk`. Each hostname has a currently valid TLS 1.3
+`me.samuelzhang.co.uk`. Each hostname has a currently valid TLS 1.3
 connection, returns the expected security headers and upgrades HTTP to HTTPS with
 a 301 on the same hostname. All 12 initial JavaScript/CSS asset paths and body
 hashes agree between the domains. On each host, all 43 canonical icon PNGs plus
@@ -1370,8 +1619,8 @@ passes **990 journeys** with no failures; HTTP checks pass 295 route groups,
 296 asset groups and 136 challenge groups. The CI build remains within the same
 byte budgets (5.41 MiB application runtime on its Node 24 toolchain).
 
-The [public Browser View project](https://me.samuelzhang.co.uk/en-gb/projects?project=browser-view)
-and [interactive model](https://me.samuelzhang.co.uk/en-gb/projects?project=browser-view&view=demo)
+The [public Browser View project](https://samuelzhang.dev/en-gb/projects?project=browser-view)
+and [interactive model](https://samuelzhang.dev/en-gb/projects?project=browser-view&view=demo)
 pass all **22 public Chromium profiles** described above, with zero JavaScript
 errors or failed HTTP responses. Public desktop and Mandarin phone screenshots
 were inspected. All three served WebP files and both lazy demo JS/CSS files
@@ -1474,7 +1723,7 @@ are outside this acceptance scope.
 
 ## STUDY-RL teaching portal — 20 October 2026
 
-The existing [STUDY-RL project](https://me.samuelzhang.co.uk/en-gb/projects?project=study-rl) now points to the complete [teaching portal](https://study-rl.samuelzhang.co.uk), with the public GitHub repository and current syllabus alongside it. The [source record](PROJECT_SOURCE_RECORD.md#study-rl-teaching-portal-refresh--20-october-2026) pins public revision `382be343e6b3a656cffe6712b7671e535f58c73e`, contribution limits, graph provenance and PDF hash. All four homepage locales describe the 26-week English course, visual experiments, local Jupyter workflow and causal-learning extension. Existing project, source and graph identities remain stable.
+The existing [STUDY-RL project](https://samuelzhang.dev/en-gb/projects?project=study-rl) now points to the complete [teaching portal](https://study-rl.samuelzhang.co.uk), with the public GitHub repository and current syllabus alongside it. The [source record](PROJECT_SOURCE_RECORD.md#study-rl-teaching-portal-refresh--20-october-2026) pins public revision `382be343e6b3a656cffe6712b7671e535f58c73e`, contribution limits, graph provenance and PDF hash. All four homepage locales describe the 26-week English course, visual experiments, local Jupyter workflow and causal-learning extension. Existing project, source and graph identities remain stable.
 
 The integration preserves the concurrent sole-live-website policy and its native-section fixture repair through `5762f50`. The course has one prominent live-site launch; old demo links return to that overview. The new teaching-capability evidence remains independent of KCL employment provenance. Exploratory native-atlas enhancements were discarded once the owner's live-site preference was established; their earlier test results are retained as development evidence and are not claimed as the released visitor experience.
 
@@ -1484,7 +1733,7 @@ Compiled Chromium checks pass all 24 scoped journeys: eight project documents, e
 
 Homepage application revision `c64ea8b1b868672ae447853d62994332cceefc35` was deployed by successful [protected workflow `39420091646`](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/39420091646). Both the complete `verify-main` job and production deployment passed. A bounded read of the live release receipt confirms that exact revision with `status: healthy`; the portfolio container is healthy.
 
-Public Chromium verification on `https://me.samuelzhang.co.uk` passes the same **24 affected journeys** across four locales at 1440px and 320px. Eight additional keyboard launches open and render the actual public course without request interception, preserve the exact GitHub destination and return focus to the launch link. Four public graph journeys follow the teaching capability and its source, return through browser history, copy the stable course-node address, export the causal-inference and teaching relationships, and open the course's embedded catalogue detail. The exported graph preserves independent-project provenance. There are no JavaScript errors or unexpected failed requests in these checks. The served eight-page syllabus matches the reviewed 225,241-byte source and SHA-256 in the source record.
+Public Chromium verification on `me.samuelzhang.co.uk` passes the same **24 affected journeys** across four locales at 1440px and 320px. Eight additional keyboard launches open and render the actual public course without request interception, preserve the exact GitHub destination and return focus to the launch link. Four public graph journeys follow the teaching capability and its source, return through browser history, copy the stable course-node address, export the causal-inference and teaching relationships, and open the course's embedded catalogue detail. The exported graph preserves independent-project provenance. There are no JavaScript errors or unexpected failed requests in these checks. The served eight-page syllabus matches the reviewed 225,241-byte source and SHA-256 in the source record.
 
 Actual desktop and 320px screenshots were inspected for the primary launch, translated copy, embedded project and rendered PDF. These checks establish homepage behavior and external navigation; portal-wide visual and curriculum acceptance belongs to the source repository. The course itself remains in English. This is responsive Chromium coverage, not a native-device or three-engine result. Initial harness receipts are retained: readiness needed to handle two loading elements, and graph navigation correctly opens an embedded catalogue detail rather than the separate window first assumed by the check. Both assertions were corrected to match the maintained navigation contract.
 
@@ -1505,7 +1754,7 @@ Local compiled Chromium checks cover 32 project documents, 24 live-site launch j
 
 The first publication attempt, [workflow `39417729640`](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/39417729640), stopped before deployment. Its full crawl passed 966 journeys, including all 240 demo/live-site journeys, but eight independent COVERD application checks still expected the removed related-application button. The fixture now opens that retained desktop section through its declared route and still checks all six review dimensions, evidence editing, JSON export, reset and keyboard close. All eight affected compiled profiles pass, and the changed script passes lint. No application assertion or required check family was removed. The failed CI receipt remains in the runner’s verified archive and a bounded diagnostic is retained with this task.
 
-Application revision `5762f506adabb489ea9a11185319d2bdd2c81f2b` passed the complete verification and production jobs in [protected workflow `39419253862`](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/39419253862). The [Parliamo project](https://me.samuelzhang.co.uk/en-gb/projects?project=parliamo-italian-learning), YASA and COVERD now expose their real websites through the black launch control. The later STUDY-RL integration and documentation through `f0023bd` preserve this behavior; [workflow `39448101122`](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/39448101122) also passed. This closeout fast-forwarded its isolated worktree to that remote revision before publishing documentation and did not change application files.
+Application revision `5762f506adabb489ea9a11185319d2bdd2c81f2b` passed the complete verification and production jobs in [protected workflow `39419253862`](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/39419253862). The [Parliamo project](https://samuelzhang.dev/en-gb/projects?project=parliamo-italian-learning), YASA and COVERD now expose their real websites through the black launch control. The later STUDY-RL integration and documentation through `f0023bd` preserve this behavior; [workflow `39448101122`](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/39448101122) also passed. This closeout fast-forwarded its isolated worktree to that remote revision before publishing documentation and did not change application files.
 
 Public Chromium acceptance covers all **88 scoped journeys**: 32 project documents, 24 live-site launches, eight retained VideoMate demos, sixteen workbook readers and eight independent COVERD application journeys, across four locales at desktop and 320px. The first pass completed 87 journeys; a Cloudflare analytics `ERR_NETWORK_CHANGED` interrupted one English-US 320px VideoMate journey, which passes its targeted recheck. All **24 phone profiles** pass across the three websites, four locales and 320/390px viewports. The initial phone run passed 21 profiles before seven interrupted stylesheet requests left the Traditional Chinese 390px COVERD page unstyled; that profile and the two unreached profiles pass the targeted recheck. Each of the seven recovered stylesheets returns 200 in Chromium and matches the compiled bytes exactly. A direct Python HTTP probe received 403 and is retained as a probe limitation. No application change or weakened assertion was needed for these transport failures.
 
@@ -1527,7 +1776,7 @@ Eight additional local Chromium profiles pass all three gallery images, full-siz
 
 The final Mandarin wording polish passed the complete build and eight fresh compiled demo profiles.
 
-[Protected VPS workflow `39414136282`](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/39414136282) passed full verification and production deployment for exact application revision `61a29961bec1b0c90bd3e96eb02531947f9aea00` on 20 October. Local and remote Git trees match `cac7e14c7c5032744015ec195d813806aadd00b4`. The public [project page](https://me.samuelzhang.co.uk/en-gb/projects?project=parliamo-italian-learning) and [interactive demo](https://me.samuelzhang.co.uk/en-gb/projects?project=parliamo-italian-learning&view=demo) serve the academy refresh.
+[Protected VPS workflow `39414136282`](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/39414136282) passed full verification and production deployment for exact application revision `61a29961bec1b0c90bd3e96eb02531947f9aea00` on 20 October. Local and remote Git trees match `cac7e14c7c5032744015ec195d813806aadd00b4`. The public [project page](https://samuelzhang.dev/en-gb/projects?project=parliamo-italian-learning) and [interactive demo](https://samuelzhang.dev/en-gb/projects?project=parliamo-italian-learning&view=demo) serve the academy refresh.
 
 Public HTTPS Chromium checks cover all 32 scoped journeys. The first run passed eight project pages, eight demos and fifteen of sixteen workbook journeys; one Simplified Chinese 320px workbook journey received HTTP 502 for a stylesheet. Both workbook journeys in that locale/width pass on the targeted recheck, and the recovered stylesheet matches the compiled asset byte for byte. The original failure remains in the evidence. Eight further gallery/concept profiles, two actual 320×240 demo windows and the graph/workbook/history/export journey pass. All four project routes return 200, and all three public screenshots match their reviewed bytes and SHA-256 hashes. Public desktop, Traditional Chinese phone, resized-window and workbook screenshots were directly inspected. Browser coverage has the same limits stated above.
 
@@ -1547,7 +1796,7 @@ The first release attempt, [`39137206356`](https://github.com/samuel-zhang01/sam
 
 [Protected VPS workflow `39137925641`](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/39137925641) passed both full verification and deployment for exact application revision `4645673967d0de067826614566a01d98a7e84e52`. Strict authenticated SSH confirms that revision in both the VPS release receipt and the active container image label, with `healthy` status and seven canary plus seven active-release checks. The learning portal’s static release remains `20261018T141815Z`; its public JavaScript/CSS match the reviewed source build, its retired progress API returns 404, and [source CI `39135459279`](https://github.com/samuel-zhang01/Italian-Learning-Portal/actions/runs/39135459279) passes for `5fd6fdf`.
 
-Eight further public HTTPS Chromium profiles pass the same four-locale desktop/320px gallery, lesson, review and reset journeys. The public graph/PDF/real-window-resize journey also passes. All four [project routes](https://me.samuelzhang.co.uk/en-gb/projects?project=parliamo-italian-learning) return 200, and both public screenshot responses match their reviewed SHA-256 hashes and byte sizes. Public desktop and narrow Mandarin screenshots were directly inspected. The local and public checks do not claim native browser zoom or Firefox/WebKit coverage.
+Eight further public HTTPS Chromium profiles pass the same four-locale desktop/320px gallery, lesson, review and reset journeys. The public graph/PDF/real-window-resize journey also passes. All four [project routes](https://samuelzhang.dev/en-gb/projects?project=parliamo-italian-learning) return 200, and both public screenshot responses match their reviewed SHA-256 hashes and byte sizes. Public desktop and narrow Mandarin screenshots were directly inspected. The local and public checks do not claim native browser zoom or Firefox/WebKit coverage.
 
 All 97 task evidence files, including initial failures, targeted maintained-crawler receipts, local/public screenshots, served-asset hashes and the selected VPS release metadata, are read-back/hash verified in `~/.local/share/samuel-homepage/review-archive/parliamo-daily-complete-20261018.tar.gz` (SHA-256 `2920f4f0d1794c836b60c0f2159ae04551eeee31118cc0a2910b7240b7aafb46`), with an adjacent member manifest. Owned temporary previews and review files are removed after archival. The final documentation-only commit changes no application or build inputs.
 

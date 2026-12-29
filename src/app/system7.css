@@ -14,7 +14,7 @@
   --s7-relief-raised: inset 1px 1px 0 var(--s7-highlight), inset -1px -1px 0 var(--s7-edge);
   --s7-relief-inset: inset 1px 1px 0 var(--s7-edge), inset -1px -1px 0 var(--s7-highlight);
   --s7-frame-well: 1px 1px 0 var(--s7-highlight), -1px -1px 0 var(--s7-edge);
-  --s7-title-lines: repeating-linear-gradient(to bottom, var(--s7-highlight) 0 1px, var(--s7-edge) 1px 2px, var(--s7-raised) 2px 4px);
+  --s7-title-lines: repeating-linear-gradient(to bottom, var(--s7-highlight) 0 1px, var(--s7-edge) 1px 2px, var(--s7-raised) 2px 3px);
   --s7-popup-shadow: 3px 3px 0 rgb(0 0 0 / 35%);
   --s7-muted: #555;
   --s7-selection: #11177a;
@@ -48,7 +48,7 @@
   --s7-font-ui: Chicago, Geneva, "Lucida Grande", Helvetica, Arial, sans-serif;
   --s7-font-text: Geneva, "Lucida Grande", Helvetica, Arial, sans-serif;
   --s7-font-mono: Monaco, "Courier New", Courier, monospace;
-  --s7-action: #11177a;
+  --s7-action: var(--s7-selection);
   --s7-action-hover: #080d54;
   --s7-action-edge: #080d54;
   --s7-action-soft: #ecece6;
@@ -68,6 +68,55 @@
   font-size: var(--s7-text);
   line-height: 1.55;
   letter-spacing: normal;
+}
+
+/* Application headings sit on the paper inside the window. The title bar
+   stays text-only and keeps the larger drag target. */
+.s7-app-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 3px double var(--s7-ink);
+  color: var(--s7-ink);
+  background: var(--s7-info-soft);
+  text-wrap: pretty;
+}
+
+.s7-app-heading > :is(div, span) { min-width: 0; }
+.s7-app-heading > span[aria-hidden="true"] {
+  width: var(--s7-icon-desktop);
+  height: var(--s7-icon-desktop);
+}
+
+.s7-app-heading :is(h1, h3) {
+  margin: 0;
+  font: 700 var(--s7-title)/1.25 var(--s7-font-text);
+  text-wrap: balance;
+}
+
+.s7-app-heading:has(> :is(.mac-button, .s7-button)) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+@container (max-width: 600px) {
+  .s7-app-heading,
+  .s7-app-heading:has(> :is(.mac-button, .s7-button)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 12px;
+  }
+  .s7-app-heading > :is(.mac-button, .s7-button) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 44px;
+  }
+}
+
+@container (max-width: 420px) {
+  .s7-app-heading :is(h1, h3) { font-size: var(--s7-heading); }
 }
 
 :is(.s7-button, .mac-button),
@@ -148,6 +197,44 @@
   padding: 5px;
 }
 
+/* Keep the operating system's controls in high contrast mode. The label
+   supplies the hit area independently of the size of the mark. */
+.s7-choices input:is([type="checkbox"], [type="radio"]) {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+@media (forced-colors: none) {
+  .s7-choices input:is([type="checkbox"], [type="radio"]) {
+    appearance: none;
+    border: 1px solid var(--s7-ink);
+    border-radius: 0;
+    color: var(--s7-selection);
+    background: var(--s7-paper);
+    box-shadow: inset 1px 1px var(--s7-shadow);
+  }
+
+  .s7-choices input[type="checkbox"]:checked {
+    background-image:
+      linear-gradient(45deg, transparent 43%, currentColor 43% 57%, transparent 57%),
+      linear-gradient(-45deg, transparent 43%, currentColor 43% 57%, transparent 57%);
+  }
+
+  .s7-choices input[type="radio"] { border-radius: 50%; }
+  .s7-choices input[type="radio"]:checked {
+    background-image: radial-gradient(circle, currentColor 0 4px, transparent 4.5px);
+  }
+}
+
+.s7-choices input:is([type="checkbox"], [type="radio"]):disabled {
+  color: var(--s7-muted);
+  border-color: var(--s7-edge);
+  cursor: default;
+}
 
 :is(.s7-button, .mac-button):focus-visible,
 .s7-tab:focus-visible,
@@ -245,6 +332,62 @@
   border: 1px solid var(--s7-edge);
   background: var(--s7-paper);
   box-shadow: var(--s7-relief-inset), var(--s7-frame-well);
+}
+
+/* Style native scrollbars only where a mouse has room for a permanent track.
+   Non-auto scrollbar-color takes precedence over the part selectors in Blink. */
+@media (min-width: 721px) and (min-height: 521px) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .s7-scroll { scrollbar-color: var(--s7-muted) var(--s7-chrome); }
+  @supports selector(::-webkit-scrollbar) {
+    .s7-scroll { scrollbar-color: auto; }
+    .s7-scroll::-webkit-scrollbar { width: 16px; height: 16px; }
+    .s7-scroll::-webkit-scrollbar-track {
+      background: repeating-conic-gradient(var(--s7-paper) 0 25%, var(--s7-shadow) 0 50%) 0 / 2px 2px;
+    }
+    .s7-scroll::-webkit-scrollbar-track:vertical { border-left: 1px solid var(--s7-ink); }
+    .s7-scroll::-webkit-scrollbar-track:horizontal { border-top: 1px solid var(--s7-ink); }
+
+    .s7-scroll::-webkit-scrollbar-thumb,
+    .s7-scroll::-webkit-scrollbar-button:single-button:vertical {
+      border: 1px solid var(--s7-ink);
+      background-color: var(--s7-chrome);
+      box-shadow: var(--s7-relief-raised);
+    }
+    .s7-scroll::-webkit-scrollbar-thumb {
+      min-width: 28px;
+      min-height: 28px;
+      background-image: var(--s7-title-lines);
+      background-position: center;
+      background-size: 8px 9px;
+      background-repeat: no-repeat;
+    }
+    .s7-scroll::-webkit-scrollbar-thumb:hover { background-color: var(--s7-raised); }
+    .s7-scroll::-webkit-scrollbar-thumb:active {
+      background-color: var(--s7-recess);
+      box-shadow: var(--s7-relief-inset);
+    }
+    .s7-scroll::-webkit-scrollbar-button:single-button:vertical {
+      display: block;
+      height: 16px;
+      background-position: 50% 5px;
+      background-size: 10px 5px;
+      background-repeat: no-repeat;
+    }
+    .s7-scroll::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: conic-gradient(from 135deg at 50% 0%, var(--s7-selection) 90deg, transparent 90deg);
+    }
+    .s7-scroll::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: conic-gradient(from -45deg at 50% 100%, var(--s7-selection) 90deg, transparent 90deg);
+    }
+    .s7-scroll::-webkit-scrollbar-button:single-button:vertical:active {
+      background-color: var(--s7-recess);
+      box-shadow: var(--s7-relief-inset);
+    }
+    /* The 24px resize grip overlaps the inner window by 22px. */
+    .mac-window:not(.is-maximized) > .s7-scroll::-webkit-scrollbar-button:single-button:vertical:increment {
+      height: 38px;
+    }
+  }
 }
 
 .s7-title,

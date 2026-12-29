@@ -147,16 +147,10 @@ const VideoMateStudio = dynamic(
   () => import("./VideoMateStudio").then((module) => module.VideoMateStudio),
   { loading: DemoLoading },
 );
-const UltraConvertStudio = dynamic(
-  () => import("./UltraConvertStudio").then((module) => module.UltraConvertStudio),
-  { loading: DemoLoading },
-);
-
 // Search reads this registry for embedded demos. Website examples stay build-only.
 const demoComponents: Record<EmbeddedProjectDemoId, ComponentType<{ locale?: Locale }>> = {
   "regionspoof-uk": RegionSpoofStudio,
   "videomate": VideoMateStudio,
-  "ultra-convert": UltraConvertStudio,
   "bandits": BanditStudio,
   "finance": FinanceStudio,
   "insurance-matching": InsuranceMatchingDemo,

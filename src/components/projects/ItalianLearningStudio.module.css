@@ -10,7 +10,6 @@
 .studio input:not([type="checkbox"]):not([type="radio"]), .studio textarea { font: inherit; width: 100%; max-width: 100%; padding: 10px; border: 1px solid var(--s7-edge); background: var(--s7-paper); color: var(--s7-ink); border-radius: 0; box-shadow: inset 1px 1px 0 var(--s7-shadow); }
 .studio textarea { resize: vertical; margin: 10px 0; }
 .studio input:focus-visible, .studio textarea:focus-visible { outline: 2px solid var(--s7-action); outline-offset: 2px; }
-.studio input[type="checkbox"], .studio input[type="radio"] { width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--s7-selection); }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 12px 0; }
 .choices legend { font-weight: bold; margin-bottom: 4px; }
 .choices label, .check { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }

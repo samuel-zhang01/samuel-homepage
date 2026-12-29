@@ -63,8 +63,6 @@
 .searchRow { display: flex; gap: 10px; }
 .searchRow > button { flex: 0 0 auto; white-space: nowrap; }
 .detailToggle { display: flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; cursor: pointer; }
-.detailToggle input { appearance: none; width: 16px; height: 16px; flex: 0 0 16px; margin: 0; border: 1px solid #111; border-radius: 0; background: #fff; }
-.detailToggle input:checked { background: linear-gradient(45deg, transparent 42%, #111 43% 57%, transparent 58%), linear-gradient(-45deg, transparent 42%, #111 43% 57%, transparent 58%), #fff; }
 .detailToggle input:focus-visible { outline: 2px dotted #11177a; outline-offset: 3px; }
 .detailHelp { margin: 0; color: #454545; font-size: var(--s7-small); }
 .indexStatus { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: var(--s7-small); }
@@ -160,6 +158,5 @@
   .finder { border-color: CanvasText; box-shadow: none; }
   .titlebar { background: Canvas; }
   .results button[aria-selected="true"] { color: HighlightText; background: Highlight; forced-color-adjust: none; }
-  .detailToggle input:checked { appearance: auto; }
   .finder button:disabled { color: GrayText; opacity: 1; }
 }

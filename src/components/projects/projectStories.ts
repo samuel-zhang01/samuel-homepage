@@ -23,7 +23,7 @@ export const projectStories: Record<ProjectDemoId, ProjectStory> = {
   "problem": "I started with a folder full of HEIC photos and needed PNGs and JPEGs. Later, I kept hitting the same snag with voice notes before sending them to my transcription app. I wanted to queue different formats together in Finder.",
   "contribution": "I built a Mac app that sorts a mixed Finder selection into one queue, shows which formats each file can use and gives me a chance to check the destination. I added reusable rules for conversions I do every week.",
   "pipeline": "Finder selection → recognise file categories → choose formats → review destinations → create separate converted files",
-  "walkthrough": "Change the puzzle rule, save it and drop a new example file into the watched folder. Reorder Convert and Rename to see why action order matters. Try Finder actions, or convert and download an image in the image tab."
+  "walkthrough": "Choose “Try Convert Here” on the UltraConvert site to follow a sample batch from Finder to the converted files."
 },
   "videomate": {
     problem: "I dug out an old hard drive and found terabytes of footage I’d shot for film class. I’d used several cameras, and some clips no longer played properly. I wanted to work through the collection without opening and repairing every file by hand.",

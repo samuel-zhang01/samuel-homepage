@@ -1,8 +1,9 @@
 "use client";
 
+import { portfolioOrigin } from "@/lib/siteOrigin";
 import { getProjectText } from "@/lib/projectNarrative";
 
-import { useContext, useState, type MouseEvent } from "react";
+import { useContext, useState, type MouseEvent, type PointerEvent } from "react";
 import { projects, hasEmbeddedProjectDemo, type Project } from "@/data/projects";
 import { localeSlug, type Locale } from "@/lib/i18n";
 import { projectText, type ProjectCopyTable } from "@/lib/projectCopy";
@@ -51,6 +52,19 @@ const copy = {
   "View full screenshot": ["查看完整截图", "檢視完整截圖"],
 } satisfies ProjectCopyTable;
 
+// Native :active can linger after dragging a link, or never start on touch.
+// Reflect the press only. The browser still handles clicks, key presses and drags.
+function reflectPress({ currentTarget, type, isPrimary, button }: PointerEvent<HTMLElement>) {
+  if (isPrimary) currentTarget.toggleAttribute("data-held", type === "pointerdown" && button === 0);
+}
+
+const launchFeedback = {
+  onPointerDown: reflectPress,
+  onPointerUp: reflectPress,
+  onPointerCancel: reflectPress,
+  onPointerLeave: reflectPress,
+};
+
 type SystemApp = NonNullable<Project["systemApp"]> | "sidequest";
 export default function ProjectDocument({ slug, locale, onOpenApp, onOpenProject, onBack, onGraph, embedded = false, active = true }: {
   slug: string; locale: Locale; onOpenApp: (id: SystemApp) => void;
@@ -78,16 +92,16 @@ export default function ProjectDocument({ slug, locale, onOpenApp, onOpenProject
   };
   const openDemo = () => openActivity?.({ slug, kind: "demo" });
   const share = async () => {
-    const url = new URL(`/${localeSlug(locale)}/projects?project=${encodeURIComponent(slug)}`, window.location.origin).href;
+    const url = new URL(`/${localeSlug(locale)}/projects?project=${encodeURIComponent(slug)}`, portfolioOrigin(window.location)).href;
     try { await navigator.clipboard.writeText(url); setShareFallback(""); setShareStatus("Link copied"); }
     catch { setShareFallback(url); setShareStatus("Copy this address"); }
   };
   if (!project) return null;
   return <ProjectLocaleProvider locale={locale}><article className={`system7-project ${styles.document}`} data-embedded={embedded} lang={locale}>
     <nav className={`s7-toolbar s7-action-row ${styles.toolbar}`} aria-label={t("Project navigation")}>
-      {project.websiteUrl && <a className={`s7-button is-primary ${styles.launchAction}`} href={project.websiteUrl} target="_blank" rel="noopener noreferrer">{t("Open live website")} ↗</a>}
-      {hasDemo && <button className={`s7-button is-primary ${styles.launchAction}`} onClick={openDemo} title={t("Opens in a desktop window")}>{t("Open interactive demo")} ↗</button>}
-      {hasLiveApp && <button className={`s7-button is-primary ${hasDemo ? "" : styles.launchAction}`} onClick={() => onOpenApp(project.systemApp!)} title={t("Opens in a desktop window")}>{t("Open application")} ↗</button>}
+      {project.websiteUrl && <a {...launchFeedback} className={`s7-button is-primary ${styles.launchAction}`} href={project.websiteUrl} target="_blank" rel="noopener noreferrer">{t("Open live website")} ↗</a>}
+      {hasDemo && <button {...launchFeedback} className={`s7-button is-primary ${styles.launchAction}`} onClick={openDemo} title={t("Opens in a desktop window")}>{t("Open interactive demo")} ↗</button>}
+      {hasLiveApp && <button {...launchFeedback} className={`s7-button is-primary ${hasDemo ? "" : styles.launchAction}`} onClick={() => onOpenApp(project.systemApp!)} title={t("Opens in a desktop window")}>{t("Open application")} ↗</button>}
       {project.downloadUrl && <a className={`s7-button ${project.demo || hasLiveApp || project.websiteUrl ? "" : "is-primary"}`} href={project.downloadUrl} target="_blank" rel="noopener noreferrer">{project.downloadLabel ? getProjectText(locale, project.downloadLabel) : t("Download app")} ↗</a>}
       {primaryPdf && <button className="s7-button is-primary" onClick={() => openActivity?.({ slug, kind: "pdf", artifactHref: primaryPdf.href })} title={getProjectText(locale, primaryPdf.label)}>{t(slug === "growmat" ? "Open showcase PDF" : "Open PDF")} ↗</button>}
       <button className={`s7-button ${embedded ? styles.backToList : ""}`} onClick={onBack}>← {t(embedded ? "Back to list" : "All projects")}</button>
@@ -95,24 +109,31 @@ export default function ProjectDocument({ slug, locale, onOpenApp, onOpenProject
     </nav>
     {shareFallback && <label className={styles.shareFallback}>{t("Project link")}<input readOnly value={shareFallback} onFocus={event => event.target.select()} /></label>}
     <header className={styles.header}>
-      <p className={styles.context}>{getProjectText(locale, project.area)} · {project.year === "ONGOING" ? t("Ongoing") : project.year}</p>
-      <div className={styles.titleRow}><ProjectArtwork project={project} /><h1>{getProjectText(locale, project.title)}</h1></div>
+      <div className={styles.titleRow}>
+        <ProjectArtwork project={project} />
+        <div>
+          <h1>{getProjectText(locale, project.title)}</h1>
+          <p className={styles.context}>{getProjectText(locale, project.area)} · {project.year === "ONGOING" ? t("Ongoing") : project.year}</p>
+        </div>
+      </div>
       <p className={styles.summary}>{getProjectText(locale, project.summary)}</p>
       {parent && <a className={styles.parentLink} href={hrefFor(parent.slug)} onClick={(event) => follow(event, parent.slug)}>
         {projectText(locale, copy, "Part of {project}", { project: getProjectText(locale, parent.title) })}
       </a>}
     </header>
-    <ProjectStoryIntro project={project} locale={locale} />
-    <div className={styles.preview}><ProjectVisualShowcase key={slug} project={project} locale={locale} active={active} /></div>
-    {chapters.length > 0 && <nav className={styles.chapters} aria-label={t("Chapters")}>
-      <h2>{t("Chapters")}</h2>
-      <ul>{chapters.map(chapter => <li key={chapter.slug}><a href={hrefFor(chapter.slug)} onClick={(event) => follow(event, chapter.slug)}>
-        <ProjectArtwork project={chapter} compact />
-        <span><strong>{getProjectText(locale, chapter.title)}</strong><span>{getProjectText(locale, chapter.summary)}</span></span>
-        <span aria-hidden="true">›</span>
-      </a></li>)}</ul>
-    </nav>}
-    <ProjectCaseBrief project={project} locale={locale} onExplore={hasDemo ? openDemo : undefined} />
+    <div className={project.websiteUrl && project.preview?.gallery ? styles.productBody : undefined}>
+      <div><ProjectStoryIntro project={project} locale={locale} /></div>
+      <div className={styles.preview}><ProjectVisualShowcase key={slug} project={project} locale={locale} active={active} /></div>
+      {chapters.length > 0 && <nav className={styles.chapters} aria-label={t("Chapters")}>
+        <h2>{t("Chapters")}</h2>
+        <ul>{chapters.map(chapter => <li key={chapter.slug}><a href={hrefFor(chapter.slug)} onClick={(event) => follow(event, chapter.slug)}>
+          <ProjectArtwork project={chapter} compact />
+          <span><strong>{getProjectText(locale, chapter.title)}</strong><span>{getProjectText(locale, chapter.summary)}</span></span>
+          <span aria-hidden="true">›</span>
+        </a></li>)}</ul>
+      </nav>}
+      <ProjectCaseBrief project={project} locale={locale} onExplore={hasDemo ? openDemo : undefined} />
+    </div>
     {(hasReadingLinks || project.tools.length > 0) && <section className={styles.resources}>
       <h2>{t(hasReadingLinks ? "Read more" : "Built with")}</h2>
       {hasReadingLinks && <ul className={styles.materials}>

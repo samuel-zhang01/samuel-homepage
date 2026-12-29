@@ -44,14 +44,14 @@ export function DemoWindow({
   return (
     <section className={`system7-project ${styles.demoWindow} ${className}`} data-locale={locale} aria-label={`${t(title)} — ${t("interactive demo")}`}>
       <header className={styles.demoHeader}>
-        <div>
-          <span className={styles.eyebrow}>{t(appName)}</span>
-          <h2>{t(title)}</h2>
+        <div className={styles.infoStrip}>
+          <strong>{t(appName)}</strong>
+          <span className={`${styles.status} ${styles[statusTone]}`}>
+            <span aria-hidden="true" />
+            {t(status)}
+          </span>
         </div>
-        <span className={`${styles.statusBadge} ${styles[statusTone]}`}>
-          <span aria-hidden="true" />
-          {t(status)}
-        </span>
+        <h2>{t(title)}</h2>
       </header>
       <section className={styles.demoContract} lang={locale} aria-labelledby={guidanceId}>
         <h3 id={guidanceId} className={styles.srOnly}>{t("What this shows")}</h3>

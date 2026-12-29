@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 const outputRoot = resolve(process.cwd(), process.argv[2] || process.env.NEXT_DIST_DIR?.trim() || ".next");
 const staticRoot = join(outputRoot, "static");
 const standaloneRoot = join(outputRoot, "standalone");
-// Ultra Convert, COVERD and the secret universe each add a lazy script/style pair.
+// COVERD and the secret universe each add a lazy script/style pair.
 // The shared 42-project visual overview adds one lazy script/style pair.
 // The secret's two files load only on discovery; byte/initial-load limits stay fixed.
 // Browser View's removed simulation releases its lazy script/style allocation.

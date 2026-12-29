@@ -13,34 +13,43 @@
 .activity[data-kind="pdf"] { height: 100%; min-height: 0; overflow: hidden; }
 .activity[data-active="false"] * { animation-play-state: paused !important; }
 
-.toolbar {
+.activity .toolbar {
   position: sticky;
   top: 0;
   z-index: 5;
-  display: flex;
   flex: 0 0 auto;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--s7-edge);
-  background: var(--s7-chrome);
-  box-shadow: var(--s7-relief-raised);
+  padding: 8px 12px;
 }
 
-.activity .toolbar > :is(button, a) { min-height: 44px; }
 .shortBackLabel { display: none; }
 .toolbar svg { flex: 0 0 auto; }
 
+/* The demo window already carries this name. Keep its heading for navigation.
+   A PDF can have a distinct document title, so show that on wide screens. */
 .title {
-  flex: 1 1 180px;
-  min-width: 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
-  padding-inline: 4px;
-  font-size: var(--s7-text);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
+@container project-activity (width > 620px) {
+  .activity[data-kind="pdf"] .title {
+    position: static;
+    flex: 1 1 180px;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    padding-inline: 4px;
+    overflow: visible;
+    clip-path: none;
+    font-size: var(--s7-text);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
+.activity[data-kind="demo"] .shareButton { margin-inline-start: auto; }
 
 .shareStatus { flex-basis: 100%; margin: 0; font-size: var(--s7-small); line-height: 1.4; }
 .shareFallback { display: flex; flex: 1 0 100%; min-width: 0; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--s7-small); }
@@ -57,12 +66,9 @@
 .loading { display: grid; min-height: 160px; flex: 1; place-content: center; margin: 0; padding: 24px; text-align: center; }
 
 @container project-activity (max-width: 620px) {
-  .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 8px; }
+  .activity .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 8px; }
   .activity[data-kind="pdf"] .toolbar { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) 44px; }
-  /* The full name remains in the window title and accessible heading. Avoid
-     repeating it as a tall toolbar row on a narrow working surface. */
-  .title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .activity .toolbar > :is(button, a) { padding-inline: 6px; }
+  .activity .toolbar > :is(button, a) { min-height: 44px; padding-inline: 6px; }
   .backButton, .shareButton { width: 100%; }
   .fullBackLabel, .downloadLabel { display: none; }
   .shortBackLabel { display: inline; }

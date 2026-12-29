@@ -1,5 +1,6 @@
 "use client";
 
+import { portfolioOrigin } from "@/lib/siteOrigin";
 import dynamic from "next/dynamic";
 import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { projects, isInteractiveProject } from "@/data/projects";
@@ -689,7 +690,15 @@ export function KnowledgeGraph({ active, locale, initialNode, onSelectionChange,
   const candidateNodes = query.trim() ? searchResults : selected ? neighbours.map((entry) => entry.node) : graph.nodes.filter((node) => node.kind === "topic");
   const listNodes = [...new Map(candidateNodes.map(node => [node.id, node])).values()].sort((a, b) => Number(b.kind === "project") - Number(a.kind === "project"));
   function browseConnections() { setResultLimit(graph.nodes.length); requestAnimationFrame(() => navigatorRef.current?.scrollIntoView({ block: "nearest" })); }
-  async function share() { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); } catch { setCopied(false); } }
+  async function share() {
+    const { pathname, search, hash } = window.location;
+    try {
+      await navigator.clipboard.writeText(portfolioOrigin(window.location) + pathname + search + hash);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
   function exportGraph() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(graph, null, 2)], { type: "application/json" }));
     const link = document.createElement("a"); link.href = url; link.download = "samuel-knowledge-graph.json"; link.click();
@@ -709,7 +718,12 @@ export function KnowledgeGraph({ active, locale, initialNode, onSelectionChange,
     </nav>
     <div className={styles.workspace}>
       <div className={styles.visual}>
-        <nav className={styles.breadcrumb} aria-label={t("Exploration path")}><button onClick={reset}>{t("All work")}</button>{trail.map((id, index) => <span key={id}><span aria-hidden="true">›</span><button aria-current={index === trail.length - 1 ? "location" : undefined} onClick={() => { select(id, false); setTrail(trail.slice(0, index + 1)); }}>{t(nodeById.get(id)!.shortLabel)}</button></span>)}</nav>
+        {trail.length > 0 && (
+          <nav className={styles.breadcrumb} aria-label={t("Exploration path")}>
+            <button onClick={reset}>{t("All work")}</button>
+            {trail.map((id, index) => <span key={id}><span aria-hidden="true">›</span><button aria-current={index === trail.length - 1 ? "location" : undefined} onClick={() => { select(id, false); setTrail(trail.slice(0, index + 1)); }}>{t(nodeById.get(id)!.shortLabel)}</button></span>)}
+          </nav>
+        )}
         <div role="group" className={styles.toolbar} aria-label={t("Map controls")}>
           <div role="group" aria-label={t("Projection")}><button className="mac-button" aria-label={t("3D view")} aria-pressed={!flat} onClick={() => setFlat(false)}>3D</button><button className="mac-button" aria-label={t("2D view")} aria-pressed={flat} onClick={() => setFlat(true)}>2D</button></div>
           <div><button className="mac-button" aria-label={t("Zoom out")} onClick={() => setCamera((current) => ({ ...current, zoom: clamp(current.zoom / 1.2, .45, 3.5) }))}>−</button><button className="mac-button" aria-label={t("Zoom in")} onClick={() => setCamera((current) => ({ ...current, zoom: clamp(current.zoom * 1.2, .45, 3.5) }))}>+</button><button className="mac-button" onClick={fit}>{t("Fit view")}</button></div>

@@ -68,7 +68,8 @@ for (const engine of engines) {
           await page.evaluate(() => new Promise(done => requestAnimationFrame(done)));
         }
         await page.waitForFunction(() => document.activeElement === document.querySelector(".apple-menu"));
-        assert.equal(await page.locator(".desktop-icon").count(), 13);
+        assert.equal(await page.locator("button.desktop-icon").count(), 13);
+        assert.equal(await page.locator('a.desktop-icon[href="https://ultraconvert.samuelzhang.dev/"]').count(), 1);
         assert.equal(await page.locator(".desktop-icons").evaluate(node => node.inert), false);
         await page.locator(".apple-menu").click();
         await page.locator('.apple-dropdown [role="menuitem"]').filter({ has: page.locator('[data-system7-frame="folder"]') }).click();

@@ -19,8 +19,11 @@ export default function DesktopSettings({ locale, preferences, onChange, onLocal
   storageAvailable: boolean | null;
 }) {
   const t = (text: string) => projectText(locale, settingsCopy, text);
-  return <div className={`system7-project ${styles.settings}`}>
-    <header className={styles.header}><span className={styles.icon}><System7Icon kind={getApplicationIcon("settings")} /></span><div><h1>{t("Make this desktop yours.")}</h1><p>{t("Appearance, language and comfort controls for this browser.")}</p></div></header>
+  return <div className={`system7-project s7-choices ${styles.settings}`}>
+    <header className="s7-app-heading">
+      <div><h1>{t("Make this desktop yours.")}</h1><p>{t("Appearance, language and comfort controls for this browser.")}</p></div>
+      <span aria-hidden="true"><System7Icon kind={getApplicationIcon("settings")} /></span>
+    </header>
     <fieldset><legend>{t("Desktop pattern")}</legend><div className={styles.patterns}>
       {(["classic", "blue", "paper"] as const).map(pattern => <label key={pattern} className={styles.pattern}>
         <span className={`${styles.sample} desktop-pattern--${pattern}`} aria-hidden="true"><span /></span>

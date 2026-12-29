@@ -75,6 +75,63 @@ async function expectWrites(page, result, label, count, action) {
   assert.equal(after.length, before.length, `${label}: graph selection must not add a Back entry`);
 }
 try {
+  await challenge('Opening a demo preserves a newer focus inside it', '/en-gb/projects?project=regionspoof-uk', async page => {
+    const launch = page.locator('[data-app-id="project"] nav .is-primary').first();
+    await launch.focus();
+    // Hold only the frame requested during activation so the input can
+    // receive focus before the default move to the window's close button.
+    await launch.evaluate(button => {
+      const schedule = window.requestAnimationFrame;
+      const pending = [];
+      window.requestAnimationFrame = callback => pending.push(callback);
+      try { button.click(); }
+      finally { window.requestAnimationFrame = schedule; }
+      window.releaseLaunchFrame = () => pending.forEach(callback => requestAnimationFrame(callback));
+    });
+    const field = page.locator('[data-app-id="projectActivity"].is-active input[type=checkbox]:visible').first();
+    await field.focus();
+    await page.evaluate(() => window.releaseLaunchFrame());
+    await frame(page);
+    assert.ok(await field.evaluate(element => element === document.activeElement));
+    const checked = await field.isChecked();
+    await page.keyboard.press('Space');
+    assert.equal(await field.isChecked(), !checked);
+  });
+  await challenge('History cannot override a newer keyboard destination in Documents', '/en-gb/documents#growmat-showcase', async page => {
+    await page.locator('#growmat-showcase.is-active').waitFor();
+    const previous = page.locator('.documents-library > button:has(+ #growmat-showcase)');
+    await previous.evaluate(button => {
+      document.querySelector('#growmat-showcase').focus();
+      dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+      // Simulate moving to the preceding file before the next paint.
+      button.focus();
+    });
+    await frame(page);
+    assert.ok(await previous.evaluate(button => document.activeElement === button));
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'growmat-showcase');
+  });
+  await challenge('A late project title refresh preserves a pending Back to Documents', '/en-gb/projects?project=parliamo-italian-learning', async (page, result) => {
+    const destination = '/en-gb/documents#italian-reading';
+    const projectTitle = await page.title();
+    // A streamed title must still be corrected while this project owns the path.
+    await page.evaluate(() => { document.title = 'Late title'; });
+    await frame(page);
+    assert.equal(await page.title(), projectTitle);
+
+    // WebKit can expose Back's destination before it dispatches popstate.
+    await page.evaluate(url => {
+      history.replaceState(history.state, '', url);
+      document.title = 'Late title';
+    }, destination);
+    await frame(page);
+    result.pending = await historySnapshot(page);
+    assert.equal(result.pending.url, destination);
+    await page.evaluate(() => dispatchEvent(new PopStateEvent('popstate', { state: history.state })));
+    await page.locator('[data-app-id="documents"].is-active #italian-reading.is-active:focus').waitFor();
+    assert.match(await page.title(), /Documents/);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), origin + '/en-gb/documents');
+  });
   await challenge('Changed graph selections write once; repeated selection, reset and Enter write nothing', '/en-gb/projects?view=map', async (page, result) => {
     const subjects = topics(page).getByRole('button');
     await expectWrites(page, result, 'First subject', 1, () => subjects.nth(1).click());

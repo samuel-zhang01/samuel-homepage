@@ -1,9 +1,54 @@
 # Continue here
 
+## Project shortcuts on the desktop — 29 December 2026
+
+UltraConvert is the first catalogue shortcut after the 13 built-in apps.
+Set `desktopShortcut: true` on another project in `src/data/projects.ts`
+to add it in catalogue order. A website opens directly in a new tab.
+Without a website, the link uses the localised article route. Reuse each
+project’s canonical icon and a short, translated caption. The launcher grid
+adjusts its column count as the collection grows. The latest build is local.
+See the [shortcut checks](docs/VERIFICATION.md#project-shortcuts-on-the-desktop--29-december-2026).
+
+## UltraConvert and the portfolio domain — 29 December 2026
+
+[UltraConvert](https://ultraconvert.samuelzhang.dev/) now opens from the
+primary website button. Its former `view=demo` URLs redirect there directly.
+Keep the overview, Mac download, repository and existing project slug.
+The old studio is a build-time search source only. The catalogue now has
+five website launches and 23 embedded demos.
+
+Use [samuelzhang.dev](https://samuelzhang.dev) for public links and canonical
+metadata. The legacy host remains valid for incoming requests. All four
+CV sources, PDFs, cache versions and integrity checks were updated together.
+The changes passed [local verification](docs/VERIFICATION.md#ultraconvert-and-the-portfolio-domain--29-december-2026)
+and have not been deployed.
+
+## System 7 desktop and projects — 29 December 2026
+
+The local working tree based on `ea56580` has an adaptive grid for all 13
+desktop icons, captions directly on the wallpaper and an empty-desktop help
+balloon. Keep the existing 48px and 32px subject artwork, 14px stripe band,
+navy selection and hard shadows. Use the Desk Accessories heading and its
+three balanced rows as the directory reference. Skills uses aligned disclosure
+rows. Documents has larger file icons and a wrapped title. COVERD shows all
+six review topics before playback. Live website buttons keep their
+52px black face. Internal launch buttons use the outlined white face.
+
+See the [design benchmark](docs/SYSTEM7_DESIGN_BENCHMARK.md#desktop-and-menu-details)
+and [verification record](docs/VERIFICATION.md#system-7-desktop-and-projects--29-december-2026).
+Run `npm run check:design` against a compiled preview with the external
+Playwright installation. Keep the history tests for the delayed WebKit title
+refresh, keyboard focus after Forward to a cited file, and the first focus
+move inside a new demo. Review the empty desktop and the full window at
+320px, 721px and laptop sizes. Keep the launcher names directly on the
+wallpaper as requested after the first preview.
+These changes have not been deployed.
+
 ## RegionSpoof UK — 29 December 2026
 
-The [project](https://me.samuelzhang.co.uk/en-gb/projects?project=regionspoof-uk)
-and [interactive comparison](https://me.samuelzhang.co.uk/en-gb/projects?project=regionspoof-uk&view=demo)
+The [project](https://samuelzhang.dev/en-gb/projects?project=regionspoof-uk)
+and [interactive comparison](https://samuelzhang.dev/en-gb/projects?project=regionspoof-uk&view=demo)
 went live in application revision `0973a3f`. The
 [protected workflow](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/52450276372)
 passed at 04:52 UTC. All four locales and the reviewed icon passed the
@@ -24,7 +69,7 @@ cover the evidence, security trade-off, graph and three-engine browser review.
 ## Desktop performance and project delivery — 26 December 2026
 
 The protected release of `fa86fcd` went live on
-[me.samuelzhang.co.uk](https://me.samuelzhang.co.uk), `samuelzhang.dev`
+`me.samuelzhang.co.uk`, [samuelzhang.dev](https://samuelzhang.dev)
 and `www.samuelzhang.dev`. The production check at 05:24 UTC on
 26 December 2026 matched the running image to the release. The rollback
 image was `0836f15`. The application has no mounted data volumes.

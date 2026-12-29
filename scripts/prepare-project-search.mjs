@@ -224,6 +224,7 @@ async function componentText(path, name, output, visited, provenance) {
 
 // These examples supply search text, but visitors open the published sites.
 const websiteSearchSources = {
+  "ultra-convert": ["src/components/projects/UltraConvertStudio.tsx", "UltraConvertStudio"],
   "cv-keywords": ["src/components/projects/CvKeywordStudio.tsx", "CvKeywordStudio"],
   "scheduling": ["src/components/projects/SchedulingStudio.tsx", "SchedulingStudio"],
   "rl-atlas": ["src/components/projects/RlAtlasDemo.tsx", "RlAtlasDemo"],

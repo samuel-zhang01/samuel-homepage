@@ -11,22 +11,22 @@ export const localeCvAssets: Record<Locale, { title: string; meta: string; src: 
   "en-GB": {
     title: "Samuel Zhang — Applied AI CV",
     meta: "AI roles · 2 pages · English (UK)",
-    src: "/Samuel-Zhang-Applied-AI-CV.pdf?v=6fc3907c",
+    src: "/Samuel-Zhang-Applied-AI-CV.pdf?v=0aadb689",
   },
   "en-US": {
     title: "Samuel Zhang — Applied AI Resume",
     meta: "AI roles · 2 pages · English (US)",
-    src: "/Samuel-Zhang-Applied-AI-CV-en-US.pdf?v=50d3d6d8",
+    src: "/Samuel-Zhang-Applied-AI-CV-en-US.pdf?v=75ab3985",
   },
   "zh-CN": {
     title: "Samuel Zhang — 应用人工智能简历",
     meta: "人工智能岗位 · 2 页 · 简体中文",
-    src: "/Samuel-Zhang-Applied-AI-CV-zh-CN.pdf?v=fa891f04",
+    src: "/Samuel-Zhang-Applied-AI-CV-zh-CN.pdf?v=45d0bc9f",
   },
   "zh-TW": {
     title: "Samuel Zhang — 應用人工智慧履歷",
     meta: "人工智慧職位 · 2 頁 · 繁體中文",
-    src: "/Samuel-Zhang-Applied-AI-CV-zh-TW.pdf?v=781ddde9",
+    src: "/Samuel-Zhang-Applied-AI-CV-zh-TW.pdf?v=cc7392a4",
   },
 };
 
@@ -200,6 +200,7 @@ const zhCN: Record<string, string> = {
   "Edit": "编辑",
   "View": "显示",
   "Special": "特别",
+  "Ctrl+K / ⌘K": "Ctrl+K 或 ⌘K",
   "Open Documents…": "打开文档…",
   "Close Window": "关闭窗口",
   "Undo": "撤销",
@@ -615,7 +616,7 @@ const zhCN: Record<string, string> = {
   "SCDF 1st Division HQ Wall of Fame": "新加坡民防部队第一师总部荣誉榜",
   "EARCOS Global Citizenship Award": "EARCOS 全球公民奖",
 
-  "Applied AI Engineer · Product Builder · Founder": "应用人工智能工程师 · 产品构建者 · 创始人",
+  "Applied AI Engineer, Product Builder, Founder": "应用人工智能工程师、产品构建者、创始人",
   "Current": "当前经历",
   "Stealth Startup": "未公开的初创公司",
   "Pfizer": "辉瑞",

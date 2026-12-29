@@ -48,18 +48,34 @@ export default function CoverdWorkflow({ locale }: { locale: Locale }) {
   };
   return <ProjectCopy copy={coverdWorkflowCopy} locale={locale}><section className={styles.workbench}>
     <header><h4>Try an application review</h4><p>I built the review around six questions. I kept applicants’ own words visible and asked follow-ups when a question was still open.</p><small>I built COVERD with specialist AI agents. This example uses editable text and matches words in your browser.</small></header>
-    <ol className={styles.stages} aria-label="Review stages">{stages.map((label, index) => <li key={label} data-active={stage === index}><span>{index + 1}</span>{label}</li>)}</ol>
+    <ol className={styles.stages} aria-label="Review stages">
+      {stages.map((label, index) => (
+        <li key={label} aria-current={stage === index ? "step" : undefined}>
+          <span aria-hidden="true">{index + 1}</span>{label}
+        </li>
+      ))}
+    </ol>
     <div className={styles.layout}>
       <section className={styles.application}>
         <label htmlFor="coverd-example-cv">Example application</label>
-        <textarea id="coverd-example-cv" rows={6} value={text} onChange={event => { setText(event.target.value); setPlaying(false); setStage(0); setExported(false); }} />
-        <div className={styles.actions}><button className="s7-button is-primary" type="button" onClick={() => start(true)}>Play the review</button><button className="s7-button" type="button" onClick={() => { if (stage === 0) start(false); else { setPlaying(false); setStage(previous => Math.min(3, previous + 1)); } }} disabled={stage === 3}>Step one stage</button><button className="s7-button" type="button" onClick={() => { setPlaying(false); setText(sample); setRecord(sample); setFollowUps({}); setAnswer(""); setStage(0); setSelected(0); setExported(false); }}>Reset example</button></div>
-        {playing && <button className="s7-button" type="button" onClick={() => setPlaying(false)}>Pause</button>}
+        <textarea id="coverd-example-cv" rows={5} value={text} onChange={event => { setText(event.target.value); setPlaying(false); setStage(0); setExported(false); }} />
+        <div className={styles.playback}>
+          <button className="s7-button is-primary is-default" type="button" onClick={() => start(true)}>Play the review</button>
+          <button className="s7-button" type="button" onClick={() => { if (stage === 0) start(false); else { setPlaying(false); setStage(previous => Math.min(3, previous + 1)); } }} disabled={stage === 3}>Step one stage</button>
+          <button className="s7-button" type="button" onClick={() => { setPlaying(false); setText(sample); setRecord(sample); setFollowUps({}); setAnswer(""); setStage(0); setSelected(0); setExported(false); }}>Reset example</button>
+          {playing && <button className="s7-button" type="button" onClick={() => setPlaying(false)}>Pause</button>}
+        </div>
         {stage === 0 && <p>Edit a sentence, then run the review. Try removing the deployment statement.</p>}
         {stage > 0 && !ready && <p role="status">The application is too short to review. Request a readable copy before assessing it.</p>}
       </section>
       <section className={styles.review} aria-live="polite">
-        {stage === 0 ? <p>The six review dimensions appear here after you start.</p> : !ready ? <p>No assessment produced.</p> : <>
+        <h5>Specialist review</h5>
+        {stage === 0 ? <>
+          <ul className={styles.topics}>
+            {dimensions.map(({ label }) => <li key={label}>{label}</li>)}
+          </ul>
+          <p>Start the review to see statements and follow-up questions.</p>
+        </> : !ready ? <p>No assessment produced.</p> : <>
           <div className={styles.dimensions} role="group" aria-label="Specialist review">{findings.map((finding, index) => <button type="button" key={finding.label} aria-pressed={selected === index} onClick={() => { setSelected(index); setAnswer(""); }}><strong>{finding.label}</strong><span>{finding.quote ? "Statement found" : "Question needed"}</span></button>)}</div>
           <article className={styles.finding} key={selected}><h5>{findings[selected].label}</h5>{findings[selected].quote ? <><span>Applicant’s statement</span><blockquote>{findings[selected].quote}</blockquote><p>A statement to inspect, not a verified qualification.</p></> : <><p>No supporting statement in this example.</p><strong>{findings[selected].question}</strong></>}</article>
           {stage >= 2 && <p role="status">{missing === 0 ? "All six dimensions have a statement to review." : "Some dimensions need follow-up."} {findings.filter(finding => !finding.quote).map(finding => <span key={finding.label}> · {finding.label}</span>)}</p>}

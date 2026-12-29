@@ -55,7 +55,7 @@ export default function ProjectVisualShowcase({ project, locale, active = true }
   };
   const compactFigures = images.length > 1 && images.every(image => (image.width ?? 543) <= 500);
   if (!images.length && !concept) return null;
-  return <ProjectCopy copy={copy} locale={locale}><section className={styles.showcase} aria-label={t("See the project")} data-reduced={reduceEffects || !motionAllowed}>
+  return <ProjectCopy copy={copy} locale={locale}><section className={styles.showcase} data-product={project.websiteUrl && project.preview?.gallery ? true : undefined} aria-label={t("See the project")} data-reduced={reduceEffects || !motionAllowed}>
     {images.length > 0 && <section className={styles.gallery}>
       <h2 className="s7-heading">{t("Images & results")}</h2>
       <div className={compactFigures ? styles.compactFigures : styles.figures}>

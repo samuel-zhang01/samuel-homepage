@@ -354,8 +354,8 @@ function DeskAccessories({ locale, openApp }: Omit<ProductivityAppsProps, "app">
   };
 
   return (
-    <div className={styles.launcher}>
-      <header className={styles.launcherHeader}>
+    <div className={`${styles.launcher} s7-scroll`}>
+      <header className="s7-app-heading">
         <div>
           <span className={styles.eyebrow}>{t("DESK ACCESSORIES")}</span>
           <h3>{t("A few useful things, left within reach.")}</h3>

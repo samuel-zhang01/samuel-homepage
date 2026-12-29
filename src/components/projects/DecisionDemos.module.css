@@ -1180,11 +1180,15 @@
   text-align: left;
 }
 
-.nodeZ {
-  top: 7%;
+.nodeZ,
+.nodeC {
   left: 50%;
+  width: 132px;
   transform: translateX(-50%);
 }
+
+.nodeZ { top: 7%; }
+.nodeC { bottom: 5%; }
 
 .nodeT {
   top: 42%;
@@ -1194,12 +1198,6 @@
 .nodeY {
   top: 42%;
   right: 3%;
-}
-
-.nodeC {
-  bottom: 5%;
-  left: 50%;
-  transform: translateX(-50%);
 }
 
 .nodeSelected {
@@ -1571,7 +1569,7 @@
 .sourceNote[open] p { padding-top: 8px; }
 .experimentChoices { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--s7-edge); }
 .experimentChoices legend { font-weight: bold; }
-.experimentChoices label { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
+.experimentChoices label { display: flex; align-items: center; gap: 8px; min-height: var(--s7-control-height); cursor: pointer; }
 .availabilityMap { display: grid; gap: 5px; margin: 12px 0; }
 .availabilityMap span { padding: 5px 8px; border: 1px solid #93938b; background: #faf9f3; }
 .availabilityMap [data-available="false"] { color: #655b56; text-decoration: line-through; }

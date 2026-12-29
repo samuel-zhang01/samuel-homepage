@@ -6,15 +6,13 @@
   min-width: 0;
   container-type: inline-size;
   overflow: hidden;
-  border: 2px solid var(--demo-ink);
+  border: 1px solid var(--demo-ink);
   color: var(--demo-ink);
   background: var(--demo-paper);
   font-family: var(--s7-font-text);
   font-size: var(--s7-text);
   line-height: 1.55;
-  box-shadow: inset 1px 1px 0 #fff,
-    inset -1px -1px 0 var(--s7-edge),
-    4px 4px 0 rgba(17, 17, 17, 0.2);
+  box-shadow: var(--s7-frame-well);
 }
 
 .demoWindow input:is([type="text"], [type="number"], [type="search"], [type="email"], [type="url"], [type="tel"], :not([type])),
@@ -75,48 +73,47 @@
 }
 
 .demoHeader {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px;
-  border-bottom: 1px solid var(--s7-edge);
-  background: var(--s7-chrome);
-  box-shadow: var(--s7-relief-raised);
-}
-
-.demoHeader > div { min-width: 0; }
-.demoHeader h2 { margin: 4px 0 0; font-size: var(--s7-title); font-weight: 700; line-height: 1.2; letter-spacing: normal; overflow-wrap: anywhere; font-family: var(--s7-font-text); }
-.eyebrow { color: var(--s7-muted); font-size: var(--s7-small); font-weight: 400; line-height: 1.45; letter-spacing: normal; font-family: var(--s7-font-text); }
-
-.statusBadge {
-  display: inline-flex;
-  max-width: 230px;
-  flex: 0 1 auto;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 8px;
-  border: 1px solid var(--demo-ink);
-  color: var(--s7-muted);
-  background: var(--s7-surface);
-  font-size: var(--s7-small);
-  font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: normal;
+  background: var(--s7-context-paper);
   overflow-wrap: anywhere;
-  box-shadow: inset 1px 1px 0 #fff;
 }
 
-.statusBadge > span { width: 7px; height: 7px; flex: 0 0 7px; border: 1px solid var(--demo-ink); border-radius: 50%; background: #6b6b67; }
-.statusBadge.safe > span { background: #38a36b; }
-.statusBadge.working > span { background: #e3a32d; }
-.statusBadge.ready > span { background: #787878; }
-.statusBadge.safe { color: var(--s7-success); border-color: var(--s7-success); background: var(--s7-success-soft); }
-.statusBadge.working { color: var(--s7-warning); border-color: var(--s7-warning); background: var(--s7-warning-soft); }
-.statusBadge.ready { color: var(--s7-muted); border-color: var(--s7-edge); background: var(--s7-surface); }
+.infoStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 10px;
+  padding: 6px 16px;
+  border-bottom: 3px double var(--s7-edge);
+  background: var(--demo-paper);
+  font-size: var(--s7-small);
+  line-height: 1.45;
+}
+
+.demoHeader h2 {
+  margin: 0;
+  padding: 12px 16px 0;
+  font-size: var(--s7-title);
+  line-height: 1.2;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+}
+
+.status > span { flex: none; width: 7px; height: 7px; border: 1px solid var(--demo-ink); background: currentColor; }
+.ready { color: var(--s7-muted); }
+.safe { color: var(--s7-success); }
+.working { color: var(--s7-warning); }
+.safe > span { background: #38a36b; }
+.working > span { background: #e3a32d; }
+
 .demoBody { min-width: 0; padding: 16px; background: var(--s7-paper); }
 .demoContract {
-  padding: 16px;
+  padding: 8px 16px 12px;
   border-bottom: 1px solid var(--s7-edge);
   color: var(--demo-ink);
   background: var(--s7-context-paper);
@@ -128,8 +125,8 @@
 .notice { min-width: 0; }
 .notice summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: bold; }
 .notice summary:focus-visible { outline: 2px dotted var(--s7-ink); outline-offset: 3px; }
-.contractGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--s7-shadow); gap: 12px 24px; margin-top: 12px; }
-.contractGrid > div { min-width: 0; padding: 8px 0; }
+.contractGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--s7-shadow); gap: 4px 24px; margin-top: 8px; }
+.contractGrid > div { min-width: 0; padding: 8px 0 0; }
 .contractGrid h4 { margin: 0; color: var(--demo-ink); font: 700 var(--s7-text)/1.4 var(--s7-font-text); letter-spacing: normal; text-transform: none; }
 .contractGrid p { margin: 6px 0 0; color: var(--s7-ink); font-size: var(--s7-text); font-weight: 400; line-height: 1.6; }
 
@@ -137,10 +134,10 @@
 .statusBar > * { min-width: 0; overflow-wrap: anywhere; }
 
 @container (max-width: 500px) {
-  .demoHeader { flex-direction: column; gap: 8px; padding: 12px; }
+  .infoStrip, .demoHeader h2, .demoContract { padding-inline: 12px; }
+  .infoStrip { padding-block: 4px; }
+  .demoHeader h2 { padding-top: 8px; }
   .demoBody { padding: 12px 8px; }
-  .demoContract { padding: 16px 12px; }
-  .statusBadge { max-width: 100%; }
   .contractGrid { grid-template-columns: 1fr; }
 }
 
@@ -152,12 +149,10 @@
 
 @media (forced-colors: active) {
   .demoWindow,
-  .demoHeader,
+  .infoStrip,
   .demoContract,
   .contractGrid,
   .contractGrid > div,
-  .statusBadge,
+  .status > span,
   .statusBar { border-color: CanvasText; }
 }
-
-@container (max-width: 380px) { .demoHeader { gap: 6px; } }

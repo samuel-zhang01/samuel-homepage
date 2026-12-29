@@ -423,7 +423,7 @@
 .categoryFieldset label {
   display: flex;
   min-width: 0;
-  min-height: 25px;
+  min-height: var(--s7-control-height);
   align-items: center;
   gap: 4px;
   padding: 4px 5px;
@@ -431,12 +431,6 @@
   background: #fff;
   font-size: var(--s7-small);
   cursor: pointer;
-}
-
-.categoryFieldset label input {
-  flex: 0 0 auto;
-  margin: 0;
-  accent-color: var(--course-blue);
 }
 
 .categoryFieldset label span {

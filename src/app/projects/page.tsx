@@ -1,8 +1,8 @@
 import SystemSevenDesktop from "@/components/SystemSevenDesktop";
-import { projects, retiredProjectSlugs } from "@/data/projects";
+import { projects, retiredProjectSlugs, ultraConvertUrl } from "@/data/projects";
 import { routeAlternates } from "@/lib/routeMetadata";
 import type { Metadata } from "next";
-import { permanentRedirect } from "next/navigation";
+import { permanentRedirect, redirect } from "next/navigation";
 
 type ProjectSearchParams = Promise<{ project?: string | string[]; view?: string | string[]; artifact?: string | string[] }>;
 
@@ -34,6 +34,7 @@ export default async function ProjectsPage({
   searchParams: ProjectSearchParams;
 }) {
   const { project, view, artifact } = await searchParams;
+  if (project === "ultra-convert" && view === "demo") redirect(ultraConvertUrl);
   const initialProjectSlug = typeof project === "string" ? project : undefined;
   if (initialProjectSlug && Object.hasOwn(retiredProjectSlugs, initialProjectSlug)) {
     const replacement = retiredProjectSlugs[initialProjectSlug];

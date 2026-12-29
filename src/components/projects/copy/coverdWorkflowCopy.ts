@@ -28,7 +28,7 @@ export const coverdWorkflowCopy = {
   "Pause": ["暂停", "暫停"],
   "Edit a sentence, then run the review. Try removing the deployment statement.": ["编辑一句话，再运行复核。试试删除部署经历。", "編輯一句話，再執行複核。試試刪除部署經歷。"],
   "The application is too short to review. Request a readable copy before assessing it.": ["申请内容太少，无法复核。评估前先请求可读取的完整副本。", "申請內容太少，無法複核。評估前先請求可讀取的完整副本。"],
-  "The six review dimensions appear here after you start.": ["开始后，这里会显示六个复核维度。", "開始後，這裡會顯示六個複核面向。"],
+  "Start the review to see statements and follow-up questions.": ["开始复核后，即可查看申请人的陈述和追问。", "開始複核後，即可查看申請人的陳述和追問。"],
   "No assessment produced.": ["未生成评估。", "未產生評估。"],
   "Statement found": ["找到陈述", "找到陳述"],
   "Question needed": ["需要追问", "需要追問"],

@@ -174,17 +174,11 @@
 
 .checks label {
   display: inline-flex;
+  min-height: var(--s7-control-height);
   align-items: center;
   gap: 5px;
   font-size: var(--s7-small);
   font-weight: 700;
-}
-
-.checks input {
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  accent-color: var(--spec-blue);
 }
 
 .selectField [data-classic-select]:disabled {
@@ -322,7 +316,7 @@
 .chartFrame {
   position: relative;
   margin-top: 9px;
-  padding-left: 31px;
+  padding-left: calc(var(--s7-control-height) + 4px);
 }
 
 .chart {
@@ -443,8 +437,7 @@
 }
 
 .yNudges button {
-  width: 27px;
-  min-height: max(var(--s7-control-height), 31px);
+  width: var(--s7-control-height);
   padding: 2px;
   font-size: var(--s7-ui);
 }

@@ -19,12 +19,46 @@ left edge matches the adjacent drawers.
 | --- | --- |
 | Current app or file | Navy also identifies the only open app in the phone switcher. |
 | Peer actions | Use `.s7-action-row` for About actions, Skills evidence, document links, Contact actions and project action groups. It shares an 8px gutter and the existing beveled button faces. Wide panes use label-sized controls. In compact panes, two actions share a row when each has at least 7.5rem (5.5rem for the shorter Contact commands). A single action on a line fills the row. |
-| Project launch | The main launch keeps its outlined face and its own row in a compact document. Back, sharing and related links retain their existing labels and keyboard order. |
-| Expandable skill | A triangle in a raised rectangular summary with a 44px minimum target. The label for a group of related projects occupies its own line above the links. |
+| Project launch | Put the main action first and give it a separate row in a compact document. Internal demos and apps use a white raised face and dark outer ring. Live website links keep their 52px black face with a white 15px label. Each face inverts during a press. Keyboard focus has a separate dotted outline. |
+| Expandable skill | Use a single list with a fine rule between 44px disclosure rows. Keep the triangle in its own column when labels wrap. A navy row marks each open item. Group labels sit above their links. |
 | Arcade navigation | Use the dark cabinet and its selected-game colour. On phones the gold scroll hint has its own space beside the scrolling buttons. |
 
-Window and Find titles retain their bounded 14px stripe band. Desk Accessories,
-RUN/HACK and the scientific exhibits retain their original mastheads and captions.
+Keep the text-only window and Find titles centred on a solid clearing within a
+14px stripe band. Place the active app icon at the right of the main menu bar.
+Keep the hard window shadow, including where a scientific exhibit supplies its
+own colours for the data.
+
+### App headings and file lists
+
+Desk Accessories sets the pattern for directory and profile windows. Use
+`.s7-app-heading` for a cool paper heading with a double rule. Give the
+subject a 48px frame and keep controls within reach as the window narrows.
+At its default desktop width Desk Accessories places its nine 32px card
+icons in three rows. Let descriptions wrap. Keep the About portrait and
+the project artwork.
+
+- Keep the headings, descriptions and first disclosure rows aligned across
+  the two Skills columns. Collapse them in reading order on narrow screens.
+- Give Documents a 48px Library identity and 32px file icons. Keep the full
+  selected title above the reader. On phones the file list scrolls horizontally
+  and the separate Library heading yields space to the page.
+- Use the original COVERD mark on white. Keep the four review stages together
+  and show the six review topics before playback. Findings appear only after
+  the review starts. The initial sample should fit at 320px.
+- Keep one count above the project list. Use the window title for the demo
+  name and retain the accessible heading. On phones identify a demo or PDF
+  separately from the project name in the window switcher.
+
+## Desktop and menu details
+
+The 29 December 2026 review used [System 7.5.3 in Infinite Mac](https://infinitemac.org/1996/System%207.5.3) and [System 7 in MacEmu](https://macemu.com/collection/system-7/). The Finder supplied the reference for the fine desktop pattern, menu checkmarks and scroll controls. The portfolio keeps its navy selection colour, readable system fonts and larger touch targets.
+
+- Place 48px launchers in two right-aligned columns on a typical laptop. Use more columns as height decreases or projects are pinned. Fit the launchers below the menu before considering an overflow fallback for unusually small viewports or large text. Keep keyboard and visual order the same.
+- Set captions directly on the wallpaper. Use dark ink over Classic and Paper, light ink over Blue and white on navy for selection or keyboard focus. The first trial used opaque white captions. The owner preferred the lighter treatment after comparing the screens.
+- Keep the yellow help balloon on the empty desktop, clear of the icons. Hide it while windows are open and in the compact phone layout. Keep descriptions in the accessible launcher names.
+- A checkmark identifies the saved language or pattern. The navy row with dotted focus shows which command Enter will activate, even if the pointer is over a different row.
+- Use `.s7-scroll` on window and list scroll areas. Fine pointers in roomy viewports get native scrollbars with a stippled track and bevelled thumb where supported. Leave room for the resize grip. Touch and forced-colour modes keep platform scrolling.
+- Use `.s7-choices` around native checkboxes and radio buttons in Find, Settings and embedded demos. The square cross and round dot occupy 16px. The associated label supplies the touch area. Keep platform controls in forced colours.
 
 ## Historical reference and visual evidence
 
@@ -100,9 +134,9 @@ Simplified Chinese uses PingFang SC / Microsoft YaHei / Noto Sans CJK SC fallbac
 | Token | Value | Intended role |
 |---|---|---|
 | `--s7-ink` | `#000` | Text and primary boundaries |
-| `--s7-paper` | `#fff` | Documents, lists, inputs and default button faces |
+| `--s7-paper` | `#fff` | Documents, lists, inputs, menu bar, icon labels and default button faces |
 | `--s7-surface` | `#f2f2f2` | Light supporting surfaces, menus and control hover faces |
-| `--s7-raised` | `#e8e8e8` | Ordinary button/select faces, menu bar and active title label |
+| `--s7-raised` | `#e8e8e8` | Ordinary button and select faces and the active title label |
 | `--s7-chrome` | `#d6d6d6` | Toolbars, window frames, inactive tabs and status areas |
 | `--s7-recess` | `#bcbcbc` | Recessed tab strips, selected toggles and backing surfaces |
 | `--s7-highlight` | `#fff` | Top/left raised edges and bottom/right inset edges |
@@ -129,7 +163,7 @@ These tokens give each shade a consistent structural role. Reuse them for new ch
 | `--s7-relief-raised` | Inset 1px top/left white highlight and 1px bottom/right `--s7-edge` (`#777`) shadow. |
 | `--s7-relief-inset` | Inset 1px top/left `--s7-edge` shadow and 1px bottom/right white highlight. |
 | `--s7-frame-well` | Outer 1px top/left `--s7-edge` shadow and 1px bottom/right white highlight around a bounded well. |
-| `--s7-title-lines` | Repeating 4px horizontal pattern: 1px white, 1px `--s7-edge`, then 2px `--s7-raised`. Keep the title label on a solid face. |
+| `--s7-title-lines` | Repeat 1px each of white, `--s7-edge` and `--s7-raised` within the 14px stripe band. Keep the title label on a solid face. |
 | `--s7-popup-shadow` | A 3px hard black shadow at 35% opacity. |
 
 Components may add a small outer shadow to lift an action or frame. Selected toggles and inputs use inset relief; `.s7-well` combines inset relief with the outer well frame. Apply textures to narrow chrome areas, such as title bars and the ribbed project-tab backing, while retaining plain reading surfaces.
@@ -153,9 +187,13 @@ Run `npm run check:phone-space` against a compiled preview with `PLAYWRIGHT_CORE
 
 ## Project browser
 
-The knowledge graph remains the first view. **Selected work** and **All projects** use a left list pane with visible search and discipline filters, alongside the selected project's details in the right pane. Selecting a row updates those details within the same project window. The list and detail content scroll independently, with gray framing and white content wells separating their roles.
+**Selected work** opens by default. A graph link with a node opens **Knowledge graph**. **Selected work** and **All projects** use a left list pane with visible search and discipline filters, alongside the selected project's details in the right pane. Selecting a row updates those details within the same project window. Show the filtered count once in the list pane. The list and detail panes scroll independently within their grey frames.
 
-Project details offer explicit **Open in new tab** and **Open live demo** actions where applicable, alongside the project's website, files, application and repository links. Embedded demonstrations open on request. **Connections** returns to the graph with the project selected. At narrow widths, the list and detail views take turns using the available width; **Back to list** restores browsing. Keep these controls and their labels available in English and both maintained Mandarin editions.
+Project details offer **Open interactive demo**, **Open application** or **Open live website** according to the destination. **Connections** returns to the graph with the project selected. At narrow widths **Back to list** restores browsing. Keep these labels and the short search hint available in all four locales.
+
+In shared demonstration windows, let the app name and status wrap independently above the double rule. Keep the status text beside the small square. Place the question, task and disclosure together on warm paper. A demo keeps its accessible heading when the window already shows its title. PDF readers can show a separate document name.
+
+Run `npm run check:design` with the same external Playwright path, preview origin and engine as the phone checks. Review the desktop, the 320px phone and controls with long translated labels at tablet width.
 
 Selected work uses the catalogue's `featured` metadata as an editorial shortlist. Orbital Lab brings three visual representations and the mathematics behind them; Neural CFD Surrogates connects three model architectures with recorded fields and qualified evaluation results; Home Lab adds dependency tracing, failure simulation and backup planning. These deeper experiences now join the shortlist. CV Keyword Automator remains available in All projects. Feature future entries when their explanation and evidence support a substantial visit, keeping the shortlist smaller than the complete archive.
 

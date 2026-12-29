@@ -7,7 +7,7 @@ import path from "node:path";
 import ts from "typescript";
 
 const origin = new URL(process.env.REVIEW_ORIGIN || "http://127.0.0.1:5188");
-const canonicalOrigin = "https://me.samuelzhang.co.uk";
+const canonicalOrigin = "https://samuelzhang.dev";
 const reportDirectory = path.resolve(process.env.DEEP_REPORT_DIR ?? ".codex/reports/deep-audit");
 const report = { started: new Date().toISOString(), origin: origin.origin, routes: [], assets: [], challenges: [], failures: [], wireRequests: 0 };
 const languageOptions = [
@@ -196,6 +196,11 @@ try {
       assert.equal(response.status, 307);
       assert.equal(response.headers.location, `${prefix}/documents`);
     });
+    await runGroup("challenges", `${prefix}/projects: UltraConvert demo goes directly to the product site`, async () => {
+      const response = await request(`${prefix}/projects?project=ultra-convert&view=demo`);
+      assert.equal(response.status, 307);
+      assert.equal(response.headers.location, "https://ultraconvert.samuelzhang.dev/");
+    });
     for (const query of ["project=unknown-audit-slug", "project=mri&project=finance", "project=%3Cscript%3Ealert(1)%3C%2Fscript%3E", "view=pdf&artifact=%2F%2Fevil.invalid%2Fx.pdf"]) {
       await runGroup("challenges", `${prefix}/projects?${query}: invalid state retains the archive identity`, async () => {
         const response = await request(`${prefix}/projects?${query}`);
@@ -207,16 +212,16 @@ try {
   }
   for (const [alias, locale] of [["en_uk", "en-gb"], ["uk", "en-gb"], ["en_us", "en-us"], ["us", "en-us"], ["zh-hans", "zh-cn"], ["zh_cn", "zh-cn"], ["zh-hant", "zh-tw"], ["zh_tw", "zh-tw"], ["EN-GB", "en-gb"], ["En-US", "en-us"], ["ZH-CN", "zh-cn"], ["ZH-TW", "zh-tw"], ["%65n-us", "en-us"], ["%7ah-cn", "zh-cn"], ["%75k", "en-gb"]]) {
     for (const method of ["GET", "HEAD"]) await runGroup("challenges", `${method} ${alias}: redirect uses the validated canonical authority`, async () => {
-      const response = await request(`/${alias}/settings?view=display`, { method, headers: { Host: "me.samuelzhang.co.uk", "X-Forwarded-Host": "evil.invalid" } });
+      const response = await request(`/${alias}/settings?view=display`, { method, headers: { Host: "samuelzhang.dev", "X-Forwarded-Host": "evil.invalid" } });
       assert.equal(response.status, 308);
       assert.equal(response.headers.location, `${canonicalOrigin}/${locale}/settings?view=display`);
       assert.equal(response.headers["cross-origin-opener-policy"], "same-origin");
       assert.match(response.headers["strict-transport-security"], /^max-age=63072000;/);
     });
   }
-  for (const host of ["evil.invalid", "me.samuelzhang.co.uk.evil.invalid", "[::1]evil.invalid", "localhost:65536", "010.0.0.1", "192.168.001.2"]) {
+  for (const host of ["evil.invalid", "samuelzhang.dev.evil.invalid", "[::1]evil.invalid", "localhost:65536", "010.0.0.1", "192.168.001.2"]) {
     for (const route of ["/en-gb/settings", "/en_us/settings", "/search/project-text-en-gb.json", "/Samuel-Zhang-Applied-AI-CV.pdf"]) await runGroup("challenges", `${route}: rejects untrusted authority ${host}`, async () => {
-      const response = await request(route, { headers: { Host: host, "X-Forwarded-Host": "me.samuelzhang.co.uk" } });
+      const response = await request(route, { headers: { Host: host, "X-Forwarded-Host": "samuelzhang.dev" } });
       assert.equal(response.status, 421);
       assert.equal(response.headers["cache-control"], "no-store");
       assert.equal(response.headers.location, undefined);

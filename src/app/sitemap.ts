@@ -1,8 +1,7 @@
 import { projects } from "@/data/projects";
 import { localeOptions } from "@/lib/i18n";
 import type { MetadataRoute } from "next";
-
-const origin = "https://me.samuelzhang.co.uk";
+import { siteOrigin as origin } from "@/lib/siteOrigin";
 
 const sections = [
   "about",

@@ -30,7 +30,7 @@ const copy = {
   "Opening knowledge graph…": ["正在打开知识图谱…", "正在開啟知識圖譜…"],
   "Knowledge graph": ["知识图谱", "知識圖譜"], "Selected work": ["精选作品", "精選作品"], "All projects": ["全部项目", "全部專案"],
   "Project views": ["项目视图", "專案檢視"], "Search projects": ["搜索项目", "搜尋專案"],
-  "Search titles, methods or experience…": ["搜索名称、方法或经历…", "搜尋名稱、方法或經歷…"],
+  "Title, method or role…": ["名称、方法或职位…", "名稱、方法或職務…"],
   "Searching project text…": ["正在搜索项目正文…", "正在搜尋專案內文…"],
   "Detailed search is unavailable. Showing matches in project descriptions.": ["暂时无法搜索全文，当前显示项目简介中的匹配结果。", "暫時無法搜尋全文，目前顯示專案簡介中的符合結果。"],
   "Filters": ["筛选", "篩選"],
@@ -236,7 +236,7 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
     <div className={`s7-tabs ${styles.tabs}`} role="tablist" aria-label={t("Project views")}>
       {tabs.map((tab, index) => <button key={tab} ref={el => { tabsRef.current[index] = el; }} className="s7-tab" role="tab" id={`${id}-${tab}-tab`} aria-controls={`${id}-${tab}`} aria-selected={view === tab} tabIndex={view === tab ? 0 : -1} onKeyDown={event => tabKey(event, index)} onClick={() => chooseView(tab)}>{t(labels[tab])}</button>)}
     </div>
-    {mapVisited && <section role="tabpanel" id={`${id}-map`} aria-labelledby={`${id}-map-tab`} hidden={view !== "map"} className={styles.graph}>
+    {mapVisited && <section role="tabpanel" id={`${id}-map`} aria-labelledby={`${id}-map-tab`} hidden={view !== "map"} className={`s7-scroll ${styles.graph}`}>
       <KnowledgeGraph active={active && view === "map"} locale={locale} initialNode={node ?? undefined} onSelectionChange={next => {
         setNode(next);
         if (view !== "map" || !rootRef.current?.closest(".mac-window")?.classList.contains("is-active")) return;
@@ -248,8 +248,7 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
       }} onOpenProject={slug => selectProject(slug, true)} />
     </section>}
     {view !== "map" && <section role="tabpanel" id={`${id}-${view}`} aria-labelledby={`${id}-${view}-tab`} className={styles.workspace} data-detail-open={showDetail}>
-      <aside className={styles.listPane} aria-label={t("Project list")}>
-        <div className={styles.listTitle}><span className={styles.folderIcon} aria-hidden="true"><System7Icon kind="folder" miniature /></span><strong>{t(labels[view])}</strong><span>{filtered.length}</span></div>
+      <aside className={`s7-scroll ${styles.listPane}`} aria-label={t("Project list")}>
         <div className={styles.filters}>
           <label>{t("Search projects")}
             <input
@@ -266,7 +265,7 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
                 event.preventDefault();
                 first.focus();
               }}
-              placeholder={t("Search titles, methods or experience…")}
+              placeholder={t("Title, method or role…")}
             />
           </label>
           <button type="button" className={`s7-button ${styles.filtersToggle}`} aria-expanded={filtersExpanded} aria-controls={`${id}-filters`} onClick={() => setFiltersExpanded(current => !current)}>{t("Filters")}{area !== "all" && <span className={styles.filterBadge}>1</span>}<span aria-hidden="true">{filtersExpanded ? "▴" : "▾"}</span></button>
@@ -274,16 +273,19 @@ function ProjectExplorer({ locale = "en-GB", active = true, onOpenApp }: {
             <label>{t("Discipline")}<ClassicSelect value={area} onChange={event => changeFilters(query, event.target.value)}><option value="all">{t("All disciplines")}</option>{projectAreas.map(value => <option key={value} value={value}>{archiveCopy.areas[value]}</option>)}</ClassicSelect></label>
           </div>
           <div className={styles.filterStatus}>
-            <span role="status">{indexLoading ? t("Searching project text…") : filtered.length === 1 ? t("1 project") : projectText(locale, copy, "{count} projects", { count: filtered.length })}</span>
+            <span className={styles.resultCount}>
+              <span className={styles.folderIcon} aria-hidden="true"><System7Icon kind="folder" miniature /></span>
+              <span role="status">{indexLoading ? t("Searching project text…") : filtered.length === 1 ? t("1 project") : projectText(locale, copy, "{count} projects", { count: filtered.length })}</span>
+            </span>
             {(query || area !== "all") && <button type="button" className={styles.clearFilters} onClick={() => changeFilters("", "all")}>{t("Clear filters")}</button>}
           </div>
           {indexError && query.trim() && <p className={styles.searchError} role="status">{t("Detailed search is unavailable. Showing matches in project descriptions.")}</p>}
         </div>
-        <div ref={listRef} className={styles.catalogue}>
+        <div ref={listRef} className={`s7-scroll ${styles.catalogue}`}>
           {filtered.length ? view === "guided" ? <ul data-featured>{filtered.map(projectRow)}</ul> : projectAreas.filter(value => filtered.some(project => project.area === value)).map(value => <details className={styles.folder} key={value} open><summary><span className={styles.folderIcon} aria-hidden="true"><System7Icon kind="folder" miniature /></span> {archiveCopy.areas[value]} <small>{filtered.filter(project => project.area === value).length}</small></summary><ul>{filtered.filter(project => project.area === value).map(projectRow)}</ul></details>) : <div className={styles.empty}><p>{t("No projects match.")}</p><button className="s7-button" onClick={() => changeFilters("", "all")}>{t("Clear filters")}</button></div>}
         </div>
       </aside>
-      <section ref={detailRef} id={`${id}-detail`} tabIndex={-1} className={styles.detailPane} aria-label={t("Project details")}>
+      <section ref={detailRef} id={`${id}-detail`} tabIndex={-1} className={`s7-scroll ${styles.detailPane}`} aria-label={t("Project details")}>
         {selectedProject ? <ProjectDocument key={selectedProject.slug} slug={selectedProject.slug} locale={locale} onOpenApp={onOpenApp} onOpenProject={(target) => selectProject(target, true)} onBack={backToList} onGraph={showConnections} active={active} embedded /> : <div className={styles.emptyDetail}><span aria-hidden="true"><System7Icon kind="document" /></span><h2>{t("No projects match.")}</h2><p>{t("Try another search or clear the filters.")}</p></div>}
       </section>
     </section>}

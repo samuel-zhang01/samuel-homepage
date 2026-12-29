@@ -15,7 +15,6 @@ export type ProjectArea =
 export type EmbeddedProjectDemoId =
   | "regionspoof-uk"
   | "videomate"
-  | "ultra-convert"
   | "finance"
   | "bandits"
   | "microrobot-vision"
@@ -45,7 +44,7 @@ export type ProjectArtifact = {
 };
 
 // Published websites still have project stories and searchable examples.
-export type ProjectDemoId = EmbeddedProjectDemoId | "cv-keywords" | "scheduling" | "rl-atlas" | "italian-learning";
+export type ProjectDemoId = EmbeddedProjectDemoId | "ultra-convert" | "cv-keywords" | "scheduling" | "rl-atlas" | "italian-learning";
 
 type ProjectDestination =
   | { websiteUrl: string; demo?: ProjectDemoId }
@@ -64,6 +63,8 @@ export type Project = ProjectDestination & {
   sourceVisibility: "public" | "private";
   status: "Shipped" | "Active" | "Research" | "Archive";
   featured?: boolean;
+  /** Pin a shortcut to the live website, or to the project article if it has no website. */
+  desktopShortcut?: boolean;
   eyebrow: string;
   summary: string;
   detail: string;
@@ -99,6 +100,8 @@ export const retiredProjectSlugs: Readonly<Partial<Record<string, string | null>
 };
 
 export const scheduleCallUrl = "https://schedule.coverd.ai/book/samuel/30mins-chat";
+
+export const ultraConvertUrl = "https://ultraconvert.samuelzhang.dev/";
 
 export const projects: Project[] = [
 {
@@ -179,7 +182,7 @@ export const projects: Project[] = [
 
   {
     slug: "ultra-convert",
-    title: "Ultra Convert",
+    title: "UltraConvert",
     year: "2026",
     area: "Products",
     access: "open-source",
@@ -195,24 +198,25 @@ export const projects: Project[] = [
       "local-first"
     ],
     highlights: [
-      "Convert a mixed Finder selection in one batch",
+      "Choose from 64 formats and convert up to 1,000 files per batch",
       "Build puzzle-style rules: match → convert → rename",
       "Watch folders for new arrivals; keep originals and avoid overwrites"
     ],
     preview: {
       src: "/projects/product-showcases/ultraconvert-batch.webp", width: 1760, height: 1564,
-      label: "Batch converter", alt: "Ultra Convert’s real Mac window with a photo, recording and document ready to convert",
+      label: "Batch converter", alt: "UltraConvert’s real Mac window with a photo, recording and document ready to convert",
       caption: "The real Mac app, using three generated example files. Choose formats and review the destination before converting.",
       gallery: [{ src: "/projects/product-showcases/ultraconvert-rules.webp", width: 2080, height: 1504,
-        label: "Folder rules", alt: "Ultra Convert’s real puzzle rule editor with Convert and Rename action blocks",
+        label: "Folder rules", alt: "UltraConvert’s real puzzle rule editor with Convert and Rename action blocks",
         caption: "The real folder-rule editor: match images, convert to WebP, then rename. This sample rule is disabled and uses a temporary folder." }],
     },
     demo: "ultra-convert",
     sourceUrl: "https://github.com/samuel-zhang01/UltraConvert",
     sourceLicence: "explicit-open-source",
+    desktopShortcut: true,
+    websiteUrl: ultraConvertUrl,
     downloadUrl: "https://github.com/samuel-zhang01/UltraConvert/releases/latest",
-    downloadLabel: "Download Ultra Convert for Mac",
-    privacyNote: "Rules and Finder actions use example files. The image tab really converts PNG, JPEG and WebP in your browser; your image stays on this device. Install the Mac app for other formats and folder automation.",
+    downloadLabel: "Download for Mac",
     visual: "flow"
   },
 

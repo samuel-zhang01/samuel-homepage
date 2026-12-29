@@ -68,6 +68,10 @@ const isCanonicalRequest = url => canonicalPaths.has(new URL(url).pathname);
 const { applicationIconKinds, projectIconKinds, arcadeIconKinds, serviceIconKinds } = load("src/lib/iconIdentity.ts");
 const demoLaunchCopy = documentCopyPair("Open interactive demo");
 const desktopIds = arrayIds("src/components/SystemSevenDesktop.tsx", "DESKTOP_ICONS");
+const desktopKinds = [
+  ...desktopIds.map(id => applicationIconKinds[id]),
+  ...projects.filter(project => project.desktopShortcut).map(project => projectIconKinds[project.slug]),
+];
 const finderIds = arrayIds("src/components/SystemSevenDesktop.tsx", "INITIAL_WINDOWS").filter(id => !["secret", "project", "projectActivity"].includes(id));
 const locales = localeOptions.filter(option => !process.env.ICON_LOCALES || process.env.ICON_LOCALES.split(",").includes(option.slug));
 const widths = process.env.ICON_WIDTHS?.split(",").map(Number) ?? [1440, 320];
@@ -215,7 +219,7 @@ try {
       if (width === 1440) {
         const zoom = page.locator('[data-app-id="projects"] .window-zoom');
         await zoom.click();
-        assert.deepEqual(await frames.evaluateAll(nodes => nodes.map(frame => frame.dataset.system7Frame)), desktopIds.map(id => applicationIconKinds[id]), "Restore reveals every desktop identity");
+        assert.deepEqual(await frames.evaluateAll(nodes => nodes.map(frame => frame.dataset.system7Frame)), desktopKinds, "Restore reveals every desktop identity");
         await inspectIcons(page, profile);
         await zoom.click();
         assert.equal(await frames.count(), 0, "Maximizing covers the launchers again");
@@ -229,7 +233,7 @@ try {
       await inspectIcons(page, profile); await geometry(page, "projects");
       profile.checks.push({ group: "desktop-menu-archive" });
       await closeWindow(page, "projects");
-      assert.deepEqual(await page.locator(".desktop-icon__graphic [data-system7-frame]").evaluateAll(nodes => nodes.map(frame => frame.dataset.system7Frame)), desktopIds.map(id => applicationIconKinds[id]), "Closing the window reveals the complete canonical desktop");
+      assert.deepEqual(await page.locator(".desktop-icon__graphic [data-system7-frame]").evaluateAll(nodes => nodes.map(frame => frame.dataset.system7Frame)), desktopKinds, "Closing the window reveals the complete canonical desktop");
       await inspectIcons(page, profile);
       await openFinder(page);
       assert.equal(await page.locator("#finder-results [role=option]").count(), finderIds.length + projects.length, "Find exposes the complete catalogue");

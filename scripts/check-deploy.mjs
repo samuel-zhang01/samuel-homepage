@@ -73,7 +73,7 @@ const root = mkdtempSync(join(tmpdir(), "homepage-deploy-check-"));
 const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 let checks = 0;
 try {
-  for (const scenario of ["success", "local", "dirty", "untracked", "ahead", "branch", "install", "build", "health", "first", "headers", "not-found", "port", "port-octal", "port-overflow", "port-zero", "lookup", "inspect", "empty-image", "public", "public-redirect", "environment-override", "environment-disable", "invalid-verification", "crlf", "literal-env", "progress-override"]) {
+  for (const scenario of ["success", "local", "dirty", "untracked", "ahead", "branch", "install", "build", "health", "first", "headers", "not-found", "port", "port-octal", "port-overflow", "port-zero", "lookup", "inspect", "empty-image", "public", "public-legacy", "public-redirect", "environment-override", "environment-disable", "invalid-verification", "crlf", "literal-env", "progress-override"]) {
     const dir = join(root, scenario);
     const checkout = join(dir, "checkout");
     const remote = join(dir, "origin.git");
@@ -114,6 +114,10 @@ try {
     if (scenario === "port-overflow") writeFileSync(join(checkout, ".env"), "HOMEPAGE_PORT=18446744073709551617\n");
     if (scenario === "port-zero") writeFileSync(join(checkout, ".env"), "HOMEPAGE_PORT=0\n");
     if (scenario.startsWith("public")) writeFileSync(join(checkout, ".env"), "VERIFY_PUBLIC_ORIGIN=1\n");
+    if (scenario === "public-legacy") {
+      const legacyHost = "me.samuelzhang.co.uk";
+      writeFileSync(join(checkout, ".env"), `VERIFY_PUBLIC_ORIGIN=1\nHOMEPAGE_PUBLIC_ORIGIN=https://${legacyHost}/\n`);
+    }
     if (scenario === "environment-override") writeFileSync(join(checkout, ".env"), "VERIFY_PUBLIC_ORIGIN=0\nHOMEPAGE_PORT=5174\nHOMEPAGE_PUBLIC_ORIGIN=https://wrong.example.invalid\n");
     if (scenario === "environment-disable") writeFileSync(join(checkout, ".env"), "VERIFY_PUBLIC_ORIGIN=1\n");
     if (scenario === "invalid-verification") writeFileSync(join(checkout, ".env"), "VERIFY_PUBLIC_ORIGIN=true\n");
@@ -159,7 +163,7 @@ if (args.startsWith('exec')) {
     const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, DEPLOY_TEST_SCENARIO: scenario, DEPLOY_TEST_LOG: logPath, DEPLOY_TEST_MARKER: join(dir, "started") };
     // Host-machine deployment preferences must never change fixture outcomes.
     for (const key of ["HOMEPAGE_BIND_ADDRESS", "HOMEPAGE_PORT", "HOMEPAGE_PUBLIC_ORIGIN", "VERIFY_PUBLIC_ORIGIN", "BUILDKIT_PROGRESS"]) delete env[key];
-    if (scenario === "environment-override") Object.assign(env, { VERIFY_PUBLIC_ORIGIN: "1", HOMEPAGE_PORT: "5180", HOMEPAGE_PUBLIC_ORIGIN: "https://me.samuelzhang.co.uk" });
+    if (scenario === "environment-override") Object.assign(env, { VERIFY_PUBLIC_ORIGIN: "1", HOMEPAGE_PORT: "5180", HOMEPAGE_PUBLIC_ORIGIN: "https://samuelzhang.dev" });
     if (scenario === "environment-disable") env.VERIFY_PUBLIC_ORIGIN = "0";
     if (scenario === "progress-override") env.BUILDKIT_PROGRESS = "tty";
     const result = spawnSync("bash", [join(checkout, "deploy.sh"), ...(scenario === "local" ? ["--local"] : [])], {
@@ -169,7 +173,7 @@ if (args.startsWith('exec')) {
     assert.ifError(result.error);
     const log = readFileSync(logPath, "utf8");
     const output = result.stdout + result.stderr;
-    assert.equal(result.status, ["success", "local", "public", "environment-override", "environment-disable", "crlf", "progress-override"].includes(scenario) ? 0 : 1, `${scenario}: ${output}`);
+    assert.equal(result.status, ["success", "local", "public", "public-legacy", "environment-override", "environment-disable", "crlf", "progress-override"].includes(scenario) ? 0 : 1, `${scenario}: ${output}`);
     if (scenario === "success" || scenario === "local") {
       assert.match(log, /npm ci --include=dev --no-fund --no-audit/);
       assert.match(log, /npm run check:orbitals/);
@@ -194,6 +198,11 @@ if (args.startsWith('exec')) {
       assert.match(output, /UPDATED_SCRIPT/);
     }
     if (["dirty", "untracked", "ahead", "branch", "install", "build", "port", "port-octal", "port-overflow", "port-zero", "lookup", "inspect", "empty-image", "invalid-verification", "literal-env"].includes(scenario)) assert.ok(!log.includes("compose up"), scenario);
+    if (scenario === "public" || scenario === "public-legacy") {
+      assert.ok(log.includes("Host: samuelzhang.dev"));
+      assert.ok(log.includes("https://samuelzhang.dev/en-gb/orbitals"));
+      assert.ok(!log.includes("me.samuelzhang.co.uk"));
+    }
     if (scenario === "environment-override") { assert.match(log, /curl /); assert.match(output, /ready on 0\.0\.0\.0:5180/); }
     if (scenario === "environment-disable") assert.ok(!log.includes("curl "));
     if (scenario === "progress-override") assert.match(log, /BUILDKIT_PROGRESS=tty/);

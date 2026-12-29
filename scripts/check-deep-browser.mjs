@@ -370,8 +370,15 @@ async function demoChecks(p, job, visit) {
 }
 
 async function liveWebsiteChecks(p, job, visit) {
-  // Old shared demo addresses retain the overview and its live destination.
-  await p.goto(`${origin}/${job.option.slug}/projects?project=${job.project.slug}&view=demo`);
+  const directDemo = job.project.slug === "ultra-convert";
+  const legacyPath = `/${job.option.slug}/projects?project=${job.project.slug}&view=demo`;
+  if (directDemo) {
+    const response = await p.request.get(origin + legacyPath, { maxRedirects: 0 });
+    assert.equal(response.status(), 307);
+    assert.equal(response.headers().location, job.project.websiteUrl);
+  } else {
+    await p.goto(origin + legacyPath);
+  }
   await p.waitForFunction(() => document.documentElement.dataset.reduceEffects !== undefined);
   const document = app(p, "project");
   await document.waitFor();
@@ -405,7 +412,7 @@ async function liveWebsiteChecks(p, job, visit) {
   assert.equal(popup.url(), destination);
   await popup.close();
   assert.equal(await launch.evaluate(element => element === document.activeElement), true);
-  visit.checks.push("one primary live-site link", "no duplicate demo or playground", "legacy demo route opens overview", "keyboard opens exact destination in a new tab");
+  visit.checks.push("one primary live-site link", "no duplicate demo or playground", directDemo ? "legacy demo redirects to website" : "legacy demo route opens overview", "keyboard opens exact destination in a new tab");
   await sampleScreenshot(p, job, visit, `live-site-${job.project.slug}`);
 }
 async function sectionChecks(p, job, visit) {

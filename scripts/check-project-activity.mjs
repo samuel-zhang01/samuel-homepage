@@ -32,7 +32,14 @@ function check(name, callback) { callback(); checks += 1; console.log(`PASS ${na
 const growmat = projects.find((project) => project.slug === "growmat");
 const showcase = growmat.artifacts.find((artifact) => artifact.kind === "PDF").href;
 
-check("Only embedded demos resolve; live websites and other projects open their overview", () => {
+check("UltraConvert launches the live site and keeps the Mac download", () => {
+  const project = projects.find(({ slug }) => slug === "ultra-convert");
+  assert.equal(project.websiteUrl, "https://ultraconvert.samuelzhang.dev/");
+  assert.equal(project.downloadUrl, "https://github.com/samuel-zhang01/UltraConvert/releases/latest");
+  assert.equal(hasEmbeddedProjectDemo(project), false);
+});
+
+check("Only embedded demos resolve as local project activities", () => {
   for (const project of projects) {
     assert.deepEqual(resolveProjectActivity(project.slug, "demo"), hasEmbeddedProjectDemo(project) ? { slug: project.slug, kind: "demo" } : null);
   }

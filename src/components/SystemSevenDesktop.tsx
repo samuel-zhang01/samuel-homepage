@@ -1,5 +1,6 @@
 "use client";
 
+import { portfolioOrigin } from "@/lib/siteOrigin";
 import Image, { getImageProps } from "next/image";
 import { useDesktopPreferences } from "@/hooks/useDesktopPreferences";
 import { readDesktopPreferences, type DesktopPattern } from "@/lib/desktopPreferences";
@@ -246,10 +247,10 @@ const INITIAL_WINDOWS: WindowState[] = [
   {
     id: "skills",
     title: "Skills & Capabilities",
-    x: 206,
-    y: 92,
-    width: 690,
-    height: 520,
+    x: 164,
+    y: 64,
+    width: 820,
+    height: 650,
     z: 5,
     open: false,
     maximized: false,
@@ -459,6 +460,8 @@ const DESKTOP_ICONS: DesktopIcon[] = [
   { id: "contact", label: "Contact", description: "Email me or find me on LinkedIn and GitHub." },
 ];
 
+const desktopProjects = projects.filter(project => project.desktopShortcut);
+
 const APP_ROUTES: Record<AppId, string> = {
   settings: "settings",
   about: "",
@@ -564,7 +567,7 @@ function WindowChrome({
           aria-pressed={windowState.maximized}
         />
       </div>
-      <div className="mac-window__content" tabIndex={0}>{(revealed || !covered) && children}</div>
+      <div className="mac-window__content s7-scroll" tabIndex={0}>{(revealed || !covered) && children}</div>
       {!windowState.maximized && (
         <button
           type="button"
@@ -600,7 +603,7 @@ function AboutApp({ openApp, locale, openSelectedProjects }: { openApp: (id: App
           <PixelIcon kind={getApplicationIcon("about")} />
           <div>
             <h1>Samuel Zhang</h1>
-            <p className="hero-role">Applied AI Engineer · Product Builder · Founder</p>
+            <p className="hero-role">Applied AI Engineer, Product Builder, Founder</p>
           </div>
         </div>
         <p className="hero-copy">
@@ -726,17 +729,12 @@ function CoverdApp({ locale }: { locale: Locale }) {
     <TranslationBoundary locale={locale}><div className="coverd-app">
       <header className="coverd-hero">
         <div className="coverd-brand">
-          <span className="coverd-kicker">APPLICATION REVIEW</span>
           <div className="coverd-wordmark">
-            <Image
-              src="/coverd-logo-black-on-transparent.png"
-              alt=""
-              width={58}
-              height={58}
-              sizes="(max-width: 720px) 42px, 58px"
-              priority
-            />
-            <h3>COVERD<span>.</span></h3>
+            <PixelIcon kind={getApplicationIcon("coverd")} />
+            <div>
+              <span className="coverd-kicker">APPLICATION REVIEW</span>
+              <h3>COVERD<span>.</span></h3>
+            </div>
           </div>
           <p>I wanted recruiters to see how an application made the shortlist.</p>
           <div className="coverd-actions">
@@ -745,7 +743,7 @@ function CoverdApp({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div className="founder-note">
-          <span>CURRENT PRODUCT / AUG 2026</span>
+          <span>FOUNDER’S NOTE / SAM</span>
           <p>
             I built COVERD for recruiters, ran a small pilot and closed the startup in October 2026.
           </p>
@@ -811,9 +809,12 @@ function ContactApp({ openApp, locale }: { openApp: (id: AppId) => void; locale:
 
   return (
     <TranslationBoundary locale={locale}><div className="contact-app">
-      <header className="contact-header">
-        <h3>Samuel Zhang</h3>
-        <p>Let’s talk about applied AI, responsible technology, product leadership or early-stage ventures.</p>
+      <header className="contact-header s7-app-heading">
+        <div>
+          <h3>Samuel Zhang</h3>
+          <p>Let’s talk about applied AI, responsible technology, product leadership or early-stage ventures.</p>
+        </div>
+        <PixelIcon kind={getApplicationIcon("contact")} />
       </header>
       <section className="contact-destinations" aria-label="Contact services">
         <div className="contact-destination">
@@ -894,9 +895,10 @@ function LabApp({ locale }: { locale: Locale }) {
 
   return (
     <TranslationBoundary locale={locale}><div className="lab-app">
-      <header className="document-header">
+      <header className="document-header s7-app-heading">
         <div><span className="eyebrow">PERSONAL INFRASTRUCTURE</span><h3>A small internet, built at home.</h3></div>
         <button className="s7-button" onClick={() => openProject?.("home-automation-stack")}>Explore service map ↗</button>
+        <PixelIcon kind={getApplicationIcon("lab")} />
       </header>
       <div className="lab-summary">
         <p>
@@ -982,7 +984,7 @@ function ScrapbookApp({ locale }: { locale: Locale }) {
 
   return (
     <TranslationBoundary locale={locale}><div className="scrapbook-app">
-      <header className="document-header"><div><span className="eyebrow">INTERESTS &amp; NOTES</span><h3>The creative life behind the technical work.</h3></div><PixelIcon kind={getApplicationIcon("scrapbook")} /></header>
+      <header className="document-header s7-app-heading"><div><span className="eyebrow">INTERESTS &amp; NOTES</span><h3>The creative life behind the technical work.</h3></div><PixelIcon kind={getApplicationIcon("scrapbook")} /></header>
       <p className="scrapbook-intro">Open a clipping to read the story behind it.</p>
       <div className="scrap-grid">
         {interests.map((interest, index) => {
@@ -1109,7 +1111,7 @@ export default function SystemSevenDesktop({
     })),
   );
   const [activeId, setActiveId] = useState<AppId>(initialWindowId);
-  const [selectedIcon, setSelectedIcon] = useState<AppId | null>(null);
+  const [selectedIcon, setSelectedIcon] = useState<AppId | `project:${string}` | null>(null);
   const [openMenu, setOpenMenu] = useState<SystemMenuId | null>(null);
   const [booting, setBooting] = useState(!skipBoot);
   const [bootMessageIndex, setBootMessageIndex] = useState(0);
@@ -1448,7 +1450,6 @@ export default function SystemSevenDesktop({
     observer.observe(dock);
     return () => { window.cancelAnimationFrame(frame); observer.disconnect(); };
   }, [activeId, booting, compactCanvas, dockOrder, locale, updateDockEdges]);
-  const selectedDesktopItem = DESKTOP_ICONS.find((item) => item.id === selectedIcon);
 
   const syncAddress = useCallback((id: AppId, nextLocale = locale, forceLocalePrefix = false) => {
     const currentUrl = new URL(window.location.href);
@@ -1536,7 +1537,7 @@ export default function SystemSevenDesktop({
         canonical.rel = "canonical";
         document.head.appendChild(canonical);
       }
-      const canonicalUrl = new URL(nextPath, window.location.origin);
+      const canonicalUrl = new URL(nextPath, portfolioOrigin(window.location));
       if (requestedProject) canonicalUrl.searchParams.set("project", requestedProject.slug);
       const canonicalHref = canonicalUrl.href;
       if (canonical.href !== canonicalHref) canonical.href = canonicalHref;
@@ -1548,8 +1549,14 @@ export default function SystemSevenDesktop({
     const pathHasLocale = Boolean(normaliseLocale(window.location.pathname.split("/")[1]));
     const sync = () => syncAddress(activeId, locale, pathHasLocale || locale !== "en-GB");
     sync();
-    const frame = window.requestAnimationFrame(sync);
-    const headObserver = new MutationObserver(sync);
+    const activePath = window.location.pathname;
+    // Back can expose the next path before popstate updates the active window.
+    // A delayed title refresh must not overwrite that destination.
+    const refreshMetadata = () => {
+      if (window.location.pathname === activePath) sync();
+    };
+    const frame = window.requestAnimationFrame(refreshMetadata);
+    const headObserver = new MutationObserver(refreshMetadata);
     // Next may stream or replace title/meta nodes after hydration. Watching
     // structural/text changes keeps the locale metadata stable without
     // reacting to our own guarded attribute updates.
@@ -1570,7 +1577,8 @@ export default function SystemSevenDesktop({
   };
 
   const openApp = useCallback((id: AppId) => {
-    if (document.activeElement instanceof HTMLElement) returnFocusByApp.current[id] = document.activeElement;
+    const previousFocus = document.activeElement;
+    if (previousFocus instanceof HTMLElement) returnFocusByApp.current[id] = previousFocus;
     const nextZ = ++zCounter.current;
     setWindows((current) => current.map((item) => item.id === id ? { ...item, open: true, z: nextZ } : item));
     setActiveId(id);
@@ -1578,6 +1586,8 @@ export default function SystemSevenDesktop({
     setOpenMenu(null);
     syncAddress(id);
     window.requestAnimationFrame(() => {
+      // A newly mounted control may already have received keyboard focus.
+      if (document.activeElement !== previousFocus && document.activeElement !== document.body) return;
       document.querySelector<HTMLButtonElement>(`[data-app-id="${id}"] .window-close`)?.focus();
     });
   }, [syncAddress]);
@@ -1691,6 +1701,7 @@ export default function SystemSevenDesktop({
   useEffect(() => {
     const restoreProjectRoute = () => {
       const url = new URL(window.location.href);
+      const previousFocus = document.activeElement;
       const segments = url.pathname.split("/").filter(Boolean);
       const restoredLocale = normaliseLocale(segments[0]);
       if (restoredLocale) segments.shift();
@@ -1710,6 +1721,9 @@ export default function SystemSevenDesktop({
         ? { ...item, open: true, z, title: project ? project.title : item.title }
         : (item.id === "projectActivity" && !nextActivity) || (item.id === "project" && routeApp === "projects" && !project) ? { ...item, open: false } : item));
       requestAnimationFrame(() => {
+        // A keyboard move or another navigation can beat this paint.
+        if (window.location.href !== url.href) return;
+        if (document.activeElement !== previousFocus && document.activeElement !== document.body) return;
         if (url.hash && focusDesktopFragment(url.hash)) return;
         document.querySelector<HTMLButtonElement>(`[data-app-id="${id}"] .window-close`)?.focus();
       });
@@ -2017,6 +2031,7 @@ export default function SystemSevenDesktop({
     <TranslationBoundary locale={locale}><main
       onClick={followDesktopLink}
       className={`system-desktop desktop-pattern--${pattern}`}
+      style={{ "--launcher-count": DESKTOP_ICONS.length + desktopProjects.length } as React.CSSProperties}
       data-locale={locale}
       onPointerDown={(event) => {
         const target = event.target;
@@ -2073,7 +2088,16 @@ export default function SystemSevenDesktop({
           </div>
           <div className="menu-root">
             <button ref={(element) => { menuButtonRefs.current.file = element; }} type="button" className={openMenu === "file" ? "is-open" : ""} onClick={() => toggleSystemMenu("file")} onKeyDown={(event) => handleMenuButtonKeyDown(event, "file")} aria-haspopup="menu" aria-controls={openMenu === "file" ? SYSTEM_MENU_ELEMENT_IDS.file : undefined} aria-expanded={openMenu === "file"}>File</button>
-            {openMenu === "file" && <div className="menu-dropdown" id={SYSTEM_MENU_ELEMENT_IDS.file} role="menu" aria-label="File" onKeyDown={(event) => handleSystemMenuKeyDown(event, "file")}><button type="button" role="menuitem" onClick={openFinder} aria-keyshortcuts="Meta+k Control+k">Find…</button><button type="button" role="menuitem" onClick={() => openApp("documents")}>Open Documents…</button><hr /><button type="button" role="menuitem" disabled={!openWindows.length} onClick={closeActive}>Close Window</button></div>}
+            {openMenu === "file" && (
+              <div className="menu-dropdown" id={SYSTEM_MENU_ELEMENT_IDS.file} role="menu" aria-label="File" onKeyDown={(event) => handleSystemMenuKeyDown(event, "file")}>
+                <button type="button" role="menuitem" onClick={openFinder} aria-keyshortcuts="Meta+k Control+k">
+                  Find…<kbd aria-hidden="true">Ctrl+K / ⌘K</kbd>
+                </button>
+                <button type="button" role="menuitem" onClick={() => openApp("documents")}>Open Documents…</button>
+                <hr />
+                <button type="button" role="menuitem" disabled={!openWindows.length} onClick={closeActive}>Close Window</button>
+              </div>
+            )}
           </div>
           <div className="menu-root menu-optional">
             <button ref={(element) => { menuButtonRefs.current.edit = element; }} type="button" className={openMenu === "edit" ? "is-open" : ""} onClick={() => toggleSystemMenu("edit")} onKeyDown={(event) => handleMenuButtonKeyDown(event, "edit")} aria-haspopup="menu" aria-controls={openMenu === "edit" ? SYSTEM_MENU_ELEMENT_IDS.edit : undefined} aria-expanded={openMenu === "edit"}>Edit</button>
@@ -2150,15 +2174,32 @@ export default function SystemSevenDesktop({
           <button
             key={item.id}
             className={`desktop-icon${selectedIcon === item.id ? " is-selected" : ""}`}
-            title={`${translateText(locale, item.label)}: ${translateText(locale, item.description)}`}
             aria-label={`${translateText(locale, item.label)}. ${translateText(locale, item.description)} ${translateText(locale, "Click to open.")}`}
             aria-pressed={selectedIcon === item.id}
-            onClick={() => { setSelectedIcon(item.id); openApp(item.id); }}
+            onClick={() => openApp(item.id)}
           >
             <span className="desktop-icon__graphic">{desktopExposed && <PixelIcon kind={getApplicationIcon(item.id)} />}</span>
             <span className="desktop-icon__label">{item.label}</span>
           </button>
         ))}
+        {desktopProjects.map(project => {
+          const label = project.shortTitle ?? project.title;
+          const id = `project:${project.slug}` as const;
+          return (
+            <a
+              key={id}
+              className={`desktop-icon${selectedIcon === id ? " is-selected" : ""}`}
+              href={project.websiteUrl ?? `/${localeSlug(locale)}/projects?project=${encodeURIComponent(project.slug)}`}
+              target={project.websiteUrl ? "_blank" : undefined}
+              rel={project.websiteUrl ? "noopener noreferrer" : undefined}
+              aria-label={`${translateText(locale, label)}. ${translateText(locale, project.websiteUrl ? "Opens the project website in a new tab." : "Click to open.")}`}
+              onClick={() => setSelectedIcon(id)}
+            >
+              <span className="desktop-icon__graphic">{desktopExposed && <PixelIcon kind={getProjectIcon(project.slug)} />}</span>
+              <span className="desktop-icon__label">{label}</span>
+            </a>
+          );
+        })}
       </div>
 
       <div className="desktop-window-layer" inert={mobileGuide || finderOpen}>
@@ -2183,22 +2224,22 @@ export default function SystemSevenDesktop({
       ))}
 
       </div>
-      <div className={`desktop-hint${selectedDesktopItem ? " has-selection" : ""}`}>
-        {selectedDesktopItem ? (
-          <>
-            <strong>{translateText(locale, selectedDesktopItem.label)}</strong>
-            <span>{translateText(locale, selectedDesktopItem.description)} {translateText(locale, "Click to open.")}</span>
-          </>
-        ) : (
+      {openWindows.length === 0 && (
+        <div className="desktop-hint">
           <span>Click an icon to open it · Use the menu for every destination · Drag title bars to move · Drag lower-right corners to resize</span>
-        )}
-      </div>
+        </div>
+      )}
       <div className="window-switcher-frame" data-overflow-start={dockEdges.start} data-overflow-end={dockEdges.end}>
       <div ref={dockRef} onScroll={updateDockEdges} inert={mobileGuide || finderOpen} className="window-switcher" role="navigation" aria-label="Open applications">
         {openWindows.map((item) => (
           <button key={item.id} aria-current={activeId === item.id ? "page" : undefined} className={activeId === item.id ? "is-active" : ""} onClick={() => focusWindow(item.id)} aria-label={`${translateText(locale, "Show")} ${translateText(locale, windowTitle(item))}`}>
             <PixelIcon kind={windowIcon(item)} />
-            <span>{windowTitle(item)}</span>
+            {item.id === "projectActivity" && activity
+              ? <span className="switcher-activity">
+                  <strong>{activity.kind === "pdf" ? "PDF" : translateText(locale, "Demo")}</strong>
+                  <span>{item.title}</span>
+                </span>
+              : <span>{item.title}</span>}
           </button>
         ))}
       </div>

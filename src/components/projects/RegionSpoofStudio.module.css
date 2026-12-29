@@ -40,7 +40,6 @@
   min-height: 46px;
   cursor: pointer;
 }
-.readings input { margin: 0; width: 16px; height: 16px; flex: none; accent-color: var(--s7-selection); }
 .readings tr[data-counted="true"] th { background: var(--s7-info-soft); font-weight: bold; }
 .readings label:has(:focus-visible) { outline: 2px dotted var(--s7-selection); outline-offset: -3px; }
 .readings label input:focus-visible { outline: none; }
