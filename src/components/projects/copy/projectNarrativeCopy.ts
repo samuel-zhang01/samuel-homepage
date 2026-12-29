@@ -2,6 +2,23 @@ import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 /** Reviewed project descriptions and career context; names and scientific quantities stay intact. */
 export const projectNarrativeCopy = {
+  "RegionSpoof UK": ["RegionSpoof UK", "RegionSpoof UK"],
+  "I spoofed my Mac’s sales region to enable Apple Intelligence. With the UK code, the on-device model generated text and Siri answered a calculation I typed.": ["为了启用 Apple Intelligence，我让 Mac 将销售地区报告为英国。更改后，设备端模型生成了文本，Siri 也回答了我键入的算术题。", "為了啟用 Apple Intelligence，我讓 Mac 將銷售地區回報為英國。更改後，裝置端模型產生了文字，Siri 也回答了我鍵入的算術題。"],
+  "APPLE INTELLIGENCE ON A MAC": ["Mac 上的 Apple Intelligence", "Mac 上的 Apple Intelligence"],
+  "The extension changes the sales code in memory from CH/A to B/A. It leaves the manufacturing country, firmware and Apple Account alone. On my M4 Pro, the experiment came at a security cost. I ran the test with kernel extension signing and kernel integrity checks disabled.": ["扩展把内存中的销售代码从 CH/A 改为 B/A，制造国、固件和 Apple 账户保持不变。这项实验有安全代价。我的 M4 Pro 在测试时关闭了内核扩展签名和内核完整性检查，削弱了系统保护。", "延伸功能把記憶體中的銷售代碼從 CH/A 改為 B/A，製造國、韌體和 Apple 帳號維持不變。這項實驗有安全代價。我的 M4 Pro 在測試時關閉了核心延伸功能簽章和核心完整性檢查，降低了系統防護。"],
+  "Only the UK sales code is built into version 1.0.1. The installer checks the Mac’s architecture and macOS build before it proceeds.": ["1.0.1 版只内置了英国销售代码。安装程序会先检查 Mac 的架构和 macOS 构建版本。", "1.0.1 版只內建英國銷售代碼。安裝程式會先檢查 Mac 的架構和 macOS 建置版本。"],
+  "The checker reads all three eligibility answers and asks the local model whether it is ready.": ["检查工具读取三项资格检查的结果，并查询本地模型是否就绪。", "檢查工具讀取三項資格檢查的結果，並查詢本機模型是否就緒。"],
+  "The removal tool checks the installed binary against the archived copy and stops if they differ.": ["移除工具会比对已安装的程序和存档版本，发现不一致就停止。", "移除工具會比對已安裝的程式與封存版本，發現不一致就停止。"],
+  "You’re comparing two recorded runs on one M4 Pro with UK English and macOS build 26C91. The demo leaves your device alone. I didn’t test voice activation or every cloud feature.": ["这里对比的是同一台 M4 Pro 的两次测试记录，系统为 macOS 构建版本 26C91，语言为英国英语。演示不会更改你的设备。我没有测试语音唤醒，也没有逐项验证所有云端功能。", "這裡比較的是同一台 M4 Pro 的兩次測試紀錄，系統為 macOS 建置版本 26C91，語言為英式英文。示範不會變更你的裝置。我沒有測試語音喚醒，也沒有逐項驗證所有雲端功能。"],
+  "Region codes and test results": ["地区代码与测试结果", "地區代碼與測試結果"],
+  "Original extension by SkyBlue997": ["SkyBlue997 编写的原始扩展", "SkyBlue997 編寫的原始延伸功能"],
+  "My Mac reported CH/A, the sales code for mainland China. One Apple Intelligence check already said yes, yet the local model said the device was ineligible. I wanted to see whether reporting the UK sales code would change what I could actually use.": ["我的 Mac 报告的销售代码是中国大陆的 CH/A。Apple Intelligence 有一项检查已经通过，本地模型却仍然提示设备不符合条件。我想看看，如果让系统读到英国销售代码，实际能用的功能会有什么变化。", "我的 Mac 回報的銷售代碼是中國大陸的 CH/A。Apple Intelligence 有一項檢查已經通過，本機模型卻仍然提示裝置不符合資格。我想看看，如果讓系統讀到英國銷售代碼，實際能用的功能會有什麼變化。"],
+  "I adapted SkyBlue997’s enableMacosAI kernel extension for the UK. I narrowed it to one property, checked that the write succeeded and added tools to install, check and remove this build.": ["我基于 SkyBlue997 的 enableMacosAI 内核扩展制作了英国版。我让它只修改一项属性，确认写入成功，并为这个版本编写了安装、检查和移除工具。", "我以 SkyBlue997 的 enableMacosAI 核心延伸功能為基礎製作了英國版。我讓它只修改一項屬性，確認寫入成功，並為這個版本編寫了安裝、檢查和移除工具。"],
+  "Read the sales code → compare three checks → wait for the download → test the model and Siri": ["读取销售代码 → 对比三项检查 → 等待下载完成 → 测试模型和 Siri", "讀取銷售代碼 → 比較三項檢查 → 等待下載完成 → 測試模型和 Siri"],
+  "Start with GREYMATTER alone. Both runs pass. Add Foundation Models and see which prediction now agrees with the Mac’s actual response.": ["先只看 GREYMATTER，两次测试都能通过。再加上基础模型检查，看看哪个预测结果与 Mac 的实际表现相符。", "先只看 GREYMATTER，兩次測試都能通過。再加上基礎模型檢查，看看哪個預測結果與 Mac 的實際表現相符。"],
+  "C++": ["C++", "C++"],
+  "IOKit": ["IOKit", "IOKit"],
+  "Foundation Models": ["Foundation Models", "Foundation Models"],
   "Coursework & Ideas": ["课程与小实验", "課程與小實驗"],
   "Short studies in innovation, recommendations and market simulation.": ["关于企业创新、推荐和市场模拟的小练习。", "關於企業創新、推薦和市場模擬的小練習。"],
   "I collected a few small studies here, from how companies fund new ideas to how a recommendation or a toy market works.": ["我把几项小研究放在一起，从企业怎样资助新点子，到推荐和模拟市场怎样运作。", "我把幾項小研究放在一起，從企業怎樣資助新點子，到推薦和模擬市場怎樣運作。"],

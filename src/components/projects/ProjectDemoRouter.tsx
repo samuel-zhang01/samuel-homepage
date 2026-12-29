@@ -139,6 +139,10 @@ const DrugSolubilityStudio = dynamic(
   () => import("./DrugSolubilityStudio").then((module) => module.DrugSolubilityStudio),
   { loading: DemoLoading },
 );
+const RegionSpoofStudio = dynamic(
+  () => import("./RegionSpoofStudio").then((module) => module.RegionSpoofStudio),
+  { loading: DemoLoading },
+);
 const VideoMateStudio = dynamic(
   () => import("./VideoMateStudio").then((module) => module.VideoMateStudio),
   { loading: DemoLoading },
@@ -150,6 +154,7 @@ const UltraConvertStudio = dynamic(
 
 // Search reads this registry for embedded demos. Website examples stay build-only.
 const demoComponents: Record<EmbeddedProjectDemoId, ComponentType<{ locale?: Locale }>> = {
+  "regionspoof-uk": RegionSpoofStudio,
   "videomate": VideoMateStudio,
   "ultra-convert": UltraConvertStudio,
   "bandits": BanditStudio,

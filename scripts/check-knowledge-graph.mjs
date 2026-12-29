@@ -168,6 +168,14 @@ check('STUDY-RL curriculum evidence retains independent provenance', () => {
   assert.ok(!related.some(edge => edge.target === 'experience:kcl-teaching' && edge.relation === 'developed-in'));
   assert.ok(graph.edges.some(edge => edge.source === 'skill:teaching' && edge.target === 'project:study-rl' && edge.relation === 'evidenced-by'));
 });
+check('RegionSpoof UK connects independent macOS work to the recorded comparison', () => {
+  const id = 'project:regionspoof-uk';
+  const edges = graph.edges.filter(edge => edge.source === id);
+  assert.deepEqual(edges.filter(edge => edge.relation === 'developed-in').map(edge => edge.target), ['experience:personal-projects']);
+  assert.ok(edges.some(edge => edge.relation === 'explores' && edge.target === 'topic:infrastructure'));
+  const evidence = graph.edges.find(edge => edge.source === 'skill:macos-diagnostics' && edge.target === id && edge.relation === 'evidenced-by');
+  assert.ok(evidence?.sourceIds.includes('regionspoof-results'));
+});
 check('Browser View retains independent provenance and implemented capabilities', () => {
   const edges = graph.edges.filter(edge => edge.source === 'project:browser-view');
   for (const id of ['method:local-first', 'method:recovery']) assert.ok(edges.some(edge => edge.target === id && edge.relation === 'uses'));

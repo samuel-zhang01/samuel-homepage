@@ -2,6 +2,8 @@ import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 /** Desktop project names and summaries only; long narratives stay in the lazy project document. */
 export const projectMenuCopy = {
+  "RegionSpoof UK": ["RegionSpoof UK", "RegionSpoof UK"],
+  "I spoofed my Mac’s sales region to enable Apple Intelligence. With the UK code, the on-device model generated text and Siri answered a calculation I typed.": ["为了启用 Apple Intelligence，我让 Mac 将销售地区报告为英国。更改后，设备端模型生成了文本，Siri 也回答了我键入的算术题。", "為了啟用 Apple Intelligence，我讓 Mac 將銷售地區回報為英國。更改後，裝置端模型產生了文字，Siri 也回答了我鍵入的算術題。"],
   "Coursework & Ideas": ["课程与小实验", "課程與小實驗"],
   "Short studies in innovation, recommendations and market simulation.": ["关于企业创新、推荐和市场模拟的小练习。", "關於企業創新、推薦和市場模擬的小練習。"],
   "I collected a few small studies here, from how companies fund new ideas to how a recommendation or a toy market works.": ["我把几项小研究放在一起，从企业怎样资助新点子，到推荐和模拟市场怎样运作。", "我把幾項小研究放在一起，從企業怎樣資助新點子，到推薦和模擬市場怎樣運作。"],

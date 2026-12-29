@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { projectText } from "@/lib/projectCopy";
+import { regionChecks } from "@/data/regionSpoof";
 import { productConceptNumbers, projectConceptProducts } from "@/data/projectConceptProducts";
 import { ProjectCopy } from "./ProjectTranslationBoundary";
 import { projectConceptProductsCopy as copy } from "./copy/projectConceptProductsCopy";
@@ -43,6 +44,24 @@ function renderScene(slug: string, step: number, locale: Locale): ReactNode {
   const heading = (value: string) => <h3 className={styles.heading}>{t(value)}</h3>;
   const strip = (values: readonly string[], selected: number) => <div className={styles.strip}>{values.map((value, index) => <span key={value} data-selected={index === selected}>{t(value)}</span>)}</div>;
   const paper = (content: ReactNode) => <div className={styles.paper}>{content}</div>;
+
+  if (slug === "regionspoof-uk") {
+    const captions = ["Local model unavailable", "UK code confirmed", "Three checks passed", "Text generated · Siri calculation correct"];
+    return <>
+      <div className={styles.metrics}>
+        {pair("Reported sales code", <code>{step === 0 ? "CH/A" : "CH/A → B/A"}</code>, step === 1)}
+        {pair("Manufacturing country", t("Unchanged"))}
+      </div>
+      <ol className={styles.checklist}>
+        {regionChecks.map(row => <li key={row.label} data-active={step >= 2}>
+          <b>{step >= 2 || row.original === 4 ? "✓" : "·"}</b>
+          <span>{t(row.label)}</span>
+          <code>{row.original}{step > 0 && ` → ${step === 1 ? "…" : row.uk}`}</code>
+        </li>)}
+      </ol>
+      {status(captions[step], step < 2 ? "wait" : "good")}
+    </>;
+  }
 
   if (slug === "ultra-convert") return <>
     {heading("A watched folder, a predictable result")}

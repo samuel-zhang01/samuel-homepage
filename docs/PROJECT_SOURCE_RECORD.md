@@ -3,6 +3,21 @@
 The dated records below pin source revisions, file hashes and recorded outcomes. The September records preserve provenance after earlier UI reviews were consolidated; later refreshes identify their own source snapshots. Historical results do not claim new model training or current test counts. See [the current audit](VERIFICATION.md), [the artwork guide](PROJECT_ARTWORK.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
 
 
+## RegionSpoof UK — 29 December 2026
+
+[RegionSpoof UK](https://github.com/samuel-zhang01/RegionSpoof-UK) is a UK adaptation of [SkyBlue997’s enableMacosAI](https://github.com/SkyBlue997/enableMacosAI/tree/b196fd966662a7c5ea0ee91be8c21c9759e0d12c) under Apache 2.0. Samuel’s goal was to spoof the sales region his Mac reported so he could use Apple Intelligence. The reviewed revision was `016f439e3acf741c2b5441224be4c66aa1e048e3`. Its [test record](https://github.com/samuel-zhang01/RegionSpoof-UK/blob/016f439e3acf741c2b5441224be4c66aa1e048e3/REGIONS.md) was added after the `v1.0.1-uk` tag.
+
+| Evidence | What the article can claim |
+| --- | --- |
+| `src/RegionSpoof.cpp`, `src/Info.plist` and README attribution | Samuel adapted the extension to report only the UK sales code in memory and check the write. The country of manufacture stays intact. |
+| Installation, check and removal scripts | The package checks the target architecture and OS build. It reads the reported code, three eligibility answers and model availability separately. Removal checks the installed executable against the archive. |
+| `REGIONS.md` and the README’s completed tests | On an M4 Pro running macOS build 26C91 with UK English, CH/A gave 4, 2, 2 and an ineligible local model. B/A gave 4, 4, 4. After the download the model generated text and Siri answered a typed calculation correctly. |
+| Security and scope | The test reduced kernel protections. Voice activation, comprehensive cloud coverage, other Macs and later builds remain unverified. The earlier US build changed a second property on a different OS version. Other listed suffixes are reference material. |
+
+The portfolio contains no installed extension, installer, simulated Apple screen or mirrored pre-test PDF. The original phone guide predates the completed test. The four-stage concept and the lazy `RegionSpoofStudio` share the observed pairs in `src/data/regionSpoof.ts`. The visitor’s rule requires 4 on every selected row. It illustrates what the chosen evidence can support. It does not reproduce Apple’s decision logic or query a visitor’s device.
+
+The catalogue slug and demo ID are `regionspoof-uk`. The project story, Systems shelf, product concept and copy tables use those identities. `projectOrigins.ts` supplies `experience:personal-projects`. The profile connects `skill:macos-diagnostics` to `project:regionspoof-uk`, `archive:regionspoof-uk` and `regionspoof-results`. The [artwork manifest](SYSTEM7_ICON_PROMPTS.json) records the native `regionspoof` icon and its computer reference. Recheck all six readings, evidence scope and links against any future source revision.
+
 ## Browser View — 26 October 2026
 
 The stable `browser-view`, `project:browser-view` and `archive:browser-view`

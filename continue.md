@@ -1,10 +1,23 @@
 # Continue here
 
-The protected release of `fa86fcd` is live on
+## RegionSpoof UK — 29 December 2026
+
+The Systems shelf includes `regionspoof-uk`, the 42nd project and 24th
+embedded demo. The article explains why Samuel spoofed his Mac’s reported
+sales region to enable Apple Intelligence. Keep the two recorded M4 Pro
+results in `src/data/regionSpoof.ts` separate from the visitor’s rule.
+The original and UK observations share a macOS build. The earlier US test
+changed another property as well. The [source record](docs/PROJECT_SOURCE_RECORD.md#regionspoof-uk--29-december-2026)
+and [verification notes](docs/VERIFICATION.md#regionspoof-uk--29-december-2026)
+cover the evidence, security trade-off, graph and three-engine browser review.
+
+## Desktop performance and project delivery — 26 December 2026
+
+The protected release of `fa86fcd` went live on
 [me.samuelzhang.co.uk](https://me.samuelzhang.co.uk), `samuelzhang.dev`
 and `www.samuelzhang.dev`. The production check at 05:24 UTC on
 26 December 2026 matched the running image to the release. The rollback
-image is `0836f15`. The application has no mounted data volumes.
+image was `0836f15`. The application has no mounted data volumes.
 Desk saves its data in the visitor’s browser.
 
 On desktop, the median download reduction across 41 project articles
@@ -15,10 +28,10 @@ on first use. At 10 Mbps it took 689 ms to appear, up from 56 ms.
 Keep the figure code with the article so desktop icons do not delay it.
 Preserve the original System 7 window chrome.
 
-The typed demo registry contains the 23 embedded views. Four websites
+The typed demo registry then contained 23 embedded views. Four websites
 still contribute text to the search indexes through
 `scripts/prepare-project-search.mjs`. Their former browser entries and
-an unreachable booking control are gone. The final build uses 123 of
+an unreachable booking control are gone. That build used 123 of
 130 permitted files and 253.5 of 260 KiB of initial compressed JavaScript.
 The inventory distinguishes application imports from checks and indexing.
 Run `npm run audit:repository` before removing a source that appears unused.

@@ -1,5 +1,47 @@
 # Verification and maintenance
 
+## RegionSpoof UK — 29 December 2026
+
+The [source record](PROJECT_SOURCE_RECORD.md#regionspoof-uk--29-december-2026)
+describes Samuel’s attempt to enable Apple Intelligence by spoofing his Mac’s
+sales region. All 12 files in the source checksum list matched. Bash parsed
+the three commands and the build script. This review ran on Linux. The
+M4 Pro results come from the repository. No extension was loaded here.
+
+With just GREYMATTER selected, both runs pass the visitor’s rule even
+though the original Mac could not use the model. Adding Foundation Models
+separates the two runs. Tests cover all eight selections, including the
+empty state, and check the six recorded readings independently. The
+article explains the reduced kernel protections on the test machine.
+
+### Compiled site
+
+- Lint, TypeScript, the isolated production build and its checks passed.
+  The build used 125 of 130 browser files and 254.5 of 260 KiB of initial
+  compressed JavaScript. The graph has 42 projects, 110 nodes and 402 edges.
+- Chromium, Firefox and WebKit each passed 16 article and demo journeys
+  across four locales, plus eight phone checks at 320 × 568 and 390 × 844.
+  Chromium review covered nine layouts from 320 to 1440 pixels, keyboard
+  operation, reduced motion, the four concept steps, reset and return.
+- In each locale, searching for Apple Intelligence opened the project.
+  The graph linked the macOS capability, test record and independent work.
+  Checks covered both directions, keyboard search, archive history, graph
+  export and the profile anchor. The repository, pinned test record,
+  upstream project and profile citation opened in a signed-out browser.
+- The first graph check rejected a commit hash in a profile URL. That
+  citation now follows the main branch while the article pins the evidence.
+  The generic demo test missed checkbox changes, so the browser runner now
+  checks keyboard selection and the two predictions directly. Early review
+  scripts also assumed separate windows and history entries for graph nodes.
+  The corrected checks follow the embedded article and archive history.
+  Initial icon and resize sweeps lost their preview server. The failed
+  receipts remain with the review evidence.
+- Completed sweeps covered 736 Chromium icon states across all four locales
+  at 320 and 1440 pixels, with no failed images or page errors. The three
+  engines passed all 84 keyboard resize checks at 320 × 240 and 640 × 240.
+  All eight local article and demo URLs served the expected project title.
+  The delivered icon matched the [artwork manifest](SYSTEM7_ICON_PROMPTS.json).
+
 ## Desktop performance and project delivery — 26 December 2026
 
 | Deployment | Verified UTC | Running revision | Rollback image |

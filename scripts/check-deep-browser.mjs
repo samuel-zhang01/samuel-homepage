@@ -53,6 +53,7 @@ const { getProjectStory } = load("src/components/projects/projectStories.ts");
 const { projectText } = load("src/lib/projectCopy.ts");
 const { coverdWorkflowCopy } = load("src/components/projects/copy/coverdWorkflowCopy.ts");
 const { italianCopy } = load("src/components/projects/copy/italianCopy.ts");
+const { regionSpoofCopy } = load("src/components/projects/copy/regionSpoofCopy.ts");
 const sections = { "": "about", projects: "projects", ...objectFromSource("src/app/[locale]/[section]/page.tsx", "sections") };
 const demoRegistry = objectFromSource("src/components/projects/ProjectDemoRouter.tsx", "demoComponents");
 const gameIds = arrayIdsFromSource("src/components/SystemSevenDesktop.tsx", "ARCADE_GAMES");
@@ -285,7 +286,31 @@ async function exerciseParliamo(p, demo, locale) {
   assert.ok(await demo.getByRole("radio", { name: t("{minutes} minutes", { minutes: 30 }), exact: true }).isChecked());
   return { kind: "parliamo-daily-and-academy-journey", displayedContentChanged: true, firstCorrect: 1, total: 2, reviewDay: 3, nextDue: 6, programmeRecipes: true, hintedFirstAnswerPreserved: true, laterIndependentRecall: true, reset: true };
 }
+async function exerciseRegionSpoof(p, demo, locale) {
+  const t = source => projectText(locale, regionSpoofCopy, source);
+  const table = demo.getByRole("table", { name: t("Choose the checks to include") });
+  const answers = table.locator("tbody td");
+  const prediction = table.locator("tfoot tr:first-child td");
+  const toggle = async name => {
+    await table.getByRole("checkbox", { name: t(name), exact: true }).focus();
+    await p.keyboard.press("Space");
+  };
+  const fixed = ["4", "4", "2", "4", "2", "4"];
+  await table.waitFor();
+  assert.deepEqual(await answers.allTextContents(), fixed);
+  assert.deepEqual(await prediction.allTextContents(), [t("Pass"), t("Pass")]);
+  await toggle("Foundation Models");
+  assert.deepEqual(await prediction.allTextContents(), [t("Fail"), t("Pass")]);
+  await keyboardActivate(p, demo.getByRole("button", { name: t("Use all three"), exact: true }));
+  assert.equal(await table.locator("input:checked").count(), 3);
+  await keyboardActivate(p, demo.getByRole("button", { name: t("Reset"), exact: true }));
+  await toggle("GREYMATTER");
+  assert.deepEqual(await prediction.allTextContents(), ["—", "—"]);
+  assert.deepEqual(await answers.allTextContents(), fixed, "An empty selection leaves both recorded runs intact");
+  return { kind: "recorded-eligibility-comparison", displayedContentChanged: true, reset: true };
+}
 async function exerciseState(p, demo, job) {
+  if (job.project.demo === "regionspoof-uk") return exerciseRegionSpoof(p, demo, job.option.locale);
   if (job.project.demo === "italian-learning") return exerciseParliamo(p, demo, job.option.locale);
   const before = await demo.innerText();
   const candidates = [

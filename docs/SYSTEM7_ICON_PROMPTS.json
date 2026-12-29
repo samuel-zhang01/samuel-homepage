@@ -1,6 +1,6 @@
 {
-  "mode": "Recovered native originals with lossless PNG delivery recompression; no generation or pixel editing.",
-  "updated": "2026-11-13",
+  "mode": "Recovered native originals, original app marks and a new RegionSpoof UK drawing. Lossless PNG delivery preserves decoded pixels.",
+  "updated": "2026-12-29",
   "styleReference": {
     "asset": "public/system7-icons/folder.png",
     "sha256": "8fa5ed299fff05df19d1173b9ccfefcb3b78b02da007b2955920f004515279ce",
@@ -8,12 +8,12 @@
     "deliveredSha256": "56585730b17c9e9c1480586a2c3b165b4204fe80301919b4739a2b741f362e2c"
   },
   "delivery": {
-    "subjects": 43,
-    "newGenerations": 0,
+    "subjects": 44,
+    "newGenerations": 1,
     "recoveredNativeGenerations": 41,
     "preferredOriginalsRecovered": 11,
-    "totalBytes": 13495209,
-    "format": "41 authentic transparent 1254px generated originals, the original 512px COVERD brand and the original 1024px Ultra Convert app icon; one canonical image per subject",
+    "totalBytes": 14162917,
+    "format": "42 authentic transparent 1254px generated originals, the original 512px COVERD brand and the original 1024px Ultra Convert app icon; one canonical image per subject",
     "nativeSourcePreparation": "Native canvas dimensions and every decoded RGBA byte preserved; PNG filtering/compression optimized for delivery. Source generation hashes remain recorded separately from delivered encoding hashes.",
     "originalBrandMarks": 2,
     "presentation": "Alpha >=16/255 measures optical bounds for 90% proportional CSS framing only; original PNG/RGBA pixels remain intact. Generated icons use pixelated rendering; the original brand retains white backing and its native logo.",
@@ -25,11 +25,11 @@
       "removedDetailLoss": true
     },
     "losslessRecompression": {
-      "updated": "2026-11-13",
-      "files": 42,
-      "sourceBytes": 15571635,
-      "deliveredBytes": 13478323,
-      "savedBytes": 2093312,
+      "updated": "2026-12-29",
+      "files": 43,
+      "sourceBytes": 16480832,
+      "deliveredBytes": 14146031,
+      "savedBytes": 2334801,
       "decodedRgbaUnchanged": true,
       "nativeDimensionsUnchanged": true
     }
@@ -1256,6 +1256,31 @@
         "method": "Pillow PNG optimize=True, compress_level=9; PNG filtering/compression only",
         "sourceSha256": "76f8c848c39349b285fe359138d0b5772f818a50e59d4937c017bde17e281239",
         "sourceBytes": 624191,
+        "decodedRgbaUnchanged": true,
+        "nativeDimensionsUnchanged": true
+      }
+    },
+    {
+      "kind": "regionspoof",
+      "origin": "Native built-in image_gen edit of the System 7 computer for RegionSpoof UK",
+      "prompt": "Edit the supplied canonical System 7 computer PNG into a distinct RegionSpoof UK project icon for the same Macintosh desktop. Keep the original single compact Macintosh computer, front and right side perspective, pale grey case with bright white top, dark charcoal CRT bezel and small periwinkle screen, crisp near-black stepped outlines and chunky low-resolution pixel geometry. Add one large round periwinkle-blue world globe badge overlapping the lower right corner of the computer, extending well beyond the right edge of the case. The globe is about 55 percent of the full icon height, bold stepped black silhouette with two simple off-white continent shapes, a single white pixel glint and a few darker blue shadow pixels along the lower right. No grid, no stand, no flags, no letters, no numbers, no logo, no second badge. The globe and compact computer must read as one strong silhouette at 16 pixels. Match the original pixel scale. Center the whole composite on a square native transparent PNG with clear padding on all four sides. Keep the background fully transparent. No sticker border, scenery, drop shadow, smooth gradients or rounded app tile.",
+      "reference": {
+        "asset": "public/system7-icons/computer.png",
+        "sha256": "a2a07eb1f3ef29a5f3684113bf94b0b12fd1507a9a5e22a6b62dd4c44bf21a30"
+      },
+      "sourceSha256": "e644d9345e31af53f29848c2b586bc9cc83bde6bd310336fd345724d1d09dbe2",
+      "delivered": "public/system7-icons/regionspoof.png",
+      "deliveredSha256": "40f48d0d139ab4dbfeae0b6b5750e798fefa8002eedc95120ef559c0d39e72c5",
+      "bytes": 667708,
+      "generatedFile": "exec-092f2584-e41c-4190-87c5-945af82cfa2a.png",
+      "nativeWidth": 1254,
+      "nativeHeight": 1254,
+      "sourcePixelsPreserved": true,
+      "decodedRgbaSha256": "ca9f98ac15ad76163aa8bbf767a20c2e077bc784241e54a52a6dcd077b548efc",
+      "deliveryEncoding": {
+        "method": "Lossless PNG filtering and compression with sharp",
+        "sourceSha256": "e644d9345e31af53f29848c2b586bc9cc83bde6bd310336fd345724d1d09dbe2",
+        "sourceBytes": 909197,
         "decodedRgbaUnchanged": true,
         "nativeDimensionsUnchanged": true
       }

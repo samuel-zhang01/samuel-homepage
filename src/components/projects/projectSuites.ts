@@ -129,6 +129,7 @@ export const projectShelfSpecs: readonly ProjectShelfSpec[] = [
     code: "SYS",
     experiences: [
       { kind: "suite", id: "systems-reproducibility", recommendedSlug: "home-automation-stack" },
+      { kind: "project", slug: "regionspoof-uk" },
       { kind: "project", slug: "cost-sensitive-cyber-detection" },
     ],
   },

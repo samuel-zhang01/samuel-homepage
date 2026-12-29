@@ -3,6 +3,7 @@
 // Delivery hashes refresh cached encoding; native dimensions and RGBA stay intact.
 export const SYSTEM7_ICONS = {
   profile: "/system7-icons/profile.png?v=2f58131ed014",
+  regionspoof: "/system7-icons/regionspoof.png?v=40f48d0d139a",
   computer: "/system7-icons/computer.png?v=a2a07eb1f3ef",
   briefcase: "/system7-icons/briefcase.png?v=02b67664447a",
   folder: "/system7-icons/folder.png?v=56585730b17c",

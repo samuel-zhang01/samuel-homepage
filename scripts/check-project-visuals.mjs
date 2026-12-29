@@ -45,6 +45,24 @@ const { projectConceptProductsCopy } = load("src/components/projects/copy/projec
 const { projectShowcaseImagesCopy } = load("src/components/projects/copy/projectShowcaseImagesCopy.ts");
 const { projectVisualShowcaseCopy } = load("src/components/projects/copy/projectVisualShowcaseCopy.ts");
 const ids = new Set(projects.map(project => project.slug));
+// The two runs recorded in REGIONS.md are fixed. Visitors only change the
+// interpretation, and an empty selection cannot establish eligibility.
+{
+  const slug = "regionspoof-uk";
+  assert.equal(projects.find(project => project.slug === slug)?.demo, slug, "RegionSpoof UK has a comparison demo");
+  const { regionChecks, evaluateChecks } = load("src/data/regionSpoof.ts");
+  assert.deepEqual(Array.from(regionChecks, row => [row.original, row.uk]), [[4, 4], [2, 4], [2, 4]]);
+  for (let mask = 0; mask < 8; mask++) {
+    const selected = regionChecks.filter((_, i) => mask & (1 << i));
+    assert.equal(evaluateChecks(selected, "original"), mask === 0 ? null : mask === 1);
+    assert.equal(evaluateChecks(selected, "uk"), mask === 0 ? null : true);
+  }
+  const render = step => renderToStaticMarkup(React.createElement(ProjectConceptProducts, { slug, step, locale: "en-GB" }));
+  assert.match(render(0), /CH\/A/);
+  assert.match(render(1), /B\/A/);
+  assert.match(render(2), /Foundation Models/);
+  assert.match(render(3), /Siri/);
+}
 const sceneIds = [...Object.keys(projectConceptScience), ...Object.keys(projectConceptProducts)];
 // The owner requires actual extension screenshots, with no simulated Browser View experience.
 const galleryOnlyIds = ["browser-view"];

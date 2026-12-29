@@ -9,6 +9,10 @@
   ],
   "coverageCheck": "scripts/check-project-narrative-copy.mjs",
   "identities": {
+    "RegionSpoof UK": "Project or platform name retained in both Mandarin editions.",
+    "C++": "Project or platform name retained in both Mandarin editions.",
+    "IOKit": "Project or platform name retained in both Mandarin editions.",
+    "Foundation Models": "Project or platform name retained in both Mandarin editions.",
     "VideoMate": "Product name retained unchanged in both Mandarin editions.",
     "TypeScript": "Established software, product, architecture, algorithm or metric name; retained for technical recognition in both Mandarin editions.",
     "WebGL": "Established software, product, architecture, algorithm or metric name; retained for technical recognition in both Mandarin editions.",

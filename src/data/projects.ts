@@ -13,6 +13,7 @@ export type ProjectArea =
   | "Education";
 
 export type EmbeddedProjectDemoId =
+  | "regionspoof-uk"
   | "videomate"
   | "ultra-convert"
   | "finance"
@@ -147,6 +148,35 @@ export const projects: Project[] = [
   "privacyNote": "Runs on a Linux extension host. The screenshots show the installed extension. Its streamed canvas does not expose remote page content to a local screen reader.",
   "visual": "terminal"
 },
+  {
+    slug: "regionspoof-uk",
+    title: "RegionSpoof UK",
+    year: "2026",
+    area: "Systems",
+    access: "open-source",
+    sourceVisibility: "public",
+    status: "Archive",
+    eyebrow: "APPLE INTELLIGENCE ON A MAC",
+    summary: "I spoofed my Mac’s sales region to enable Apple Intelligence. With the UK code, the on-device model generated text and Siri answered a calculation I typed.",
+    detail: "The extension changes the sales code in memory from CH/A to B/A. It leaves the manufacturing country, firmware and Apple Account alone. On my M4 Pro, the experiment came at a security cost. I ran the test with kernel extension signing and kernel integrity checks disabled.",
+    tools: ["C++", "IOKit", "Bash", "Swift", "Foundation Models"],
+    concepts: ["infrastructure", "recovery"],
+    highlights: [
+      "Only the UK sales code is built into version 1.0.1. The installer checks the Mac’s architecture and macOS build before it proceeds.",
+      "The checker reads all three eligibility answers and asks the local model whether it is ready.",
+      "The removal tool checks the installed binary against the archived copy and stops if they differ.",
+    ],
+    demo: "regionspoof-uk",
+    sourceUrl: "https://github.com/samuel-zhang01/RegionSpoof-UK",
+    sourceLicence: "explicit-open-source",
+    artifacts: [
+      { label: "Region codes and test results", href: "https://github.com/samuel-zhang01/RegionSpoof-UK/blob/016f439e3acf741c2b5441224be4c66aa1e048e3/REGIONS.md", kind: "SOURCE" },
+      { label: "Original extension by SkyBlue997", href: "https://github.com/SkyBlue997/enableMacosAI/tree/b196fd966662a7c5ea0ee91be8c21c9759e0d12c", kind: "SOURCE" },
+    ],
+    privacyNote: "You’re comparing two recorded runs on one M4 Pro with UK English and macOS build 26C91. The demo leaves your device alone. I didn’t test voice activation or every cloud feature.",
+    visual: "terminal",
+  },
+
   {
     slug: "ultra-convert",
     title: "Ultra Convert",

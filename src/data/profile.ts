@@ -58,6 +58,7 @@ export const profileSources: ProfileSource[] = [
   { id: "growmat-showcase", title: "GROWMAT external showcase", kind: "showcase", href: "/GROWMAT%20Showcase%20External%20Highest%20Quality.pdf" },
   { id: "isms-2025", title: "2025 ISMS conference record", kind: "conference", href: "https://isms.illinois.edu/2025/schedule/schedule_session.php?sID=1669" },
   { id: "run-hack", title: "RUN/HACK field journal", kind: "project", href: "/en-gb/sidequest" },
+  { id: "regionspoof-results", title: "RegionSpoof UK test results", kind: "project", href: "https://github.com/samuel-zhang01/RegionSpoof-UK/blob/main/REGIONS.md" },
   ...projects.map(project => ({ id: `archive:${project.slug}`, title: project.shortTitle ?? project.title, kind: "project" as const, href: `/en-gb/projects?project=${project.slug}` })),
 ];
 
@@ -224,6 +225,11 @@ export const profileSkills: ProfileSkill[] = [
     id: "causal-evaluation", group: "evaluation", title: "Causal & off-policy evaluation",
     description: "In my Imperial coursework I studied how adjusting for different variables changes a causal estimate. In week 11 of my independent STUDY-RL course, I compared five ways of estimating a new policy’s performance from earlier decisions.",
     projectSlugs: ["causal-ope-lab", "study-rl"], originIds: ["imperial", "personal-projects"], conceptIds: ["causal-inference", "evaluation"], sourceIds: ["archive:causal-ope-lab", "archive:study-rl"],
+  },
+  {
+    id: "macos-diagnostics", group: "infrastructure", title: "macOS kernel extensions & diagnostics",
+    description: "I adapted an IOKit extension to change one in-memory property and compared three eligibility checks with the responses from the local model and Siri.",
+    projectSlugs: ["regionspoof-uk"], originIds: ["personal-projects"], conceptIds: ["infrastructure"], sourceIds: ["archive:regionspoof-uk", "regionspoof-results"],
   },
   {
     id: "containers", group: "infrastructure", title: "Docker, Linux & Proxmox",

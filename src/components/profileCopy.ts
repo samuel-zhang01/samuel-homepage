@@ -2,6 +2,9 @@ import type { ProjectCopyTable } from "@/lib/projectCopy";
 
 /** Profile copy is kept beside its evidence-backed records, away from legacy text. */
 export const profileCopy = {
+  "RegionSpoof UK test results": ["RegionSpoof UK 测试结果", "RegionSpoof UK 測試結果"],
+  "macOS kernel extensions & diagnostics": ["macOS 内核扩展与诊断", "macOS 核心延伸功能與診斷"],
+  "I adapted an IOKit extension to change one in-memory property and compared three eligibility checks with the responses from the local model and Siri.": ["我改写了一个 IOKit 扩展，只修改内存中的一项属性，并将三项资格检查的结果与本地模型和 Siri 的实际响应进行对比。", "我改寫了一個 IOKit 延伸功能，只修改記憶體中的一項屬性，並將三項資格檢查的結果與本機模型和 Siri 的實際回應加以比較。"],
   "I built the COVID-19 decision-support tool end to end using public epidemiological data. Our Personnel Department used it to assess exposure risk and estimate how many staff might need to isolate.": ["我使用公开的流行病学数据，负责 COVID-19 决策支持工具的整个开发过程。我们的人事部门用它评估暴露风险，并估计可能需要隔离的工作人员人数。", "我使用公開的流行病學資料，負責 COVID-19 決策支援工具的整個開發過程。我們的人事部門用它評估暴露風險，並估計可能需要隔離的工作人員人數。"],
   "The external showcase explains how GROWMAT works. The pharmaceutical modelling data, parameters and results remain private.": ["公开的项目介绍说明了 GROWMAT 的工作原理。药物建模所用的数据、参数和结果均未公开。", "公開的專案介紹說明了 GROWMAT 的運作方式。藥物建模所用的資料、參數和結果均未公開。"],
   "I built GROWMAT with Pfizer’s Analytical R&D team to help them plan workloads and see how much capacity they had. I also explored how modelling could support pharmaceutical research.": ["我与辉瑞分析研发团队一起开发了 GROWMAT，帮助团队安排工作量并了解剩余产能。我也研究了如何用建模方法辅助药物研发。", "我與輝瑞分析研發團隊一起開發了 GROWMAT，協助團隊安排工作量並了解剩餘產能。我也研究了如何用建模方法輔助藥物研發。"],

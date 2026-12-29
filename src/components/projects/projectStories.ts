@@ -13,6 +13,12 @@ export type ProjectStory = {
 export const projectStories: Record<ProjectDemoId, ProjectStory> = {
 
 
+  "regionspoof-uk": {
+    problem: "My Mac reported CH/A, the sales code for mainland China. One Apple Intelligence check already said yes, yet the local model said the device was ineligible. I wanted to see whether reporting the UK sales code would change what I could actually use.",
+    contribution: "I adapted SkyBlue997’s enableMacosAI kernel extension for the UK. I narrowed it to one property, checked that the write succeeded and added tools to install, check and remove this build.",
+    pipeline: "Read the sales code → compare three checks → wait for the download → test the model and Siri",
+    walkthrough: "Start with GREYMATTER alone. Both runs pass. Add Foundation Models and see which prediction now agrees with the Mac’s actual response.",
+  },
   "ultra-convert": {
   "problem": "I started with a folder full of HEIC photos and needed PNGs and JPEGs. Later, I kept hitting the same snag with voice notes before sending them to my transcription app. I wanted to queue different formats together in Finder.",
   "contribution": "I built a Mac app that sorts a mixed Finder selection into one queue, shows which formats each file can use and gives me a chance to check the destination. I added reusable rules for conversions I do every week.",

@@ -2,6 +2,16 @@ export type ProductConceptMetadata = { title: string; steps: readonly { name: st
 
 export const projectConceptProducts: Readonly<Record<string, ProductConceptMetadata>> = {
 
+  "regionspoof-uk": {
+    title: "What changed when my Mac reported B/A?",
+    steps: [
+      { name: "Read the original code", caption: "My Mac reported CH/A. Only the first of the three checks passed." },
+      { name: "Change one property", caption: "The UK extension reported B/A after a restart. My account and physical location stayed the same." },
+      { name: "Read the three answers", caption: "Siri with App Intents and Foundation Models went from 2 to 4. GREYMATTER stayed at 4." },
+      { name: "Try a real request", caption: "After the download, the local model generated text. Siri gave the right answer to a typed calculation." },
+    ],
+    note: "Recorded on one M4 Pro running macOS build 26C91 in UK English. A 4 means eligible and a 2 means ineligible.",
+  },
   "ultra-convert": {
     "title": "Files in, useful formats out",
     "steps": [

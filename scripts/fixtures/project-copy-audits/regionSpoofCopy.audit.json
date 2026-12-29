@@ -1,0 +1,10 @@
+{
+  "dictionary": "regionSpoofCopy.ts",
+  "exportName": "regionSpoofCopy",
+  "sources": ["src/components/projects/RegionSpoofStudio.tsx"],
+  "dataSources": ["src/data/regionSpoof.ts"],
+  "identities": {
+    "RegionSpoof UK": "Original project name.",
+    "GREYMATTER": "macOS eligibility domain identifier."
+  }
+}
