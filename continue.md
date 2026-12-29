@@ -1,5 +1,13 @@
 # Continue here
 
+## System 7 and UltraConvert release — 29 December 2026
+
+The [live desktop](https://samuelzhang.dev) runs application revision
+`cce0e74`. The [protected release](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/52620722552)
+passed at 22:00 UTC. [Public verification](docs/VERIFICATION.md#system-7-and-ultraconvert-release--29-december-2026)
+covered the desktop, UltraConvert launches, all four CV downloads, canonical
+metadata and the existing portfolio hostnames.
+
 ## Project shortcuts on the desktop — 29 December 2026
 
 UltraConvert is the first catalogue shortcut after the 13 built-in apps.
@@ -7,7 +15,7 @@ Set `desktopShortcut: true` on another project in `src/data/projects.ts`
 to add it in catalogue order. A website opens directly in a new tab.
 Without a website, the link uses the localised article route. Reuse each
 project’s canonical icon and a short, translated caption. The launcher grid
-adjusts its column count as the collection grows. The latest build is local.
+adjusts its column count as the collection grows. The release includes 14 desktop items.
 See the [shortcut checks](docs/VERIFICATION.md#project-shortcuts-on-the-desktop--29-december-2026).
 
 ## UltraConvert and the portfolio domain — 29 December 2026
@@ -22,11 +30,11 @@ Use [samuelzhang.dev](https://samuelzhang.dev) for public links and canonical
 metadata. The legacy host remains valid for incoming requests. All four
 CV sources, PDFs, cache versions and integrity checks were updated together.
 The changes passed [local verification](docs/VERIFICATION.md#ultraconvert-and-the-portfolio-domain--29-december-2026)
-and have not been deployed.
+before release.
 
 ## System 7 desktop and projects — 29 December 2026
 
-The local working tree based on `ea56580` has an adaptive grid for all 13
+The release has an adaptive grid for the 14
 desktop icons, captions directly on the wallpaper and an empty-desktop help
 balloon. Keep the existing 48px and 32px subject artwork, 14px stripe band,
 navy selection and hard shadows. Use the Desk Accessories heading and its
@@ -43,7 +51,6 @@ refresh, keyboard focus after Forward to a cited file, and the first focus
 move inside a new demo. Review the empty desktop and the full window at
 320px, 721px and laptop sizes. Keep the launcher names directly on the
 wallpaper as requested after the first preview.
-These changes have not been deployed.
 
 ## RegionSpoof UK — 29 December 2026
 

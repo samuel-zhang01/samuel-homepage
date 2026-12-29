@@ -1,5 +1,29 @@
 # Verification and maintenance
 
+## System 7 and UltraConvert release — 29 December 2026
+
+The [protected workflow](https://github.com/samuel-zhang01/samuel-homepage/actions/runs/52620722552)
+verified and deployed `cce0e7481a81bfffc2535f1e687e05907cc95e7e` at
+22:00 UTC. This release includes the three local reviews immediately below.
+
+- All 51 public HTTPS checks passed across `samuelzhang.dev`,
+  `www.samuelzhang.dev` and the legacy UK hostname. Each host served the
+  homepage, five [project](https://samuelzhang.dev/en-gb/projects?project=ultra-convert)
+  routes and five direct demo redirects, plus robots.txt, 290 canonical
+  sitemap entries and all four versioned CVs with matching SHA-256 hashes.
+- Chromium, Firefox and WebKit passed 24 public visits across four locales
+  and two widths on [samuelzhang.dev](https://samuelzhang.dev). They checked
+  14 desktop items, icon decoding, the live link, Mac download URL and
+  project canonical. All six UK English mouse or emulated touch launches
+  reached [UltraConvert](https://ultraconvert.samuelzhang.dev/) in a separate tab.
+- The initial HTTP script expected a trailing slash on the homepage origin
+  and desktop markup in the boot screen. It recorded 48 of 51 passes.
+  The corrected root check accepts the emitted origin. Fresh Chromium visits
+  verified startup and the hydrated shortcut separately on each host.
+  The private archive `release-s7-20261229-cce0e74.tar.gz` includes both
+  runs, the browser receipts and the workflow result. Archive contents and
+  the saved SHA-256 checksum passed readback.
+
 ## Project shortcuts on the desktop — 29 December 2026
 
 The UltraConvert shortcut uses the existing 48px project artwork and the
